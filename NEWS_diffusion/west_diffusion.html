@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Diffusion | West Algorithm</title>
+
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <!-- MathJax -->
+  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        tags: "ams",
+      }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link rel="stylesheet" href="../styles/style1.css" />
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="the_NEWS">TheGoodNEWSProject</div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="../index.html">Home</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">HLDE Solution Solver <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="../solution/north_solution.html">North Solution</a>
+        <a href="../solution/south_solution.html">South Solution</a>
+        <a href="../solution/east_solution.html">East Solution</a>
+        <a href="../solution/west_solution.html">West Solution</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn active-parent">HLDE Diffusion Solver <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="COPY_north_diffusion.html">North diffusion</a>,
+        <a href="south_diffusion.html" target="_blank">South diffusion</a>,
+        <a href="east_diffusion.html">East diffusion</a>,
+        <a class="active" href="west_diffusion.html">West diffusion</a>,
+        <a href="northOdd_diffusion.html" target="_blank">NorthOdd diffusion</a>,
+        <a href="southOdd_diffusion.html">SouthOdd diffusion</a>,
+        <a href="eastOdd_diffusion.html">EastOdd diffusion</a>,
+        <a href="westOdd_diffusion.html">WestOdd diffusion</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="../NEWS_iterated_function/north_iterated_function.html">North function</a>
+        <a href="../NEWS_iterated_function/south_iterated_function.html">South function</a>
+        <a href="../NEWS_iterated_function/east_iterated_function.html">East function</a>
+        <a href="../NEWS_iterated_function/west_iterated_function.html">West function</a>
+      </div>
+    </div>
+
+    <div>
+      <a href="http://palestineguards.w3spaces.com">NEWS Cipher</a>
+    </div>
+  </nav>
+
+  <div class="my_title">
+    Diffusion: West Algorithm
+  </div>
+
+  <main class="main_container_diff">
+    <div class="container_txtbx">
+      <!-- Left Side (Input + Output) -->
+      <div class="left-side diffuser"">
+    <h2 class=" solver-title"">West Diffusion Solver</h2>
+        <!-- Input Textarea -->
+        <section class="box">
+          <!-- <label for="input">Input:</label> -->
+          <textarea id="input" placeholder="INPUT: enter plaintext or diffused text here ... (A - Z or a - z), (0 - 9)"
+            autofocus></textarea>
+          <div class="txtLen_txtInverse">
+            <div id="ltrsLen"></div>
+            <div id="dgtsLen"></div>
+          </div>
+          <div class="txtLen_txtInverse">
+            <div id="ltrsInverse"></div>
+            <div id="sync"></div>
+            <div id="dgtsInverse"></div>
+          </div>
+        </section>
+
+        <!-- Output Textarea + 8 Buttons -->
+        <section class="box">
+          <!-- <label for="output">Output:</label> -->
+          <textarea id="output" placeholder="OUTPUT: diffused text or plaintext appears here ..." readonly></textarea>
+          <div class="buttons">
+            <div class="si">
+              <!-- Label indicating the Substitution Index for Letters (SIL)  -->
+              <label id="_PLabelL">SIL
+                <input id="_SIndexL" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
+              </label>
+              <!-- Label indicating the Substitution Index for Digits (SID)  -->
+              <label id="_PLabelD">SID
+                <input id="_SIndexD" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
+              </label>
+            </div>
+            <div id="ips"> <!-- initial: span/class -->
+              <div>
+                <!-- choose interval in seconds -->
+                <select id="interval">
+                  <option value="1000">1s</option>
+                  <option value="1500">1.5s</option>
+                  <option value="2000">2s</option>
+                  <option value="2500">2.5s</option>
+                  <option value="3000">3s</option>
+                </select>
+
+                <!-- Play button -->
+                <button class="button" type="button" id="btn_play">
+                  Play
+                </button>
+                <!-- stop button -->
+                <button class="button" type="button" id="btn_stop">
+                  Stop
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="buttons">
+            <!-- Previous orbit button -->
+            <button class="button" type="button" id="btn1">
+              << </button>
+                <!-- First orbit button -->
+                <button class="button" type="button" onclick="getFirstOrbit()">
+                  First orbit
+                </button>
+                <!-- Last orbit button -->
+                <button class="button" type="button" onclick="getLastOrbit()">
+                  Last orbit
+                </button>
+                <!-- Next orbit button -->
+                <button class="button" type="button" id="btn2">
+                  >>
+                </button>
+                <br>
+                <!-- Orbit at specified index button -->
+                <button class="button" type="button" onclick="getOrbitAt()">
+                  Orbit at index
+                </button>
+                <!-- Label indicating letters orbit index -->
+                <label id="indexLabelL" class="index">
+                  OIL<input id="indexL" class="orbitIndex" type="number" min="1" placeholder="no." />
+                </label>
+                <!-- Label indicating digits orbit index -->
+                <label id="indexLabelD" class="index">
+                  OID<input id="indexD" class="orbitIndex" type="number" min="1" placeholder="no." />
+                </label>
+
+                <!-- Reset textarea input and output -->
+                <button class="button" type="button" onclick="resetTextAreaInput()">reset</button>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Side (Iteration) -->
+      <div class="right-side diffuser">
+        <h2 class="diffuser-title">West Diffusion Iteration</h2>
+        <section class="box">
+          <!-- <label for="printText">output2:</label> -->
+          <textarea id="printText"
+            placeholder="OUTPUT: orbits or collisions of text and or digits gets printed here ..." readonly></textarea>
+          <div class="buttons">
+            <!-- Print all orbit button -->
+            <button class="button" type="button" onclick="printAllOrbits()">
+              Print all orbits
+            </button>
+            <!-- Print collision button where f(x) = f(y), x!=y -->
+            <button class="button" type="button" onclick="printCollisions()">
+              Print collisions
+            </button>
+            <br>
+            <!-- Print orbit within specified range starting from the first orbit button -->
+            <button class="button" type="button" onclick="printOrbitsInRange()">
+              Print range
+            </button>
+            <!-- Label indicating the range of orbits for letters -->
+            <label id="rangeLabelL" class="index">
+              OIL<input id="rangeL" class="myInput" type="number" min="2" placeholder="no." />
+            </label>
+            <!-- Label indicating the range of orbits for digits -->
+            <label id="rangeLabelD" class="index">
+              OID<input id="rangeD" class="myInput" type="number" min="2" placeholder="no." />
+            </label>
+            <!--reset button-->
+            <button class="button" type="button" onclick="resetPrintOutPut()">
+              reset
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="container_wrtup">
+
+      <!-- PROGRAM DESCRIPTION -->
+      <div>
+
+        <section class="section">
+          <details>
+            <summary>
+              <h2>Program Description</h2>
+            </summary>
+
+            <section class="section">
+              <details open>
+                <summary>
+                  <h3>Orbit Navigation Buttons</h3>
+                </summary>
+                <ul>
+                  <li><span class="buttons"><button class="button" type="button">Play</button></span> Iterates the input
+                    continuously according to a user-defined delay (interval).</li>
+                  <li><span class="buttons"><button class="button" type="button">Stop</button></span> Stops the current
+                    iteration process.</li>
+                  <li><span class="buttons"><button class="button" type="button">First orbit</button></span> Returns the
+                    very first orbit of the input.</li>
+                  <li><span class="buttons"><button class="button" type="button">Last orbit</button></span> Returns the
+                    last orbit in the iterated sequence.</li>
+                  <li><span class="buttons"><button class="button" type="button">&lt;&lt;</button></span> Returns the
+                    previous orbit relative to the current one.</li>
+                  <li><span class="buttons"><button class="button" type="button">&gt;&gt;</button></span> Returns the
+                    next orbit relative to the current one.</li>
+                  <li><span class="buttons"><button class="button" type="button">Orbit at index</button></span> Jumps to
+                    the orbit at a user-specified index.
+                    (Two input fields are provided: <label>
+                      <strong>OIL</strong><input class="input_info" value="2" placeholder="no." readonly />
+                    </label> for letters and <label>
+                      <strong>OID</strong><input class="input_info" value="2" placeholder="no." readonly />
+                    </label> for digits.).
+                    Both have their default value set to 2.
+                  </li>
+                </ul>
+
+              </details>
+            </section>
+
+            <section class="section">
+              <details>
+                <summary>
+                  <h3>Substitution Index (SIL & SID)</h3>
+                </summary>
+                <p>
+                  When input length is odd, the <b>Substitution Index</b> is used:
+                </p>
+                <ul>
+                  <li>
+
+                    <strong>SIL</strong>
+                    (Substitution Index for Letters): Specifies the substituted index for odd-length letter inputs.
+                    Range: 0 to (letters length − 1).
+                  </li>
+                  <li>
+                    <strong>SID</strong>
+                    (Substitution Index for Digits): Specifies the substituted index for odd-length digit inputs.
+                    Range: 0 to (digits length − 1).
+                  </li>
+                </ul>
+                <p>
+                  If <strong>SIL</strong> or <strong>SID</strong> is left blank or set to a negative number, no
+                  substitution is performed.
+                  In this case, the orbits do not usually converge back to the original input but still converge to a
+                  fixed point.
+                  <strong>SIL</strong> and <strong>SID</strong> are hidden by default with a default value of 0.
+                </p>
+              </details>
+            </section>
+
+            <section class="section">
+              <details>
+                <summary>
+                  <h3>Orbit Index (OIL &amp; OID)</h3>
+                </summary>
+
+                <p>
+                  The <strong>Orbit Index</strong> is the integer label that specifies the position of an iterate
+                  in the sequence generated by West diffusion.
+                  It corresponds to the <em>power</em> of the West matrix.
+                </p>
+
+                <ul>
+                  <li>
+                    <strong>OIL</strong>
+                    (Orbit Index for Letters): Specifies the orbit index $r$ for alphabetic inputs.
+                    Range: $r \geq 1$.
+                  </li>
+
+                  <li>
+                    <strong>OID</strong>
+                    (Orbit Index for Digits): Specifies the orbit index $r$ for numeric inputs.
+                    Range: $r \geq 1$.
+                  </li>
+                </ul>
+
+                <p>
+                  Orbit indices are not left blank or empty.
+                  The minimum index is $r=1$, while the maximum cannot be predetermined: it is reached only when the
+                  iteration converges or cycles back to the original input.
+                </p>
+
+                <h4>Iteration Form</h4>
+                <p>
+                  Let $F$ denote the West diffusion map, then successive orbits are:
+                </p>
+                <p class="latexEqnPara">
+                  $X^{(1)} = F(A), \quad X^{(2)} = F^2(A), \quad X^{(3)} = F^3(A), \; \dots$
+                </p>
+                <p>
+                  where $r$ (the orbit index) counts the number of iterations of $F$.
+                </p>
+
+                <h4>Matrix-Power Form</h4>
+                <p>
+                  In matrix notation, with $\mathcal{W}$ the West matrix and modulus $N$ (26 for letters, 10 for
+                  digits):
+                </p>
+                <p class="latexEqnPara">
+                  $X^{(r)} \equiv \mathcal{W}^{\,r}\,A \pmod{N}, \qquad r=1,2,3,\dots$
+                </p>
+
+                <h4>Odd-Length Inputs</h4>
+                <p>
+                  For odd input lengths, the transformation is normally iterated <em>without substitution</em>.
+                  However, if reversibility is required, the <strong>Substitution Index</strong> (SIL for letters, SID
+                  for digits) is applied to substitute the Reconstruction sum $x_0$ at a chosen coordinate.
+                </p>
+                <p class="latexEqnPara">
+                  $X_{\text{sub}}^{(r)} = F_{\text{sub}}^{\,r}(A), \qquad r=1,2,3,\dots$
+                </p>
+
+                <h4>Example — Plaintext DEFEND (letters)</h4>
+                <p>
+                  For the 6-letter input <strong>DEFEND</strong>, the first six orbits (OIL $=1\dots6$) are:
+                </p>
+                <ol style="font-family:monospace; padding-left:1.2em;">
+                  <li>TITGDN</li>
+                  <li>FKBMLZ</li>
+                  <li>JWVQJF</li>
+                  <li>NAZWXZ</li>
+                  <li>ZOLMPN</li>
+                  <li>NCVGXB</li>
+                </ol>
+                <p>
+                  The full cycle period for DEFEND is 12 iterations, at which the input repeats.
+                </p>
+
+                <h4>Example — Digits 8532</h4>
+                <p>
+                  For the 4-digit input <strong>8532</strong>, the six orbits (OID $=1\dots6$) are:
+                </p>
+                <ol style="font-family:monospace; padding-left:1.2em;">
+                  <li>4354</li>
+                  <li>2754</li>
+                  <li>6990</li>
+                  <li>0374</li>
+                  <li>0316</li>
+                  <li>8532</li>
+                </ol>
+                <p>
+                  The cycle period for 8532 is 6 iterations, returning exactly to the original input.
+                </p>
+
+                <h4>Summary</h4>
+                <ul>
+                  <li><b>OIL:</b> Orbit Index for Letters (modulus $26$, default = 2).</li>
+                  <li><b>OID:</b> Orbit Index for Digits (modulus $10$, default = 2).</li>
+                  <li>The orbit index $r$ specifies both the iterate number and the exponent of the West matrix.</li>
+                  <li>Minimum $r=1$; maximum $r$ is determined by the cycle length.</li>
+                  <li>Cycle period for DEFEND (letters): 12 iterations.</li>
+                  <li>Cycle period for 8532 (digits): 6 iterations.</li>
+                  <li>Substitution Index substitution (SIL/SID) is applied only if reversibility is required.</li>
+                </ul>
+
+              </details>
+            </section>
+
+            <section class="section">
+              <details>
+                <summary>
+                  <h3>Printing Options</h3>
+                </summary>
+                <ul>
+                  <li>
+                    <span class="buttons"><button class="button" type="button">Print all orbits</button></span>
+                    Displays all orbits of the given input.
+                    (Recommended only for short inputs due to potentially huge orbit counts.)
+                  </li>
+                  <li>
+                    <span class="buttons"><button class="button" type="button">Print range</button></span>
+                    Displays orbits within a user-specified range.
+                    (Inputs:
+                    <strong>OIL</strong>
+                    for letters and
+                    <strong>OID</strong> for digits.). Both have their default value set to 2.
+                  </li>
+                  <li>
+                    <span class="buttons"><button class="button" type="button">Print collisions</button></span>
+                    Shows the collision sets for odd-length inputs.
+                    To enable this, <strong>SIL</strong>
+                    or <strong>SID</strong>
+                    must be empty or negative, ensuring no substitution is applied.
+                  </li>
+                </ul>
+              </details>
+            </section>
+
+        </section>
+      </div>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>The NEWS Family</h2>
+          </summary>
+          <p>
+            The diffusion algorithms (<a href="north_diffusion.html">North</a>, <a href="east_diffusion.html"">East</a>, 
+      <a href=" #">West</a>, <a href="south_diffusion.html"">South</a>, <a href="
+              northOdd_diffusion.html"">NorthOdd</a>, <a href="eastOdd_diffusion.html"">EastOdd</a>, 
+      <a href=" westOdd_diffusion.html"">WestOdd</a>, <a href="southOdd_diffusion.html"">SouthOdd</a>) form the 
+      <b>NEWS family</b> of transformations.  
+      They were designed for diffusing plaintext in cryptographic contexts,  
+      and currently power the <a href=" https://palestineguards.w3spaces.com" target="_blank">NEWS Cipher</a>.
+            By equalizing the statistical frequency of plaintext characters, these algorithms increase
+            resistance to frequency analysis and other forms of cryptanalysis.
+          </p>
+          <p>
+            The idea of diffusion was introduced by <b>Claude Shannon</b>, the father of information theory.
+            In Shannon’s sense, diffusion ensures that the influence of a single plaintext character
+            is spread over many ciphertext symbols.
+            This prevents direct correspondence between input and output distributions,
+            which is critical for concealing language patterns.
+            Our version of diffusion is mathematically grounded, relying on structured transformations
+            that guarantee reversibility under modular arithmetic.
+          </p>
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Strength of NEWS Diffusion Algorithm</h2>
+          </summary>
+          <p>
+            The NEWS diffusion algorithms (North, East, West, South) operate on both
+            even and odd-length inputs, spreading each input across all outputs to
+            produce a strong avalanche effect. For odd lengths, a substitution is
+            applied by replacing one output index $x_k$ with the <em>Reconstruction sum</em>
+            $x_0 = \sum^n_{k=1} A_k$ for North, $x_0 = - \sum^n_{k=1} A_k$ for East,
+            $x_0 = \sum^n_{k=1} (-1)^{k+1} A_k$ for West and $x_0 = \sum^n_{k=1} (-1)^k A_k$ for South
+            to maintain reversibility. The specialized variants
+            (NorthOdd, EastOdd, WestOdd, SouthOdd) handle only odd-length inputs and
+            ensure correct inversion while preserving diffusion strength. Each iteration
+            of NEWS produces a distinct transformation matrix $M$, and repeated iterations
+            correspond to matrix exponentiation $M^i$, further enhancing mixing. Although
+            the number of iterations is finite, it can be very large. Efficiency is
+            achieved by reducing the complexity from $O(n^2)$ matrix-based operations to
+            compact $O(n)$ procedures, while flattening letter or symbol frequencies to
+            resist statistical analysis.
+          </p>
+        </details>
+      </section>
+      <section class="section">
+        <details>
+          <summary>
+            <h2>West: Matrix and Recursive Formula</h2>
+          </summary>
+          <p>
+            For an input vector
+            $A = (A_{1}, A_{2}, \dots, A_{n})$ over the integers,
+            the <b>West diffusion</b> is defined modulo $N$ (with $N \geq 2$) as:
+          </p>
+
+          <p class="latexEqnPara">
+            $A_0 = 0,$
+            $x_{0} = \sum_{k=1}^{n} (-1)^{k+1} A_{k} = A_{1} - A_{2} + A_{3} - A_{4} + \cdots + (-1)^{n+1} A_{n},$ <br>
+            $x_{k} \equiv A_{k} - x_{k-1} - A_{k-1} \pmod{N},$ <br>
+            $k = 1, 2, \dots, n$
+          </p>
+
+          <p>
+            This compact recursive definition generates all diffused outputs.
+            It ensures strong interdependence between consecutive elements,
+            producing avalanche-like behavior consistent with Shannon’s principle of diffusion.
+          </p>
+
+          <p class="latexEqnPara">
+            In matrix form, the <strong>West diffusion</strong> transformation is expressed as
+            \[
+            \begin{bmatrix}
+            x_1 \\[4pt]
+            x_2 \\[4pt]
+            x_3 \\[4pt]
+            \vdots \\[4pt]
+            x_n
+            \end{bmatrix}
+            \equiv
+            \begin{bmatrix}
+            0 & 1 & -1 & \cdots & (-1)^{\,n} \\
+            -1 & 0 & 1 & \cdots & (-1)^{\,n+1} \\
+            1 & -1 & 0 & \cdots & (-1)^{\,n} \\
+            \vdots & \vdots & \vdots & \ddots & \vdots \\
+            (-1)^{\,n} & (-1)^{\,n+1} & (-1)^{\,n} & \cdots & 0
+            \end{bmatrix}
+            \begin{bmatrix}
+            A_1 \\[4pt]
+            A_2 \\[4pt]
+            A_3 \\[4pt]
+            \vdots \\[4pt]
+            A_n
+            \end{bmatrix}
+            \pmod{N}.
+            \]
+            Each row follows an alternating sign pattern with $0$ on the diagonal,
+            positive entries immediately above the diagonal, and signs alternating outward,
+            forming a skew-symmetric matrix.
+          </p>
+
+          <p>
+            For even $n$, the determinant of this matrix is always $1$, hence it is invertible modulo $N$.
+            For odd $n$, the determinant is always $0$, so the transformation is non-invertible unless substitution via
+            the
+            <strong><i>Substitution Index</i></strong> is applied, which yields a determinant of $\pm 1$ depending on
+            the row or column substituted.
+          </p>
+
+          <p>
+            To make the matrix for odd $n$ invertible with determinant $\pm 1$, we can substitute any single row or
+            column with the <strong><i>West Reconstruction vector</i></strong> $[\, -1,\,1,\,-1,\,\dots,\,1,\,-1 \,],
+            \quad n \ \text{odd}$.
+
+          </p>
+
+          <p>
+            A key advantage of the recursive form is that it imposes <b>no restriction on $n$</b>.
+            This makes it possible to diffuse an entire input without splitting it into blocks.
+            Moreover, while a matrix-based approach would require $O(n^{2})$ operations and be constrained by system
+            limits on matrix size,
+            the recursive definition runs in $O(n)$ time and can efficiently handle arbitrarily long inputs.
+          </p>
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Universality of the West Diffusion Algorithm</h2>
+          </summary>
+          <p>
+            Thanks to its modular formulation, the West algorithm is <b>universal</b>:
+            it extends naturally beyond English letters and digits to other alphabets, languages, and symbol sets,
+            provided the alphabet can be mapped into integers modulo $N$.
+          </p>
+
+          <p class="latexEqnPara">
+            The guarantee of universality comes from the determinant condition:
+            \[
+            \gcd(\det(M), N) = \gcd(\pm 1, N) = 1, \qquad N \geq 2,
+            \]
+            which ensures that whenever the determinant is $\pm 1$, the transformation matrix $M$ is invertible modulo
+            $N$.
+          </p>
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Format-Preserving Diffusion</h2>
+          </summary>
+          <p>
+            Traditional diffusion layers in block ciphers (e.g., AES’s MixColumns)
+            operate over binary fields and expand ciphertext into formats unsuitable
+            for legacy databases or constrained applications. By contrast,
+            <strong>Format-Preserving Diffusion</strong> ensures that the output
+            remains in the same domain as the input (letters, digits, or mixed
+            alphanumeric), allowing direct integration into systems that require
+            fixed formats.
+          </p>
+
+          <h3>West Function as a Diffusion Primitive</h3>
+          <p>
+            The <strong>West</strong> function achieves lightweight format-preserving
+            diffusion through its recursive definition:
+          </p>
+          <p class="latexEqnPara">
+            $A_0 = 0,$
+            $x_{0} = \sum_{k=1}^{n} (-1)^{k+1} A_{k} = A_{1} - A_{2} + A_{3} - A_{4} + \cdots + (-1)^{n+1} A_{n},$ <br>
+            $x_{k} \equiv A_{k} - x_{k-1} - A_{k-1} \pmod{N},$ <br>
+            $k = 1, 2, \dots, n$
+          </p>
+          <p>
+            In matrix form, the transformation corresponds to a skew-symmetric matrix
+            with determinant ±1. This property guarantees <em>reversibility</em> under
+            modular arithmetic, making the West function suitable for format-preserving
+            settings. After diffusion, one output variable may be replaced by the
+            Reconstruction sum $x_{0}$ to maintain the original length, without breaking invertibility.
+          </p>
+
+          <h3>Why It Is Format-Preserving</h3>
+          <ul>
+            <li><strong>Compact and recursive:</strong> No large state storage needed;
+              efficient in constrained environments.</li>
+            <li><strong>Domain closure:</strong> All operations are modular, keeping
+              output values within the same alphabet or numeric set as the input.</li>
+            <li><strong>Invertibility:</strong> Determinant ±1 ensures the diffusion
+              can always be reversed, satisfying the requirements of FPE.</li>
+            <li><strong>Collision control:</strong> For odd input lengths, substitution
+              with the Reconstruction sum preserves both reversibility and format.</li>
+          </ul>
+
+          <h3>Application</h3>
+          <p>
+            Using the West function as a format-preserving diffusion layer allows
+            sensitive data (credit card numbers, identifiers, plaintext messages)
+            to be transformed without breaking field constraints. This makes it a
+            natural companion to higher-level format-preserving encryption schemes,
+            providing lightweight and mathematically grounded diffusion.
+          </p>
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Iterated Diffusion with West</h2>
+          </summary>
+
+          <p>
+            In this implementation, <strong>West diffusion</strong> operates on English letters (A–Z or a–z)
+            and digits (0–9), with outputs taken modulo $N$,
+            where $N = 26$ for letters, $N = 10$ for digits,
+            and in general $N \geq 2$.
+          </p>
+
+          <p>
+            Iterating <strong>West diffusion</strong> produces a sequence of <b>orbits</b>.
+            The first application yields the <b>first orbit</b>, and each subsequent application produces
+            the next orbit in the sequence.
+          </p>
+
+          <p>
+            For even-length inputs, orbits always converge back to the original input after finitely many steps.
+            For odd-length inputs, a substitution is required: the <strong><i>Reconstruction sum</i></strong> $x_{0}$ is
+            placed into
+            one output position, called the <strong><i>Substitution Index</i></strong>.
+            If no substitution is provided, orbits typically converge to a fixed point rather than the original input,
+            except in rare special cases.
+          </p>
+
+          <p>
+            Execution speed depends on both input size and the requested orbit index/range.
+            <b>Important:</b> use <span class="buttons"><button class="button" type="button">Print all
+                orbits</button></span>
+            only for short inputs, since orbit counts can easily grow into the millions.
+          </p>
+
+          <hr />
+
+          <h3>Example 1 — Even length: ATTACKATDAWN</h3>
+          <div style="column-count: 3; column-gap: 2em;">
+            <ol class="iterateOrb">
+              <li>PEWLRRZUQHPC</li>
+              <li>SXVUMOUBVWMB</li>
+              <li>VKOLHVLWYDNC</li>
+              <li>APSIOAQVHYMD</li>
+              <li>HISBFHJWQBNE</li>
+              <li>ITRSMQMBTSUX</li>
+              <li>PWCZVJNCQJTK</li>
+              <li>GBFSEKUVTAKH</li>
+              <li>ZWIFHZLQIZLM</li>
+              <li>IPXACQWJJIEX</li>
+              <li>LWMRLDDKQJNG</li>
+              <li>MZROGMOTNGYV</li>
+              <li>XQCVXJTMILHQ</li>
+              <li><strong>ATTACKATDAWN</strong></li>
+            </ol>
+          </div>
+
+          <hr />
+
+          <h3>Example 2 — Odd length with substitution: SHOOT</h3>
+          <div style="column-count: 4; column-gap: 2em;">
+            <ol class="iterateOrb">
+              <li>EBGUL</li>
+              <li>ATMCP</li>
+              <li>GZUWR</li>
+              <li>WJMQF</li>
+              <li>OFYGJ</li>
+              <li>KNGCB</li>
+              <li>CVYYB</li>
+              <li>IZEWH</li>
+              <li>YHYUR</li>
+              <li>MXUCV</li>
+              <li>CBWMH</li>
+              <li>SPGKL</li>
+              <li>KPCCZ</li>
+              <li>UPYCV</li>
+              <li>WXMSB</li>
+              <li>UZQQT</li>
+              <li>OZSIV</li>
+              <li>URCOZ</li>
+              <li>QTSUR</li>
+              <li>MZACV</li>
+              <li>GHUIL</li>
+              <li>WRWSL</li>
+              <li>UTMKJ</li>
+              <li>MRCWD</li>
+              <li>EXOGB</li>
+              <li>QFMGP</li>
+              <li>GFCSR</li>
+              <li>CVCOL</li>
+              <li>GXKCV</li>
+              <li>MXQCR</li>
+              <li>UTAMD</li>
+              <li>SXKCP</li>
+              <li>SFIKD</li>
+              <li>OJUIL</li>
+              <li>CJCMR</li>
+              <li>AFOWJ</li>
+              <li>WBIAN</li>
+              <li>QZIKD</li>
+              <li>SLYEP</li>
+              <li>QRWKB</li>
+              <li>MXIGL</li>
+              <li>CBKOR</li>
+              <li>OLYGX</li>
+              <li>SBMWV</li>
+              <li>CTSSH</li>
+              <li>QFUGJ</li>
+              <li>IHIEZ</li>
+              <li>EVGQF</li>
+              <li>ERUQZ</li>
+              <li>QZESR</li>
+              <li>UNSWD</li>
+              <li>GFAED</li>
+              <li>ATCCX</li>
+              <li>EXMOH</li>
+              <li>MBOOF</li>
+              <li>QTUGL</li>
+              <li>WJSUL</li>
+              <li>WNWGL</li>
+              <li>KFEGZ</li>
+              <li>CNMQD</li>
+              <li>OXCCL</li>
+              <li>CXISR</li>
+              <li>MFGEV</li>
+              <li>ELQIJ</li>
+              <li>KNSAB</li>
+              <li>QJWMP</li>
+              <li>GJEMR</li>
+              <li>GDSQP</li>
+              <li>ULEUF</li>
+              <li>YVYST</li>
+              <li>CBCSJ</li>
+              <li>URKGL</li>
+              <li>SVYYH</li>
+              <li>EPOMX</li>
+              <li>OVEUR</li>
+              <li>UNWUD</li>
+              <li>MLYAJ</li>
+              <li>IVSKZ</li>
+              <li>UZYUV</li>
+              <li>UFUCZ</li>
+              <li>GXSQH</li>
+              <li>SDSGL</li>
+              <li>MFKEB</li>
+              <li>OVKKN</li>
+              <li>GZQKT</li>
+              <li>GTYWN</li>
+              <li>CJWCP</li>
+              <li>CHGAN</li>
+              <li>ORIMB</li>
+              <li>UJIWT</li>
+              <li>QLOAX</li>
+              <li>QVIET</li>
+              <li>SHGQZ</li>
+              <li>AXCIB</li>
+              <li>YVKWX</li>
+              <li>ONCKR</li>
+              <li>KVUOT</li>
+              <li>OPKKV</li>
+              <li>UHOMZ</li>
+              <li>OHAYP</li>
+              <li>YDQIJ</li>
+              <li>MTUYD</li>
+              <li>SNOQP</li>
+              <li>SVGWD</li>
+              <li>KVQAH</li>
+              <li>MNICF</li>
+              <li>KZWYF</li>
+              <li>OTEYJ</li>
+              <li>KBKKB</li>
+              <li>KRSIJ</li>
+              <li>MJSYD</li>
+              <li>ALYIX</li>
+              <li>CNAKF</li>
+              <li>KTUQF</li>
+              <li>AZCUV</li>
+              <li>EDASJ</li>
+              <li>SNKIJ</li>
+              <li>QTEUH</li>
+              <li>OBKGH</li>
+              <li>YXMKR</li>
+              <li>UVUED</li>
+              <li>SZAKP</li>
+              <li>YNOWJ</li>
+              <li>MDYKD</li>
+              <li>AFQWX</li>
+              <li>MRUMP</li>
+              <li>SLSAD</li>
+              <li>CDEEZ</li>
+              <li>YXEWZ</li>
+              <li>IJYUJ</li>
+              <li>MFKMD</li>
+              <li>IPQMF</li>
+              <li>CBAWX</li>
+              <li>CZAWF</li>
+              <li>MHUCH</li>
+              <li>ENAIX</li>
+              <li>GLCGJ</li>
+              <li>AZSMR</li>
+              <li>YXWYH</li>
+              <li>GHSKZ</li>
+              <li>GBKIH</li>
+              <li>ODGSH</li>
+              <li>GHWQZ</li>
+              <li>EZQEF</li>
+              <li>WNEKR</li>
+              <li>UPCED</li>
+              <li>GHGWD</li>
+              <li>MHSYJ</li>
+              <li>IRUMZ</li>
+              <li>YZEOZ</li>
+              <li>OROWP</li>
+              <li>ETEEP</li>
+              <li>ALAAL</li>
+              <li>ALEWP</li>
+              <li>MXWWX</li>
+              <li>MLOMP</li>
+              <li>SFYAD</li>
+              <li>OJKSL</li>
+              <li>IPMWX</li>
+              <li>GFSSJ</li>
+              <li>KDKQB</li>
+              <li>CLWKB</li>
+              <li>ELAOD</li>
+              <li>ILEKF</li>
+              <li>WRCER</li>
+              <li>UTSKD</li>
+              <li>MRIKJ</li>
+              <li>CVWGT</li>
+            </ol>
+          </div>
+
+          <hr />
+
+          <h3>Example — Odd length without substitution: SHOOT</h3>
+          <div style="column-count: 4; column-gap: 2em;">
+            <ol class="iterateOrb">
+              <li>OBGUL</li>
+              <li>EJWSZ</li>
+              <li>GZOIZ</li>
+              <li>UZQEN</li>
+              <li>AFMCH</li>
+              <li>ORQAF</li>
+              <li>WHSSN</li>
+              <li>URUGP</li>
+              <li>OJUSR</li>
+              <li>QFGSH</li>
+              <li>KFWQZ</li>
+              <li>AVWYL</li>
+              <li>MJSKD</li>
+              <li>YZKIL</li>
+              <li>MPWCB</li>
+              <li>UJYIR</li>
+              <li>CNCIB</li>
+              <li>STWKJ</li>
+              <li>YDAOL</li>
+              <li>GZYQH</li>
+              <li>KJQCP</li>
+              <li>GTOYP</li>
+              <li>OZWOD</li>
+              <li>OXASX</li>
+              <li>SRMGZ</li>
+              <li>MNIMH</li>
+              <li>KREAV</li>
+              <li>SPYYX</li>
+              <li>SFEWD</li>
+              <li>UTGMV</li>
+              <li>EVSOV</li>
+              <li>WVCUN</li>
+              <li>AZIKJ</li>
+              <li>SHCAZ</li>
+              <li>GJMMN</li>
+              <li>WHWEX</li>
+              <li>STWMH</li>
+              <li>CZEMJ</li>
+              <li>YZGCV</li>
+              <li>ABGQD</li>
+              <li>ITMYP</li>
+              <li>QVYOD</li>
+              <li>IXGKF</li>
+              <li>WTQOH</li>
+              <li>KNKOF</li>
+              <li>MRGYT</li>
+              <li>QPASD</li>
+              <li>EVQCJ</li>
+              <li>YTCKX</li>
+              <li>ERSQX</li>
+              <li>SVGSP</li>
+              <li>SLAML</li>
+              <li>MHIEV</li>
+              <li>INOIJ</li>
+              <li>YHUAB</li>
+              <li>MXQQL</li>
+              <li>MZUGP</li>
+              <li>WREIB</li>
+              <li>UBMSB</li>
+              <li>GBKWN</li>
+              <li>AVOYT</li>
+              <li>MJKAV</li>
+              <li>ETIIN</li>
+              <li>GJGUL</li>
+              <li>MRGIJ</li>
+              <li>KVUIT</li>
+              <li>QVEKB</li>
+              <li>AFECP</li>
+              <li>ORIQX</li>
+              <li>CBQSP</li>
+              <li>OLEYZ</li>
+              <li>GRCSJ</li>
+              <li>YNYSZ</li>
+              <li>IHEQR</li>
+              <li>CXAMP</li>
+              <li>UBCKT</li>
+              <li>QRKYL</li>
+              <li>UHMCL</li>
+              <li>MBEMX</li>
+              <li>MDAID</li>
+              <li>IJOUB</li>
+              <li>ONSOT</li>
+              <li>QJWAF</li>
+              <li>ILCCD</li>
+              <li>IVWEX</li>
+              <li>GHUOF</li>
+              <li>WFIMF</li>
+              <li>EFYGN</li>
+              <li>ABSQR</li>
+              <li>ITYAB</li>
+              <li>UROON</li>
+              <li>ETEWD</li>
+              <li>IHEOT</li>
+              <li>YBWOR</li>
+              <li>CBUYF</li>
+              <li>AZUKX</li>
+              <li>SHOCL</li>
+              <li>KFCMX</li>
+              <li>SDUQV</li>
+              <li>EHKMT</li>
+              <li>QNQMV</li>
+              <li>OJUCH</li>
+              <li>KLAIX</li>
+              <li>WFKYR</li>
+              <li>CHYQD</li>
+              <li>WJIKD</li>
+              <li>IFUIL</li>
+              <li>IPAOP</li>
+              <li>OTSWF</li>
+              <li>SNMSR</li>
+              <li>CTGAZ</li>
+              <li>ODKKP</li>
+            </ol>
+          </div>
+
+          <hr />
+
+        </details>
+
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Inverse Transformations</h2>
+          </summary>
+          <p>
+            The NEWS algorithms exhibit the following inversion rules:
+          </p>
+          <ul>
+            <li><b>Even input length:</b> the inverse of <strong>West</strong> is equivalent to
+              <a href="east_diffusion.html">East</a>, and vice-versa.
+            </li>
+            <li><b>Odd input with substitution:</b> the inverse of <strong>West</strong>
+              (with <i>Substitution Index</i> substituted) is
+              <a href="westOdd_diffusion.html">WestOdd</a>, and vice-versa.
+              To undiffuse correctly, users must ensure the same values of <label><strong>SIL</strong>
+                <input class="input_info" placeholder="no." readonly />
+              </label>, <label><strong>SID</strong>
+                <input class="input_info" placeholder="no." readonly />
+              </label>, <label><strong>OIL</strong>
+                <input class="input_info" placeholder="no." readonly />
+              </label>, and <label><strong>OID</strong>
+                <input class="input_info" placeholder="no." readonly />
+              </label> are used as in the diffusion step.
+            </li>
+            <li><b>Odd input without substitution:</b> no inverse exists, since
+              $\det(\text{skew-symmetric matrix}) = 0$ when $n$ is odd.</li>
+          </ul>
+
+          <p><b>Note:</b> For correct undiffusion, ensure that the inputs for both letters and digits are either <i>both
+              even</i> or <i>both odd</i>.
+            If one is even and the other odd, two separate inverses must be applied since even and odd inputs follow
+            different inverse rules.
+            If an input is odd (letters or digits) then the <label><strong>SIL</strong>
+              <input class="input_info" placeholder="no." readonly />
+            </label> or <label><strong>SID</strong>
+              <input class="input_info" placeholder="no." readonly />
+            </label> index appears; otherwise, it is hidden for even length inputs.
+            To synchronize, users may add an extra letter or digit so that both inputs are either odd or even.</p>
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>West Collision Set</h2>
+          </summary>
+
+          <p>
+            For odd-length inputs, the <strong>West function</strong> has no inverse matrix.
+            Instead, infinitely many HLDEs produce identical West solutions.
+            These equivalent equations form the <strong>West Collision Set</strong>.
+          </p>
+
+          <h3>General Form</h3>
+          <p class="latexEqnPara">
+            \[
+            (A_1 - t)x_1 + (A_2 - t)x_2 + (A_3 - t)x_3 + \cdots + (A_n - t)x_n = 0,
+            \]
+            \[
+            \quad t \in \mathbb{Z}, \; n \; \text{odd}.
+            \]
+          </p>
+          <p>
+            For every integer $t$, the West function produces the same solution set because all multiples of $t$ cancel.
+            Under modular arithmetic $\bmod N$, the collision set has exactly $N$ distinct members.
+          </p>
+
+          <h3>West Matrix (General)</h3>
+          <p>
+            The West matrix is skew-symmetric: it has $0$ on the diagonal, alternating $1, -1, 1, \dots$ on the upper
+            diagonals,
+            and the negatives of these values on the lower diagonals.
+            For odd $n$, this structure forces a linear dependence among the outputs.
+          </p>
+          <p class="latexEqnPara">
+            \[
+            \mathbf{x} =
+            \begin{bmatrix}
+            0 & 1 & -1 & 1 & \cdots & (-1)^{\,n+1} \\
+            -1 & 0 & 1 & -1 & \cdots & (-1)^{\,n} \\
+            1 & -1 & 0 & 1 & \cdots & (-1)^{\,n-1} \\
+            \vdots & \vdots & \vdots & \ddots & \ddots & \vdots \\
+            (-1)^{\,n-1} & (-1)^{\,n-2} & (-1)^{\,n-3} & \cdots & 0 & 1 \\
+            (-1)^{\,n} & (-1)^{\,n-1} & (-1)^{\,n-2} & \cdots & -1 & 0
+            \end{bmatrix}
+            \begin{bmatrix}
+            A_1 - t \\[1mm]
+            A_2 - t \\[1mm]
+            A_3 - t \\[1mm]
+            \vdots \\[1mm]
+            A_{n-1} - t \\[1mm]
+            A_n - t
+            \end{bmatrix}
+            \]
+          </p>
+          <p>
+            Expanding shows that the terms in $t$ vanish, and the resulting $x_1, x_2, \dots, x_n$ always satisfy a
+            fixed linear relation.
+            This relation is the built-in <b>collision condition</b>.
+          </p>
+
+          <h3>Example with n = 3</h3>
+          <p class="latexEqnPara">
+            \[
+            (A_1 - t)x_1 + (A_2 - t)x_2 + (A_3 - t)x_3 = 0.
+            \]
+          </p>
+          <p><b>Matrix:</b></p>
+          <p class="latexEqnPara">
+            \[
+            \begin{bmatrix}
+            x_1 \\ x_2 \\ x_3
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            0 & 1 & -1 \\
+            -1 & 0 & 1 \\
+            1 & -1 & 0
+            \end{bmatrix}
+            \begin{bmatrix}
+            A_1 - t \\ A_2 - t \\ A_3 - t
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            A_2 - A_3 \\
+            -A_1 + A_3 \\
+            A_1 - A_2
+            \end{bmatrix}
+            \]
+          </p>
+          <p>
+            Expanding the corresponding equation, one finds
+            \[ x_1 + x_2 + x_3 = 0, \]
+            which is the collision condition for $n=3$.
+          </p>
+
+          <h3>Example with n = 5</h3>
+          <p class="latexEqnPara">
+            \[
+            (A_1 - t)x_1 + (A_2 - t)x_2 + (A_3 - t)x_3 + (A_4 - t)x_4 + (A_5 - t)x_5 = 0.
+            \]
+          </p>
+          <p><b>Matrix:</b></p>
+          <p class="latexEqnPara">
+            \[
+            \begin{bmatrix}
+            x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            0 & 1 & -1 & 1 & -1 \\
+            -1 & 0 & 1 & -1 & 1 \\
+            1 & -1 & 0 & 1 & -1 \\
+            -1 & 1 & -1 & 0 & 1 \\
+            1 & -1 & 1 & -1 & 0
+            \end{bmatrix}
+            \begin{bmatrix}
+            A_1 - t \\ A_2 - t \\ A_3 - t \\ A_4 - t \\ A_5 - t
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            A_2 - A_3 + A_4 - A_5 \\
+            -A_1 + A_3 - A_4 + A_5 \\
+            A_1 - A_2 + A_4 - A_5 \\
+            -A_1 + A_2 - A_3 + A_5 \\
+            A_1 - A_2 + A_3 - A_4
+            \end{bmatrix}
+            \]
+          </p>
+          <p>
+            Expanding the corresponding equation, one finds
+            \[ x_1 + x_2 + x_3 + x_4 + x_5 = 0, \]
+            which is the collision condition for $n=5$.
+          </p>
+
+          <h3>Example — Plaintext RETREAT (n=7, mod 26)</h3>
+          <p>
+            Using the West function with odd length $n=7$, the plaintext
+            <strong>RETREAT</strong> produces 26 distinct collisions modulo 26.
+            Each collision is paired with its <strong>Reconstruction sum</strong> $x_0$:
+          </p>
+
+          <ul class="collisionSet"
+            style="columns:3; -webkit-columns:3; -moz-columns:3; font-family:monospace; list-style:none; padding-left:0;">
+            <li>FSHFSOH — 0</li>
+            <li>GTIGTSI — 1</li>
+            <li>HUJHUQJ — 2</li>
+            <li>IVKIVRK — 3</li>
+            <li>JWLJWSL — 4</li>
+            <li>KXMKXTM — 5</li>
+            <li>LYNLYUN — 6</li>
+            <li>MZOMZVO — 7</li>
+            <li>NAPNAWP — 8</li>
+            <li>OBQOBXQ — 9</li>
+            <li>PCRPCYR — 10</li>
+            <li>QDSQDZS — 11</li>
+            <li><strong> RETREAT — 12</strong></li>
+            <li>SFUSFBU — 13</li>
+            <li>TGVTGCV — 14</li>
+            <li>UHWUHDW — 15</li>
+            <li>VIXVIEX — 16</li>
+            <li>WJYWJFY — 17</li>
+            <li>XKZXKGZ — 18</li>
+            <li>YLAYLHA — 19</li>
+            <li>ZMBZMIB — 20</li>
+            <li>ANCANJC — 21</li>
+            <li>BODBOKD — 22</li>
+            <li>CPECPLE — 23</li>
+            <li>DQFDQMF — 24</li>
+            <li>ERGERNG — 25</li>
+          </ul>
+
+          <p>
+            Each entry corresponds to one element of the collision set, obtained by
+            varying $t=0,1,\dots,25$.
+            All satisfy the West collision condition and differ only by modular shifts.
+            The Reconstruction sum $x_0$ uniquely identifies the member of the set.
+          </p>
+
+          <h3>Format-Preserving Property</h3>
+          <p>
+            The West collision principle is not limited to letters.
+            It applies to any finite alphabet size $N \geq 2$,
+            ensuring that inputs and outputs always remain in the same format.
+            This makes West diffusion a <strong>format-preserving transformation</strong>.
+          </p>
+
+          <h3>Example — Digits with N=10 (plaintext 11235)</h3>
+          <p>
+            With digits (base 10), the plaintext <strong>11235</strong> ($n=5$) produces 10 distinct collisions:
+          </p>
+
+          <ul class="collisionSet"
+            style="columns:2; -webkit-columns:2; -moz-columns:2; font-family:monospace; list-style:none; padding-left:0;">
+            <li>77891 — 0</li>
+            <li>88902 — 1</li>
+            <li>99013 — 2</li>
+            <li>00124 — 3</li>
+            <li><strong>11235 — 4</strong></li>
+            <li>22346 — 5</li>
+            <li>33457 — 6</li>
+            <li>44568 — 7</li>
+            <li>55679 — 8</li>
+            <li>66780 — 9</li>
+          </ul>
+
+          <p>
+            Each entry is one element of the collision set under modulo $10$.
+            As with alphabetic inputs, the Reconstruction sum $x_0$ uniquely indexes the set members.
+          </p>
+
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Iterated West Matrices and NEWS Numbers (up to $S^4$)</h2>
+          </summary>
+
+          <h3>Even case — $n=4$</h3>
+          <p class="latexEqnPara">
+            \[
+            S =
+            \begin{bmatrix}
+            0 & 1 & -1 & 1 \\
+            -1 & 0 & 1 & -1 \\
+            1 & -1 & 0 & 1 \\
+            -1 & 1 & -1 & 0
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{0,1\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S^2 =
+            \begin{bmatrix}
+            -3 & 2 & 0 & -2 \\
+            2 & -3 & 2 & 0 \\
+            0 & 2 & -3 & 2 \\
+            -2 & 0 & 2 & -3
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{0,2,3\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S^3 =
+            \begin{bmatrix}
+            0 & -5 & 7 & -5 \\
+            5 & 0 & -5 & 7 \\
+            -7 & 5 & 0 & -5 \\
+            5 & -7 & 5 & 0
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{0,5,7\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S^4 =
+            \begin{bmatrix}
+            17 & -12 & 0 & 12 \\
+            -12 & 17 & -12 & 0 \\
+            0 & -12 & 17 & -12 \\
+            12 & 0 & -12 & 17
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{0,12,17\}$
+          </p>
+
+          <p><b>NEWS Numbers (even $n=4$):</b> $\{0,1,2,3,5,7,12,17\}$</p>
+
+          <hr />
+
+          <h3>Odd case — $n=5$ (no substitution)</h3>
+          <p class="latexEqnPara">
+            \[
+            S =
+            \begin{bmatrix}
+            0 & 1 & -1 & 1 & -1 \\
+            -1 & 0 & 1 & -1 & 1 \\
+            1 & -1 & 0 & 1 & -1 \\
+            -1 & 1 & -1 & 0 & 1 \\
+            1 & -1 & 1 & -1 & 0
+            \end{bmatrix}
+            \qquad (\det S = 0)
+            \]
+            <br />
+            Absolute values of entries: $\{0,1\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S^2 =
+            \begin{bmatrix}
+            -4 & 3 & -1 & -1 & 3 \\
+            3 & -4 & 3 & -1 & -1 \\
+            -1 & 3 & -4 & 3 & -1 \\
+            -1 & -1 & 3 & -4 & 3 \\
+            3 & -1 & -1 & 3 & -4
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{1,3,4\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S^3 =
+            \begin{bmatrix}
+            0 & -7 & 11 & -11 & 7 \\
+            7 & 0 & -7 & 11 & -11 \\
+            -11 & 7 & 0 & -7 & 11 \\
+            11 & -11 & 7 & 0 & -7 \\
+            -7 & 11 & -11 & 7 & 0
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{0,7,11\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S^4 =
+            \begin{bmatrix}
+            36 & -29 & 11 & 11 & -29 \\
+            -29 & 36 & -29 & 11 & 11 \\
+            11 & -29 & 36 & -29 & 11 \\
+            11 & 11 & -29 & 36 & -29 \\
+            -29 & 11 & 11 & -29 & 36
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{11,29,36\}$
+          </p>
+
+          <p><b>NEWS Numbers (odd $n=5$, without substitution):</b> $\{0,1,3,4,7,11,29,36\}$</p>
+
+          <hr />
+
+          <h3>Odd case — $n=5$ (with Reconstruction substitution of first row $[1,-1,1,-1,1]$)</h3>
+          <p class="latexEqnPara">
+            \[
+            S_{\text{sub}} =
+            \begin{bmatrix}
+            -1 & 1 & -1 & 1 & -1 \\
+            -1 & 0 & 1 & -1 & 1 \\
+            1 & -1 & 0 & 1 & -1 \\
+            -1 & 1 & -1 & 0 & 1 \\
+            1 & -1 & 1 & -1 & 0
+            \end{bmatrix}
+            \qquad (\det S_{\text{sub}} = \pm 1)
+            \]
+            <br />
+            Absolute values of entries: $\{0,1\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S_{\text{sub}}^2 =
+            \begin{bmatrix}
+            -3 & 2 & 0 & -2 & 4 \\
+            4 & -4 & 3 & -1 & -1 \\
+            -2 & 3 & -4 & 3 & -1 \\
+            0 & -1 & 3 & -4 & 3 \\
+            2 & -1 & -1 & 3 & -4
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{0,1,2,3,4\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S_{\text{sub}}^3 =
+            \begin{bmatrix}
+            7 & -9 & 11 & -9 & 3 \\
+            3 & 1 & -8 & 12 & -12 \\
+            -9 & 6 & 1 & -8 & 12 \\
+            11 & -10 & 6 & 1 & -8 \\
+            -9 & 10 & -10 & 6 & 1
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{1,3,6,7,8,9,10,11,12\}$
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S_{\text{sub}}^4 =
+            \begin{bmatrix}
+            25 & -16 & -4 & 24 & -36 \\
+            -36 & 35 & -26 & 6 & 18 \\
+            24 & -30 & 35 & -26 & 6 \\
+            -4 & 14 & -30 & 35 & -26 \\
+            -16 & 6 & 14 & -30 & 35
+            \end{bmatrix}
+            \]
+            <br />
+            Absolute values of entries: $\{4,6,14,16,18,24,25,26,30,35,36\}$
+          </p>
+
+          <p><b>NEWS Numbers (odd $n=5$, with substitution):</b>
+            $\{0,1,2,3,4,5,6,7,8,9,10,11,12,14,16,18,24,25,26,30,35,36\}$</p>
+
+          <p><b>Remarks:</b></p>
+          <ul>
+            <li>Even $n$ (example $n=4$) gives invertible skew-symmetric West matrices with $\det=\pm1$, producing
+              Pell-type approximants to $\sqrt{2}$ from the NEWS number pairs (e.g. $(3,2),(5,3),(17,12)$). </li>
+            <li>Odd $n$ without substitution has $\det(S)=0$ (no inverse). The <strong><i>Reconstruction
+                  vector</i></strong> $[-1,1,-1,\dots, 1, -1]$ can replace a row/column to give $\det=\pm1$, restoring
+              invertibility. </li>
+            <li>NEWS Numbers arise as absolute values across iterates $S, S^2, S^3, \dots$. With substitution, richer
+              sequences appear (e.g. including $6,7,8,9,10,11,12,14,16,18,24,25,26,30,35,36$). </li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Applications of West Diffusion</h2>
+          </summary>
+          <p>Below are some applications of West diffusion</p>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Format-Preserving Encryption (FPE): NEWS Cipher</h3>
+              </summary>
+              <p>
+                West diffusion provides strong avalanche while preserving the input alphabet,
+                making it suitable for <strong>Format-Preserving Encryption (FPE)</strong>.
+                In the <a href="https://palestineguards.w3spaces.com"><strong>NEWS Cipher</strong></a>,
+                ciphertext retains the same character set and length as plaintext
+                while destroying frequency patterns.
+              </p>
+              <p>
+                This property comes from <strong>Format-Preserving Diffusion (FPD)</strong>,
+                where West diffusion spreads input influence without changing its format.
+                FPD ensures that each transformation remains within the same domain
+                (letters stay letters, digits stay digits), and it is this mechanism that
+                allows secure <strong>FPE</strong> to be achieved.
+                Thus, FPE and FPD are fundamentally intertwined: FPD provides the diffusion layer
+                that makes format-preserving encryption possible.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Stream Cipher-Like Encryption</h3>
+              </summary>
+              <p>
+                The <b>Alpha implementation</b> of the
+                <a href="https://palestineguards.w3spaces.com"><b>NEWS Cipher</b></a>
+                generates a <i>non-periodic Expanded key</i> from a short seed, expanding it
+                deterministically to match the exact length of the plaintext.
+                This ensures that the key is only reused when encrypting plaintexts of <em>equal length</em>,
+                avoiding the cyclic repetition characteristic of classical polyalphabetic ciphers.
+              </p>
+              <p>
+                This approach is <i>stream cipher-like</i>: encryption proceeds symbol by symbol,
+                much like the <b>Vernam cipher</b>.
+                However, unlike the <b>one-time pad</b> (where the key is truly random, as long as the message,
+                and never reused), the Expanded key is generated algorithmically from a shorter seed.
+                This makes Alpha practical for real systems, while still resisting the weaknesses
+                of cyclic-key ciphers.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Blockless Diffusion</h3>
+              </summary>
+              <p>
+                Unlike traditional block-based designs, West diffusion applies to entire sequences at once.
+                This <i>blockless diffusion</i> avoids padding overhead and ensures that every symbol in the input
+                influences every output position.
+              </p>
+              <p>
+                The <a href="https://palestineguards.w3spaces.com"><b>NEWS Cipher</b></a> implements this blockless
+                approach
+                specifically in its <b>Beta</b> and <b>Gamma</b> variants.
+                These designs leverage West and the other NEWS functions to achieve full-sequence diffusion without the
+                limitations of block partitioning.
+                Because diffusion is applied globally rather than locally, inputs evolve into
+                <strong>orbit cycles</strong> under iteration, a property that would be lost in block-based designs.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Multi-Modular Diffusion</h3>
+              </summary>
+              <p>
+                West diffusion generalizes naturally across different modular bases
+                (e.g., mod 26 for letters, mod 10 for digits).
+                This enables <strong>multi-modular diffusion</strong>, where the same plaintext
+                can be securely transformed under multiple moduli, adapting to mixed-alphabet
+                systems such as alphanumeric codes or symbolic strings.
+              </p>
+
+              <p>Example: for the plaintext</p>
+              <p class="latexEqnPara">000000000000000000000001</p>
+
+              <p>Diffusion under different modular groups produces:</p>
+
+              <style>
+                .io-grid {
+                  display: grid;
+                  grid-template-columns: 80px auto;
+                  font-family: monospace;
+                  gap: 0.5em 1em;
+                  margin: 0.5em 0 1.5em 0;
+                  background: #f8f9fa;
+                  padding: 0.8em;
+                  border-radius: 8px;
+                  border: 1px solid #ddd;
+                }
+
+                .io-grid div {
+                  white-space: pre;
+                }
+
+                .group-label {
+                  font-weight: bold;
+                  margin-top: 1em;
+                }
+              </style>
+
+              <div class="group-label">1. Group (mod 10, n = 24)</div>
+              <div class="io-grid">
+                <div>input:</div>
+                <div>0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1</div>
+                <div>output:</div>
+                <div>1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0</div>
+              </div>
+
+              <div class="group-label">2. Group (mod 100, n = 12)</div>
+              <div class="io-grid">
+                <div>input:</div>
+                <div>11,11,11,11,11,11,11,11,11,11,11,10</div>
+                <div>output:</div>
+                <div>20,98,76,54,32,10,88,66,44,22,00,79</div>
+              </div>
+
+              <div class="group-label">3. Group (mod 1000, n = 8)</div>
+              <div class="io-grid">
+                <div>input:</div>
+                <div>209,876,543,210,886,644,220,079</div>
+                <div>output:</div>
+                <div>458,373,954,201,105,575,711,412</div>
+              </div>
+
+              <div class="group-label">4. Group (mod 10000, n = 6)</div>
+              <div class="io-grid">
+                <div>input:</div>
+                <div>4583,7395,4201,1055,7571,1412</div>
+                <div>output:</div>
+                <div>1634,9656,8060,2804,4178,5195</div>
+              </div>
+
+              <div class="group-label">5. Group (mod 1000000, n = 4)</div>
+              <div class="io-grid">
+                <div>input:</div>
+                <div>163496,568060,280441,785195</div>
+                <div>output:</div>
+                <div>633696,902140,053639,988003</div>
+              </div>
+
+              <div class="group-label">6. Group (mod 1000000000000, n = 2)</div>
+              <div class="io-grid">
+                <div>input:</div>
+                <div>633696902140,053639988003</div>
+                <div>output:</div>
+                <div>053639988003,366303097860</div>
+              </div>
+
+              <p>
+                Remarkably, the original plaintext had only a single non-zero digit,
+                yet diffusion spreads its effect across <em>all positions</em> in every group.
+                This demonstrates the <strong>avalanche effect</strong>: even the smallest change in input
+                influences the entire output.
+                Only factors of 24 that yield an even $n$ are used here to avoid Substitution Index substitution,
+                though substitution can also be applied if desired.
+                Furthermore, <strong>each modular group can itself be iterated</strong>, producing orbit cycles
+                within that modulus and extending the diffusion process even further.
+              </p>
+
+              <p>
+                The output at each step (group) can be independently verified using the
+                <a href="../NEWS_solution/west_solution.html" target="_blank"><b>West Solution Solver</b></a>.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Generation of Non-Periodic Keys: West Expanded key</h3>
+              </summary>
+              <p>
+                In the <a href="https://palestineguards.w3spaces.com"><strong>NEWS Cipher</strong></a>,
+                a dedicated <a href="https://palestineguards.w3spaces.com/#key-generator">key generator</a> applies the
+                West function (or other NEWS functions) to expand a short secret (Vigenère key)
+                into a long, non-periodic pseudorandom key called the <em>Expanded key</em> which matches the plaintext
+                length.
+                This key resists repetition, avoids classical periodic weaknesses,
+                and ensures strong diffusion across the entire ciphertext.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details>
+              <summary>
+                <h3>Pseudorandom String Generation</h3>
+              </summary>
+              <p>
+                Iterating West diffusion produces highly mixed, non-repeating strings.
+                Such sequences act as pseudorandom outputs useful in stream ciphers, key expansion,
+                random tokens, or one-time pads.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details>
+              <summary>
+                <h3>Hash Function Components</h3>
+              </summary>
+              <p>
+                West diffusion spreads local changes across all positions, achieving strong avalanche.
+                Embedded in compression or hashing functions, it ensures robustness against differential
+                and statistical attacks.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details>
+              <summary>
+                <h3>Error Detection & Integrity Checking</h3>
+              </summary>
+              <p>
+                A single-bit error or modification in the diffused text disrupts the avalanche balance,
+                preventing correct plaintext recovery.
+                This makes West diffusion inherently sensitive to tampering and suitable for integrity checking.
+              </p>
+              <p>
+                In the <a href="https://palestineguards.w3spaces.com"><b>NEWS Cipher</b></a>, both the
+                <b>Beta</b> and <b>Gamma</b> implementations are <i>blockless by design</i>.
+                As a result, even the smallest alteration in the ciphertext propagates globally.
+                The plaintext cannot be correctly recovered if any error or modification is introduced,
+                ensuring that unauthorized changes never go unnoticed.
+              </p>
+              <p>
+                Importantly, this integrity protection comes <i>for free</i> from the
+                <strong>avalanche effect</strong> — it is a built-in property of the diffusion process,
+                not an added feature.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details>
+              <summary>
+                <h3>Mathematical Research</h3>
+              </summary>
+              <p>
+                West diffusion links directly to homogeneous linear Diophantine equations
+                and modular dynamics.
+                Iteration of the West matrix produces sequences connected to Pell-type relations,
+                square-root approximations, and Lucas-type numbers.
+                Moreover, powers of the West matrix generate fixed families of matrices
+                with guaranteed determinant $\pm 1$, opening further avenues in algebraic
+                and number-theoretic research.
+              </p>
+            </details>
+          </section>
+
+        </details>
+      </section>
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Definition of Terms</h2>
+          </summary>
+          <dl>
+            <dt><b>West diffusion</b></dt>
+            <dd>A diffusion algorithm in the NEWS Cipher, defined by a recursive relation or equivalent skew-symmetric
+              matrix. It ensures each output depends on nearly all input elements, achieving Shannon’s diffusion
+              property.</dd>
+
+            <dt><b>NEWS functions</b></dt>
+            <dd>The four diffusion transformations of the NEWS Cipher: North, East, West, and South. Each has a compact
+              recursive definition and specific collision conditions for odd-length inputs.</dd>
+
+            <dt><b>NEWS Cipher</b></dt>
+            <dd>A cipher designed as an enhancement of the Vigenère cipher. It has three main implementations (Alpha,
+              Beta, Gamma) combining stream-like key expansion with blockless global diffusion based on skew-symmetric
+              matrices.</dd>
+
+            <dt><b>Alpha implementation</b></dt>
+            <dd>The stream cipher-like version of the NEWS Cipher. It generates a non-periodic key equal in length to
+              the plaintext, avoiding cyclic reuse, similar to a one-time pad but deterministic.</dd>
+
+            <dt><b>Beta implementation</b></dt>
+            <dd>A blockless diffusion scheme where plaintext is diffused using skew-symmetric matrices. Unlike block
+              ciphers, the entire plaintext is transformed globally without partitioning.</dd>
+
+            <dt><b>Gamma implementation</b></dt>
+            <dd>The combined version where both plaintext and key undergo diffusion. It extends Alpha and Beta
+              simultaneously, producing ciphertext with stronger avalanche properties.</dd>
+
+            <dt><b>NEWS Numbers</b></dt>
+            <dd>The absolute values of integers that appear in iterates of diffusion matrices (e.g., $M, M^2, \dots$).
+              They reveal Pell-type relationships and unique number sets associated with a given matrix dimension.</dd>
+
+            <dt><b>Reconstruction vector</b></dt>
+            <dd>The vector $[1,-1,1,-1,\dots,1]$ used to substitute a row or column in odd-dimensional skew-symmetric
+              matrices. Its substitution ensures a determinant of $\pm 1$, restoring invertibility modulo $N$.</dd>
+
+            <dt><b>Substitution Index</b></dt>
+            <dd>The position in the output where the Reconstruction sum $x_0$ is inserted to maintain reversibility in
+              odd-length diffusions.</dd>
+
+            <dt><b>Orbit cycles</b></dt>
+            <dd>The finite cycles obtained by iterating a diffusion function (e.g., West) on an input. For even lengths,
+              orbits always return to the original input after a finite number of steps; for odd lengths, substitution
+              may be required.</dd>
+
+            <dt><b>Blockless diffusion</b></dt>
+            <dd>A diffusion strategy where the entire input sequence is transformed as a whole, without breaking into
+              smaller blocks. This design avoids padding and ensures every symbol contributes globally to the output.
+            </dd>
+
+            <dt><b>Multi-modular diffusion</b></dt>
+            <dd>Applying West diffusion under different moduli (e.g., mod 10, mod 26, mod 1000). This enables
+              simultaneous secure transformation of mixed-alphabet inputs like alphanumeric or symbolic data.</dd>
+
+            <dt><b>Stream cipher-like encryption</b></dt>
+            <dd>An encryption mode in the NEWS Cipher (Alpha) where a non-periodic, non-cyclic key equal in length to
+              the plaintext is generated. Unlike the Vernam cipher’s one-time pad, the key may be reused only for
+              plaintexts of the same length.</dd>
+
+            <dt><b>Pell-type relations</b></dt>
+            <dd>Integer solutions of the form $x^2 - dy^2 = \pm 1$ that arise from entries of diffusion matrix powers.
+              They approximate square roots (e.g., $\sqrt{d}$) through convergents.</dd>
+
+            <dt><b>Avalanche effect</b></dt>
+            <dd>A cryptographic property where a small change in input (even a single bit) causes widespread changes
+              across the output, making patterns untraceable.</dd>
+
+            <dt><b>Skew-symmetric matrix</b></dt>
+            <dd>A square matrix $M$ satisfying $M^T = -M$. Even-dimensional skew-symmetric matrices have determinant
+              $+1$, while odd-dimensional ones have determinant $0$ unless modified.</dd>
+
+            <dt><b>Index of coincidence</b></dt>
+            <dd>A statistical measure of how likely it is that two randomly selected letters from text are the same.
+              Values close to $1/26$ (for English) indicate high randomness.</dd>
+
+            <dt><b>Collision condition</b></dt>
+            <dd>A relation (specific to each NEWS function) that allows recovery of a replaced variable in odd-length
+              diffusion by ensuring consistency of outputs.</dd>
+          </dl>
+        </details>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><span class="icon">👤</span> <strong>Author:</strong> Abdullahi Isah</p>
+    <p><span class="icon">📁</span> <strong>Project:</strong> TheGoodNEWSProject </p>
+    <p><span class="icon">✉️</span> <strong>Email:</strong>
+      <a href="mailto:isahabdullahi50@gmail.com">Email</a> |
+      <a href="https://mail.google.com/mail/?view=cm&to=isahabdullahi50@gmail.com" target="_blank">Gmail</a>
+    </p>
+    <p><span class="icon">📞</span> <strong>Phone:</strong>
+      <a href="tel:+2348032742729">Call</a>
+    </p>
+    <p><span class="icon">🕒</span> <em>Last Updated: October 2025</em></p>
+    <div>
+      <p><span class="icon">©</span> 2023, TheGoodNEWSProject. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/classes_NEWS/easternScripts.js"></script>
+  <script src="../scripts/classes_NEWS/westernScripts.js"></script>
+  <script src="../scripts/formatter.js"></script>
+  <script type="text/javascript">
+
+    let originalText;
+    let outputText;
+
+    let extractedLetters;
+    let extractedDigits;
+
+    let lettersLen;
+    let digitsLen;
+
+    let _SIndexL;
+    let _SIndexD;
+
+    let myInterval;
+
+    originalText = document.getElementById("input").value;
+
+    extractedLetters = extractLettersFrom(originalText);
+    extractedDigits = extractDigitsFrom(originalText);
+
+    lettersLen = extractedLetters.length;
+    digitsLen = extractedDigits.length;
+
+    // initializing inputs
+
+    initializeInputs();
+
+    function getFirstOrbit() {
+
+      clearInterval(myInterval);
+
+      originalText = document.getElementById("input").value;
+      if (!originalText) {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        const westDL = new West(extractedLetters);
+        const westDD = new West(extractedDigits);
+
+        const formatter = new Formatter(originalText);
+
+        document.getElementById("output").value = formatter.format(westDL.getFirstOrbit(_SIndexL), westDD.getFirstOrbit(_SIndexD));
+      }
+
+    }
+
+    function getLastOrbit() {
+
+      clearInterval(myInterval);
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        const eastDL = new East(extractedLetters);
+        const eastDD = new East(extractedDigits);
+
+        const westReversedDL = new WestReversed(extractedLetters);
+        const westReversedDD = new WestReversed(extractedDigits);
+
+        const formatter = new Formatter(originalText);
+
+        if ((lettersLen % 2 == 1) || (digitsLen % 2 == 1)) {
+
+          document.getElementById("output").value = formatter.format(westReversedDL.getFirstOrbit(_SIndexL), westReversedDD.getFirstOrbit(_SIndexD));
+
+        } else if ((lettersLen % 2 == 0) || (digitsLen % 2 == 0)) {
+
+          document.getElementById("output").value = formatter.format(eastDL.getFirstOrbit(_SIndexL), eastDD.getFirstOrbit(_SIndexD));
+
+        }
+      }
+    }
+
+    function getOrbitAt() {
+
+      clearInterval(myInterval);
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        const westDL = new West(extractedLetters);
+        const westDD = new West(extractedDigits);
+        const formatter = new Formatter(originalText);
+
+        indexL = document.getElementById("indexL").value;
+        indexD = document.getElementById("indexD").value;
+
+        document.getElementById("output").value = formatter.format(westDL.getOrbitAt(indexL, _SIndexL), westDD.getOrbitAt(indexD, _SIndexD));
+      }
+    }
+
+    let btn1 = document.getElementById("btn1");
+
+    btn1.onclick = function () {
+
+      clearInterval(myInterval);
+
+      outputText = document.getElementById("output").value;
+      originalText = outputText;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        eastDL = new East(extractedLetters);
+        eastDD = new East(extractedDigits);
+
+        westReversedDL = new WestReversed(extractedLetters);
+        westReversedDD = new WestReversed(extractedDigits);
+
+        const formatter = new Formatter(outputText);
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          document.getElementById("output").value = formatter.format(westReversedDL.getFirstOrbit(_SIndexL), westReversedDD.getFirstOrbit(_SIndexD));
+
+        } else if (lettersLen % 2 == 0 || digitsLen % 2 == 0) {
+
+          document.getElementById("output").value = formatter.format(eastDL.getFirstOrbit(_SIndexL), eastDD.getFirstOrbit(_SIndexD));
+
+        }
+      }
+    }
+
+    let btn2 = document.getElementById("btn2");
+
+    btn2.onclick = function () {
+
+      clearInterval(myInterval);
+
+      outputText = document.getElementById("output").value;
+      originalText = outputText;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        nextWestDL = new West(extractedLetters);
+        nextWestDD = new West(extractedDigits);
+
+        const formatter = new Formatter(originalText);
+
+        document.getElementById("output").value = formatter.format(nextWestDL.getFirstOrbit(_SIndexL), nextWestDD.getFirstOrbit(_SIndexD));
+      }
+    }
+
+    const btn_play = document.getElementById("btn_play");
+    let count = 0;
+    btn_play.onclick = function () {
+      count++;
+      if (count > 1) {
+        clearInterval(myInterval);
+        count = 0;
+      } else {
+        originalText = document.getElementById("output").value;
+
+        interval = document.getElementById("interval").value;
+
+        myInterval = setInterval(function () {
+
+          prepareVariables_Len_Visibility();
+
+          if ((extractedLetters !== "") || (extractedDigits !== "")) {
+
+            document.getElementById("output").value = playOrbits(originalText);
+            originalText = playOrbits(originalText);
+          }
+        }, interval);
+      }
+    }// btn_play
+
+    const btn_stop = document.getElementById("btn_stop");
+
+    btn_stop.onclick = function () {
+
+      clearInterval(myInterval);
+    }
+
+    // CONTINUE
+    function printOrbitsInRange() {
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        const formatter = new Formatter(originalText);
+
+        let rangeL = document.getElementById("rangeL").value;
+        let rangeD = document.getElementById("rangeD").value;
+
+        document.getElementById("printText").value = "";
+
+        if (extractedLetters !== "") {
+
+          westDL = new West(extractedLetters);
+          westDL.printOrbitsInRange(rangeL, _SIndexL);
+        }
+
+        if (extractedDigits !== "") {
+
+          westDD = new West(extractedDigits);
+          westDD.printOrbitsInRange(rangeD, _SIndexD);
+        }
+      }
+    }
+
+    function printAllOrbits() {
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        const formatter = new Formatter(originalText);
+
+        rangeL = document.getElementById("rangeL").value;
+
+        rangeD = document.getElementById("rangeD").value;
+
+        document.getElementById("printText").value = "";
+
+        if (extractedLetters !== "") {
+
+          westDL = new West(extractedLetters);
+          westDL.printAllOrbits(_SIndexL);
+        }
+        if (extractedDigits !== "") {
+
+          westDD = new West(extractedDigits);
+          westDD.printAllOrbits(_SIndexD);
+        }
+      }
+
+    }
+
+    function printCollisions() {
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        const formatter = new Formatter(originalText);
+
+        document.getElementById("printText").value = "";
+
+        if (extractedLetters !== "") {
+
+          if ((lettersLen % 2 == 1) && (_SIndexL < 0 || _SIndexL > lettersLen - 1 || _SIndexL === "" || Number(_SIndexL))) {
+
+            westDL = new West(extractedLetters);
+            westDL.printCollisions();
+          } else if (lettersLen % 2 == 1) {
+            alert("To print collisions for LETTERS, ENTER a NEGATIVE integer into SIL input or LEAVE it BLANK.");
+          }
+        }
+
+        if (extractedDigits !== "") {
+
+          if ((digitsLen % 2 == 1) && (_SIndexD < 0 || _SIndexD > digitsLen - 1 || _SIndexD === "")) {
+
+            westDD = new West(extractedDigits);
+            westDD.printCollisions();
+          } else if (digitsLen % 2 == 1) {
+            alert("To print collisions for DIGITS, ENTER a NEGATIVE integer into SID input or LEAVE it BLANK.");
+          }
+        }
+        if ((lettersLen % 2 === 0 && lettersLen !== 0) || (digitsLen % 2 == 0 && digitsLen !== 0)) {
+          alert("Collision DOES NOT EXIST for even length input.");
+        }
+      }
+    }
+
+    function playOrbits(originalText) {
+
+      const westDL = new West(extractedLetters);
+      const westDD = new West(extractedDigits);
+
+      const formatter = new Formatter(originalText);
+
+      return formatter.format(westDL.getFirstOrbit(_SIndexL), westDD.getFirstOrbit(_SIndexD));
+
+    }
+
+    function initializeInputs() {
+
+      document.getElementById("indexL").value = 2;
+      document.getElementById("indexD").value = 2;
+      document.getElementById("rangeL").value = 2;
+      document.getElementById("rangeD").value = 2;
+      if (lettersLen % 2 === 1) {
+        document.getElementById("_SIndexL").value = 0;
+      } else {
+        document.getElementById("_SIndexL").value = "";
+      }
+
+      document.getElementById("_SIndexL").value = 0;
+
+      document.getElementById("_SIndexD").value = 0;
+
+      // labels
+      document.getElementById("_PLabelL").style.display = "none";
+      document.getElementById("_PLabelD").style.display = "none";
+      document.getElementById("indexLabelL").style.display = "none";
+      document.getElementById("indexLabelD").style.display = "none";
+      document.getElementById("rangeLabelL").style.display = "none";
+      document.getElementById("rangeLabelD").style.display = "none";
+
+    }
+
+    // Interval change
+    const intervalChange = document.getElementById("interval");
+
+    intervalChange.addEventListener("change", function () {
+      clearInterval(myInterval);
+      originalText = document.getElementById("output").value;
+      interval = document.getElementById("interval").value;
+      playOrbits(originalText);
+    });
+
+
+    // --- Cache all elements so we don’t keep writing document.getElementById ---
+    const inputEl = document.getElementById("input");
+    const outputEl = document.getElementById("output");
+    const printTextEl = document.getElementById("printText");
+
+    const ltrsLenEl = document.getElementById("ltrsLen");
+    const dgtsLenEl = document.getElementById("dgtsLen");
+    const ltrsInvEl = document.getElementById("ltrsInverse");
+    const dgtsInvEl = document.getElementById("dgtsInverse");
+    const syncEl = document.getElementById("sync");
+
+    // Labels
+    const indexLabelL = document.getElementById("indexLabelL");
+    const rangeLabelL = document.getElementById("rangeLabelL");
+    const _PLabelL = document.getElementById("_PLabelL");
+
+    const indexLabelD = document.getElementById("indexLabelD");
+    const rangeLabelD = document.getElementById("rangeLabelD");
+    const _PLabelD = document.getElementById("_PLabelD");
+
+    // --- Main listener ---
+    inputEl.addEventListener("input", () => {
+      const currentInput = inputEl.value.trim();
+
+      // Always update these first
+      outputEl.value = currentInput;
+      printTextEl.value = "";
+
+      // Count letters and digits
+      const lettersLen = extractLettersFrom(currentInput).length;
+      const digitsLen = extractDigitsFrom(currentInput).length;
+
+      // Show lengths
+      ltrsLenEl.textContent = "Letters length: " + lettersLen;
+      dgtsLenEl.textContent = "Digits length: " + digitsLen;
+
+      // Reset some things before applying rules
+      syncEl.textContent = "";
+      syncEl.style.color = "";
+      ltrsInvEl.textContent = "";
+      dgtsInvEl.textContent = "";
+
+      // --- CASE 1: Both odd ---
+      if (lettersLen % 2 === 1 && digitsLen % 2 === 1) {
+        // Both lengths are odd → fully synchronized → GREEN
+        ltrsLenEl.style.color = "green";
+        dgtsLenEl.style.color = "green";
+        syncEl.style.color = "green";
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/westOdd_diffusion.html">WestOdd</a>';
+
+        // --- CASE 2: Both even (non-zero) ---
+      } else if (lettersLen > 0 && lettersLen % 2 === 0 && digitsLen > 0 && digitsLen % 2 === 0) {
+        // Both lengths are even and not zero → synchronized → GREEN
+        ltrsLenEl.style.color = "green";
+        dgtsLenEl.style.color = "green";
+        syncEl.style.color = "green";
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/east_diffusion.html">East</a>';
+
+        // --- CASE 3: One odd, one even ---
+      } else if (
+        (lettersLen % 2 === 1 && digitsLen % 2 === 0 && digitsLen !== 0) ||
+        (lettersLen % 2 === 0 && lettersLen !== 0 && digitsLen % 2 === 1)
+      ) {
+        // Mismatch → NOT synchronized → RED warning
+        ltrsLenEl.style.color = "red";
+        dgtsLenEl.style.color = "red";
+        syncEl.style.color = "red";
+        syncEl.textContent = "Inverse Not SYNCHRONIZED: add a letter or digit";
+
+        // --- CASE 4: Handle letters/digits separately ---
+      } else {
+        // ---- Letters ----
+        if (lettersLen % 2 === 1) {
+          // Odd number of letters → NorthOdd
+          ltrsLenEl.style.color = "green";
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="../NEWS_diffusion/westOdd_diffusion.html">WestOdd</a>';
+          ltrsInvEl.style.color = "green";
+        } else if (lettersLen % 2 === 0 && lettersLen !== 0) {
+          // Even number of letters (not zero) → West
+          ltrsLenEl.style.color = "green";
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="syncInvLink" href="../NEWS_diffusion/east_diffusion.html">East</a>';
+          ltrsInvEl.style.color = "green";
+        } else {
+          // No letters
+          ltrsLenEl.style.color = "";
+        }
+
+        // ---- Digits ----
+        if (digitsLen % 2 === 1) {
+          // Odd number of digits → NorthOdd
+          dgtsLenEl.style.color = "green";
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="../NEWS_diffusion/westOdd_diffusion.html">WestOdd</a>';
+          dgtsInvEl.style.color = "green";
+        } else if (digitsLen % 2 === 0 && digitsLen !== 0) {
+          // Even number of digits (not zero) → West
+          dgtsLenEl.style.color = "green";
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="syncInvLink" href="../NEWS_diffusion/east_diffusion.html">East</a>';
+          dgtsInvEl.style.color = "green";
+        } else {
+          // No digits
+          dgtsLenEl.style.color = "";
+        }
+      }
+
+      // --- Show/hide labels ---
+      indexLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
+      rangeLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
+      _PLabelL.style.display = lettersLen % 2 === 1 ? "inline-block" : "none";
+
+      indexLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
+      rangeLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
+      _PLabelD.style.display = digitsLen % 2 === 1 ? "inline-block" : "none";
+
+      // --- Stop any existing interval (cleanup) ---
+      if (typeof myInterval !== "undefined") {
+        clearInterval(myInterval);
+      }
+    });
+
+    function prepareVariables_Len_Visibility() {
+
+      const formatter = new Formatter(originalText);
+
+      extractedLetters = extractLettersFrom(originalText);
+      extractedDigits = extractDigitsFrom(originalText);
+
+      lettersLen = extractedLetters.length;
+      digitsLen = extractedDigits.length;
+
+      document.getElementById("_SIndexL").max = lettersLen - 1;
+      _SIndexL = document.getElementById("_SIndexL").value;
+
+      let rangeL = document.getElementById("rangeL").value;
+      let indexL = document.getElementById("indexL").value;
+
+      document.getElementById("_SIndexD").max = digitsLen - 1;
+      _SIndexD = document.getElementById("_SIndexD").value;
+
+      let rangeD = document.getElementById("rangeD").value;
+      let indexD = document.getElementById("indexD").value;
+
+    }
+
+    function resetTextAreaInput() {
+
+      clearInterval(myInterval);
+
+      document.getElementById("input").value = "";
+      document.getElementById("output").value = "";
+
+      document.getElementById("_SIndexL").value = 0;
+      document.getElementById("_SIndexD").value = 0;
+      document.getElementById("indexL").value = 2;
+      document.getElementById("indexD").value = 2;
+
+      document.getElementById("_PLabelL").style.display = "none";
+      document.getElementById("_PLabelD").style.display = "none";
+      document.getElementById("indexLabelL").style.display = "none";
+      document.getElementById("indexLabelD").style.display = "none";
+
+      document.getElementById("ltrsLen").textContent = "";
+      document.getElementById("dgtsLen").textContent = "";
+
+      document.getElementById("sync").textContent = "";
+
+      document.getElementById("ltrsInverse").textContent = "";
+      document.getElementById("dgtsInverse").textContent = "";
+
+    }
+
+    function resetPrintOutPut() {
+
+      document.getElementById("printText").value = "";
+      document.getElementById("rangeL").value = 2;
+      document.getElementById("rangeD").value = 2;
+      document.getElementById("rangeLabelL").style.display = "none";
+      document.getElementById("rangeLabelD").style.display = "none";
+
+    }
+
+    function extractLettersFrom(text) {
+
+      let extractedLetters = "";
+      text = text.toUpperCase();
+
+      for (let i = 0; i < text.length; i++) {
+
+        if (isLetter(text.charAt(i))) {
+          extractedLetters = extractedLetters + text.charAt(i);
+        } else {
+          continue;
+        }
+      }
+
+      return extractedLetters;
+    }
+
+    function isLetter(myChar) {
+      myChar = myChar.toUpperCase();
+      let result = false;
+      if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
+
+        result = true;
+      }
+      return result;
+    }
+
+    function extractDigitsFrom(text) {
+      let extractedDigits = "";
+
+      for (let i = 0; i < text.length; i++) {
+
+        if (isDigit(text.charAt(i))) {
+          extractedDigits = extractedDigits + text.charAt(i);
+        } else {
+          continue;
+        }
+      }
+
+      return extractedDigits;
+    }
+
+    function isDigit(myChar) {
+      let result = false;
+      if (myChar.charCodeAt(0) >= 48 && myChar.charCodeAt(0) <= 57) {
+
+        result = true;
+      }
+      return result;
+    }
+
+    function enterText() {
+      alert("Enter some text into the plain text box");
+      return;
+    }
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Diffusion | WestOdd Algorithm</title>
+
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <!-- MathJax -->
+  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        tags: "ams",
+      }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link rel="stylesheet" href="../styles/style1.css" />
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="the_NEWS">TheGoodNEWSProject</div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="../index.html">Home</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">HLDE Solution Solver <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="../solution/north_solution.html">North Solution</a>
+        <a href="../solution/south_solution.html">South Solution</a>
+        <a href="../solution/east_solution.html">East Solution</a>
+        <a href="../solution/west_solution.html">West Solution</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn active-parent">HLDE Diffusion Solver <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="north_diffusion.html">North diffusion</a>,
+        <a href="south_diffusion.html" target="_blank">South diffusion</a>,
+        <a href="east_diffusion.html">East diffusion</a>,
+        <a href="west_diffusion.html">West diffusion</a>,
+        <a href="northOdd_diffusion.html" target="_blank">NorthOdd diffusion</a>,
+        <a href="southOdd_diffusion.html">SouthOdd diffusion</a>,
+        <a href="eastOdd_diffusion.html">EastOdd diffusion</a>,
+        <a class="active" href="westOdd_diffusion.html">WestOdd diffusion</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="../NEWS_iterated_function/north_iterated_function.html">North function</a>
+        <a href="../NEWS_iterated_function/south_iterated_function.html">South function</a>
+        <a href="../NEWS_iterated_function/east_iterated_function.html">East function</a>
+        <a href="../NEWS_iterated_function/west_iterated_function.html">West function</a>
+      </div>
+    </div>
+
+    <div>
+      <a href="http://palestineguard.w3spaces.com">NEWS Cipher</a>
+    </div>
+  </nav>
+
+  <div class="my_title">
+    Diffusion: WestOdd Algorithm
+  </div>
+
+  <main class="main_container_diff">
+    <div class="container_txtbx">
+      <!-- Left Side (Input + Output) -->
+      <div class="left-side diffuser"">
+    <h2 class=" solver-title"">WestOdd Diffusion Solver</h2>
+        <!-- Input Textarea -->
+        <section class="box">
+          <!-- <label for="input">Input:</label> -->
+          <textarea id="input" placeholder="INPUT: enter plaintext or diffused text here ... (A - Z or a - z), (0 - 9)"
+            autofocus></textarea>
+          <div class="txtLen_txtInverse">
+            <div id="ltrsLen"></div>
+            <div id="dgtsLen"></div>
+          </div>
+          <div class="txtLen_txtInverse">
+            <div id="ltrsInverse"></div>
+            <div id="sync"></div>
+            <div id="dgtsInverse"></div>
+          </div>
+        </section>
+
+        <!-- Output Textarea + 8 Buttons -->
+        <section class="box">
+          <!-- <label for="output">Output:</label> -->
+          <textarea id="output" placeholder="OUTPUT: diffused text or plaintext appears here ..." readonly></textarea>
+          <div class="buttons">
+            <div class="si">
+              <!-- Label indicating the Substitution Index for Letters (SIL)  -->
+              <label id="_PLabelL">SIL
+                <input id="_SIndexL" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
+              </label>
+              <!-- Label indicating the Substitution Index for Digits (SID)  -->
+              <label id="_PLabelD">SID
+                <input id="_SIndexD" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
+              </label>
+            </div>
+            <div id="ips"> <!-- initial: span/class -->
+              <div>
+                <!-- choose interval in seconds -->
+                <select id="interval">
+                  <option value="1000">1s</option>
+                  <option value="1500">1.5s</option>
+                  <option value="2000">2s</option>
+                  <option value="2500">2.5s</option>
+                  <option value="3000">3s</option>
+                </select>
+
+                <!-- Play button -->
+                <button class="button" type="button" id="btn_play">
+                  Play
+                </button>
+                <!-- stop button -->
+                <button class="button" type="button" id="btn_stop">
+                  Stop
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="buttons">
+            <!-- Previous orbit button -->
+            <button class="button" type="button" id="btn1">
+              << </button>
+                <!-- First orbit button -->
+                <button class="button" type="button" onclick="getFirstOrbit()">
+                  First orbit
+                </button>
+                <!-- Last orbit button -->
+                <button class="button" type="button" onclick="getLastOrbit()">
+                  Last orbit
+                </button>
+                <!-- Next orbit button -->
+                <button class="button" type="button" id="btn2">
+                  >>
+                </button>
+                <br>
+                <!-- Orbit at specified index button -->
+                <button class="button" type="button" onclick="getOrbitAt()">
+                  Orbit at index
+                </button>
+                <!-- Label indicating letters orbit index -->
+                <label id="indexLabelL" class="index">
+                  OIL<input id="indexL" class="orbitIndex" type="number" min="1" placeholder="no." />
+                </label>
+                <!-- Label indicating digits orbit index -->
+                <label id="indexLabelD" class="index">
+                  OID<input id="indexD" class="orbitIndex" type="number" min="1" placeholder="no." />
+                </label>
+
+                <!-- Reset textarea input and output -->
+                <button class="button" type="button" onclick="resetTextAreaInput()">reset</button>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Side (Iteration) -->
+      <div class="right-side diffuser">
+        <h2 class="diffuser-title">WestOdd Diffusion Iteration</h2>
+        <section class="box">
+          <!-- <label for="printText">output2:</label> -->
+          <textarea id="printText"
+            placeholder="OUTPUT: orbits or collisions of text and or digits gets printed here ..." readonly></textarea>
+          <div class="buttons">
+            <!-- Print all orbit button -->
+            <button class="button" type="button" onclick="printAllOrbits()">
+              Print all orbits
+            </button>
+            <!-- Print collision button where f(x) = f(y), x!=y -->
+            <button class="button" type="button" onclick="printCollisions()">
+              Print collisions
+            </button>
+            <br>
+            <!-- Print orbit within specified range starting from the first orbit button -->
+            <button class="button" type="button" onclick="printOrbitsInRange()">
+              Print range
+            </button>
+            <!-- Label indicating the range of orbits for letters -->
+            <label id="rangeLabelL" class="index">
+              OIL<input id="rangeL" class="myInput" type="number" min="2" placeholder="no." />
+            </label>
+            <!-- Label indicating the range of orbits for digits -->
+            <label id="rangeLabelD" class="index">
+              OID<input id="rangeD" class="myInput" type="number" min="2" placeholder="no." />
+            </label>
+            <!--reset button-->
+            <button class="button" type="button" onclick="resetPrintOutPut()">
+              reset
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="container_wrtup">
+
+      <!-- PROGRAM DESCRIPTION -->
+      <div>
+
+        <section class="section">
+          <details>
+            <summary>
+              <h2>Program Description</h2>
+            </summary>
+
+            <section class="section">
+              <details open>
+                <summary>
+                  <h3>Orbit Navigation Buttons</h3>
+                </summary>
+                <ul>
+                  <li><span class="buttons"><button class="button" type="button">Play</button></span> Iterates the input
+                    continuously according to a user-defined delay (interval).</li>
+                  <li><span class="buttons"><button class="button" type="button">Stop</button></span> Stops the current
+                    iteration process.</li>
+                  <li><span class="buttons"><button class="button" type="button">First orbit</button></span> Returns the
+                    very first orbit of the input.</li>
+                  <li><span class="buttons"><button class="button" type="button">Last orbit</button></span> Returns the
+                    last orbit in the iterated sequence.</li>
+                  <li><span class="buttons"><button class="button" type="button">&lt;&lt;</button></span> Returns the
+                    previous orbit relative to the current one.</li>
+                  <li><span class="buttons"><button class="button" type="button">&gt;&gt;</button></span> Returns the
+                    next orbit relative to the current one.</li>
+                  <li><span class="buttons"><button class="button" type="button">Orbit at index</button></span> Jumps to
+                    the orbit at a user-specified index.
+                    (Two input fields are provided: <label>
+                      <strong>OIL</strong>
+                    </label> for letters and <label>
+                      <strong>OID</strong>
+                    </label> for digits.).
+                    Both have their default value set to 2.
+                  </li>
+                </ul>
+
+              </details>
+            </section>
+
+            <section class="section">
+              <details>
+                <summary>
+                  <h3>Substitution Index (SIL & SID)</h3>
+                </summary>
+                <p>
+                  When input length is odd, the <b>Substitution Index</b> is used:
+                </p>
+                <ul>
+                  <li>
+                    <strong>SIL</strong>
+                    (Substitution Index for Letters): Specifies the substituted index for odd-length letter inputs.
+                    Range: 0 to (letters length − 1).
+                  </li>
+                  <li>
+                    <strong>SID</strong>
+                    (Substitution Index for Digits): Specifies the substituted index for odd-length digit inputs.
+                    Range: 0 to (digits length − 1).
+                  </li>
+                </ul>
+                <p>
+                  If <strong>SIL</strong> or <strong>SID</strong> is left blank or set to a negative number, no
+                  substitution is performed.
+                  In this case, the orbits do not usually converge back to the original input but still converge to a
+                  fixed point.
+                  <strong>SIL</strong> and <strong>SID</strong> are hidden by default with a default value of 0.
+                </p>
+              </details>
+            </section>
+
+            <section class="section">
+              <details>
+                <summary>
+                  <h3>Orbit Index (OIL &amp; OID)</h3>
+                </summary>
+
+                <p>
+                  The <strong>Orbit Index</strong> is an integer label that identifies the position of an iterate
+                  within the sequence produced by the WestOdd diffusion process.
+                  In matrix terms, it corresponds to the <em>exponent</em> (or power) of the WestOdd matrix.
+                </p>
+
+                <ul>
+                  <li>
+                    <strong>OIL</strong>
+                    (<em>Orbit Index for Letters</em>): Defines the orbit index $r$ for alphabetic inputs.
+                    Range: $r \geq 1$.
+                  </li>
+
+                  <li>
+                    <strong>OID</strong>
+                    (<em>Orbit Index for Digits</em>): Defines the orbit index $r$ for numeric inputs.
+                    Range: $r \geq 1$.
+                  </li>
+                </ul>
+
+                <p>
+                  Orbit indices are never left unspecified.
+                  The smallest possible index is $r = 1$, while the maximum value is not fixed: it is reached only when
+                  the iteration either converges or cycles back to the original input.
+                </p>
+
+                <h3>Reference Table</h3>
+                <table class="orbit-table">
+                  <thead>
+                    <tr>
+                      <th>Index</th>
+                      <th>Domain</th>
+                      <th>Modulus</th>
+                      <th>Default Value</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><b>OIL</b></td>
+                      <td>Letters (A=a – Z=z)</td>
+                      <td>$26$</td>
+                      <td>$r=2$</td>
+                      <td>Orbit index for alphabetic inputs</td>
+                    </tr>
+                    <tr>
+                      <td><b>OID</b></td>
+                      <td>Digits (0–9)</td>
+                      <td>$10$</td>
+                      <td>$r=2$</td>
+                      <td>Orbit index for numeric inputs</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+              </details>
+            </section>
+
+            <section class="section">
+              <details>
+                <summary>
+                  <h3>Printing Options</h3>
+                </summary>
+                <ul>
+                  <li>
+                    <span class="buttons"><button class="button" type="button">Print all orbits</button></span>
+                    Displays all orbits of the given input.
+                    (Recommended only for short inputs due to potentially huge orbit counts.)
+                  </li>
+                  <li>
+                    <span class="buttons"><button class="button" type="button">Print range</button></span>
+                    Displays orbits within a user-specified range.
+                    (Inputs:
+                    <strong>OIL</strong>
+                    for letters and
+                    <strong>OID</strong>
+                    for digits.). Both have their default value set to 2.
+                  </li>
+                  <li>
+                    <span class="buttons"><button class="button" type="button">Print collisions</button></span>
+                    Shows the collision sets for odd-length inputs.
+                    To enable this, <strong>SIL</strong>
+                    or <strong>SID</strong>
+                    must be empty or negative, ensuring no substitution is applied.
+                  </li>
+                </ul>
+              </details>
+            </section>
+
+        </section>
+      </div>
+      <!-- PROGRAM DESCRIPTION -->
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>WestOdd as Inverse Function</h2>
+          </summary>
+
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>WestOdd — Inverse (Compact Recurrence Form)</h3>
+              </summary>
+
+              <h4>Abstract Explanation</h4>
+              <p>
+                The <b>WestOdd</b> function is the true inverse of
+                <a href="north_diffusion.html">North diffusion</a> when the input length $n$ is odd.
+                Since the skew-symmetric North matrix $\mathcal{N}$ has determinant $0$ in odd dimensions,
+                direct inversion is impossible. Instead, North replaces one coordinate $x_k$ with the
+                <b>Reconstruction sum</b> $x_0$ at the chosen Substitution index $j$.
+              </p>
+
+              <p>
+                To invert this transformation, we require:
+              </p>
+              <ul>
+                <li>The Reconstruction sum
+                  <p class="latexEqnPara">$x_0 = A_1 + A_2 + \cdots + A_n \pmod{26}$</p>
+                </li>
+                <li>The Substitution index $j$ (which coordinate was replaced by $x_0$)</li>
+                <li>The North collision condition</li>
+              </ul>
+
+              <p>
+                The collision condition for odd $n$ is:
+              </p>
+              <p class="latexEqnPara">
+                $x_1 - x_2 + x_3 - x_4 + \cdots + (-1)^{n+1}x_n \equiv 0 \pmod{26}.$
+              </p>
+              <p>
+                Using this, the hidden $x_k$ can be recovered.
+                Afterward, the standard inverse recurrence is applied:
+              </p>
+              <p class="latexEqnPara">
+                $A_k \equiv -x_k + x_{k-1} - A_{k-1} \pmod{26}, \qquad A_0 = 0,$
+              </p>
+              <p>
+                with $x_0$ placed at the Substitution index and the missing $x_k$ supplied by the collision condition.
+              </p>
+
+              <h4>Matrix Perspective</h4>
+              <p>
+                In matrix form, odd-dimensional North diffusion corresponds to multiplying by a singular skew-symmetric
+                matrix $\mathcal{N}$.
+                Replacing $x_k$ with $x_0$ is equivalent to substituting the $k$-th row of $\mathcal{N}$ with the
+                Reconstruction vector
+                $\mathbf{p}=(1,1,\dots,1)$. The resulting matrix $\mathcal{N}'$ is no longer skew-symmetric but has
+                $\det(\mathcal{N}')=\pm1$, guaranteeing invertibility modulo $26$.
+                Thus <b>WestOdd</b> corresponds exactly to using $\mathcal{N}'^{-1}$.
+              </p>
+
+              <h4>Example — HELLO</h4>
+              <p><b>Mapping assumption:</b> $A=0,\;B=1,\;\dots,\;Z=25$ (arithmetic mod $26$).</p>
+
+              <p>
+                Take plaintext <strong>HELLO</strong>:
+              </p>
+              <p class="latexEqnPara">
+                $A = (A_1,\,A_2,\,A_3,\,A_4,\,A_5) =(7,\,4,\,11,\,11,\,14).$
+              </p>
+
+              <p>
+                Compute Reconstruction sum:
+              </p>
+              <p class="latexEqnPara">
+                $x_0 = A_1+A_2+A_3+A_4+A_5 = 7+4+11+11+14 = 47 \equiv 21 \pmod{26} \;\;(V).$
+              </p>
+
+              <p>
+                North diffusion outputs:
+              </p>
+              <p class="latexEqnPara">
+                $(x_1,x_2,x_3,x_4,x_5) = (14,\,3,\,14,\,18,\,19) \;\;\longleftrightarrow\;\; \text{ODOST}.$
+              </p>
+
+              <p>
+                With Substitution index $j=3$, we transmit
+              </p>
+              <p class="latexEqnPara">
+                $(x_1,x_2,x_0,x_4,x_5) = (14,\,3,\,21,\,18,\,19) \;\;\longleftrightarrow\;\; \text{ODVST}.$
+              </p>
+
+              <h4>Step 1 — Recover hidden $x_3$</h4>
+              <p>
+                Collision condition:
+              </p>
+              <p class="latexEqnPara">
+                $x_1 - x_2 + x_3 - x_4 + x_5 \equiv 0.$
+              </p>
+              <p>
+                Solve for $x_3$:
+              </p>
+              <p class="latexEqnPara">
+                $x_3 \equiv -x_1 + x_2 + x_4 - x_5 \equiv -14+3+18-19 \equiv 14 \pmod{26} \;\;(O).$
+              </p>
+
+              <h4>Step 2 — Apply inverse recurrence</h4>
+              <p class="latexEqnPara">
+                $A_1 \equiv -x_1 + x_0 - A_0 \equiv -14 + 21 - 0 \equiv 7 \pmod{26} \quad (H)$
+              </p>
+              <p class="latexEqnPara">
+                $A_2 \equiv -x_2 + x_1 - A_1 \equiv -3 + 14 - 7 \equiv 4 \pmod{26} \quad (E)$
+              </p>
+              <p class="latexEqnPara">
+                $A_3 \equiv -x_3 + x_2 - A_2 \equiv -14 + 3 - 4 \equiv 11 \pmod{26} \quad (L)$
+              </p>
+              <p class="latexEqnPara">
+                $A_4 \equiv -x_4 + x_3 - A_3 \equiv -18 + 14 - 11 \equiv 11 \pmod{26} \quad (L)$
+              </p>
+              <p class="latexEqnPara">
+                $A_5 \equiv -x_5 + x_4 - A_4 \equiv -19 + 18 - 11 \equiv 14 \pmod{26} \quad (O)$
+              </p>
+
+              <p>
+                Recovered plaintext:
+              </p>
+              <p class="latexEqnPara">
+                $A=(7,4,11,11,14) \;\;\longleftrightarrow\;\; \textbf{HELLO}.$
+              </p>
+
+              <h4>Summary</h4>
+              <ul>
+                <li><b>WestOdd</b> handles the odd-$n$ case by reading $x_0$ at a Substitution index.</li>
+                <li>The missing coordinate is reconstructed via the collision condition.</li>
+                <li>The inverse recurrence then restores the original plaintext letters.</li>
+                <li>Matrix-wise, the inverse of the modified skew-symmetric matrix $\mathcal{N}'$, ensures
+                  reversibility.</li>
+                <li>The HELLO example confirms exact recovery of the original message.</li>
+              </ul>
+
+            </details>
+          </section>
+
+          <section class="section">
+            <details>
+              <summary>
+                <h3>WestOdd-Inverse (Matrix Form)</h3>
+              </summary>
+
+              <p><b>Plaintext:</b> HELLO → $A=(7,\,4,\,11,\,11,\,14)^\top$</p>
+
+              <h4>Step 1 — Skew-symmetric North matrix</h4>
+              <p>
+                For $n=5$, the compact North transformation is represented by a skew-symmetric matrix
+                $\mathcal{N}$ with entries $0,\pm1$:
+              </p>
+              <p class="latexEqnPara">
+                \[
+                \mathcal{N} =
+                \begin{bmatrix}
+                0 & 1 & 1 & 1 & 1\\
+                -1 & 0 & 1 & 1 & 1\\
+                -1 & -1 & 0 & 1 & 1\\
+                -1 & -1 & -1 & 0 & 1\\
+                -1 & -1 & -1 & -1 & 0
+                \end{bmatrix},\qquad \det(\mathcal{N})=0.
+                \]
+              </p>
+              <p>
+                Multiplying $\mathcal{N}$ by the plaintext vector $A$ gives
+              </p>
+              <p class="latexEqnPara">
+                \[
+                \mathcal{N}
+                \begin{bmatrix}
+                7\\4\\11\\11\\14
+                \end{bmatrix}
+                \equiv
+                \begin{bmatrix}
+                14\\3\\14\\18\\19
+                \end{bmatrix}
+                \pmod{26}
+                \;\;\longleftrightarrow\;\; \text{ODOST}.
+                \]
+              </p>
+
+              <h4>Step 2 — Reconstruction sum and row substitution</h4>
+              <p>
+                The Reconstruction sum is
+              </p>
+              <p class="latexEqnPara">
+                $x_0 = 7+4+11+11+14 \equiv 21 \pmod{26} \;\;(\text{V}).$
+              </p>
+              <p>
+                To make the system invertible for odd $n$, we can replace any row or column of $\mathcal{N}$ with its
+                corresponding Reconstruction vector. In this case, we replace row $R_3$ of $\mathcal{N}$ with the
+                Reconstruction
+                vector
+                $\mathbf{p} = (1, 1, 1, 1, 1)$, resulting in $\mathcal{N}'$. Note that we replace row 3 to ensure
+                consistency with the compact recursive form example above.
+              </p>
+              <p class="latexEqnPara">
+                \[
+                \mathcal{N}' =
+                \begin{bmatrix}
+                0 & 1 & 1 & 1 & 1\\
+                -1 & 0 & 1 & 1 & 1\\
+                1 & 1 & 1 & 1 & 1\\
+                -1 & -1 & -1 & 0 & 1\\
+                -1 & -1 & -1 & -1 & 0
+                \end{bmatrix}, \qquad \det(\mathcal{N}')=\pm 1.
+                \]
+              </p>
+              <p>
+                Applying $\mathcal{N}'$ to $A$ gives
+              </p>
+              <p class="latexEqnPara">
+                \[
+                \mathcal{N}'
+                \begin{bmatrix}
+                7\\4\\11\\11\\14
+                \end{bmatrix}
+                \equiv
+                \begin{bmatrix}
+                14\\3\\21\\18\\19
+                \end{bmatrix}
+                \pmod{26}
+                \;\;\longleftrightarrow\;\; \text{ODVST},
+                \]
+                where the third coordinate is $x_0$.
+              </p>
+
+              <h4>Step 3 — Inverse of $\mathcal{N}'$</h4>
+              <p>
+                Since $\mathcal{N}'$ is nonsingular, its modular inverse exists:
+              </p>
+              <p class="latexEqnPara">
+                \[
+                \mathcal{N}'^{-1} \equiv
+                \begin{bmatrix}
+                25 & 0 & 1 & 0 & 0\\
+                2 & 25 & 25 & 0 & 0\\
+                25 & 1 & 1 & 25 & 1\\
+                0 & 0 & 25 & 1 & 24\\
+                0 & 0 & 1 & 0 & 1
+                \end{bmatrix} \pmod{26}.
+                \]
+              </p>
+
+              <h4>Step 4 — Recovery of plaintext</h4>
+              <p>
+                Applying $\mathcal{N}'^{-1}$ to the transmitted vector $X'$ recovers the plaintext:
+              </p>
+              <p class="latexEqnPara">
+                \[
+                \mathcal{N}'^{-1}
+                \begin{bmatrix}
+                14\\3\\21\\18\\19
+                \end{bmatrix}
+                \equiv
+                \begin{bmatrix}
+                7\\4\\11\\11\\14
+                \end{bmatrix}
+                \pmod{26}
+                \;\;\longleftrightarrow\;\; \textbf{HELLO}.
+                \]
+              </p>
+
+              <h4>Interpretation</h4>
+              <ul>
+                <li>The original North matrix $\mathcal{N}$ is skew-symmetric and singular when $n$ is odd.</li>
+                <li>Row substitution with the Reconstruction vector $\mathbf{p}$ makes $\mathcal{N}'$ invertible.</li>
+                <li>The transmission uses $x_0$ at the Substitution index, and $\mathcal{N}'^{-1}$ guarantees exact
+                  recovery of the plaintext.</li>
+              </ul>
+            </details>
+          </section>
+
+          </detail>
+      </section>
+      <section class="section">
+        <details>
+          <summary>
+            <h2>WestOdd as a Diffusion Function</h2>
+          </summary>
+          <p>
+            The <b>WestOdd</b> function can also be applied directly as a
+            <em>diffusion function</em> when the plaintext length $n$ is odd.
+            In this mode, the plaintext is treated as if it were an already diffused vector,
+            with one entry interpreted as the Reconstruction sum.
+          </p>
+
+          <h3>Step 1 — Reading the Reconstruction Sum</h3>
+          <p>
+            For diffusion using <b>WestOdd</b>, the value of the Reconstruction sum $x_0$
+            is <em>not computed</em> from all plaintext letters.
+            Instead, the letter located at the chosen Substitution index $j$ is
+            <b>directly interpreted as the Reconstruction sum</b>:
+          </p>
+          <p class="latexEqnPara">
+            $x_0 = A_j.$
+          </p>
+          <p>
+            The plaintext symbol at that index is then considered <em>missing</em>
+            from the original sequence.
+            This creates a “pseudo-diffused” vector where $A_j$ is replaced by $x_0$.
+          </p>
+
+          <h3>Step 2 — Reconstruct the Missing Coordinate</h3>
+          <p>
+            The missing value $x_j$ (the true coordinate replaced by $x_0$)
+            is recovered using the <b>North collision condition</b>:
+          </p>
+          <p class="latexEqnPara">
+            $x_1 - x_2 + x_3 - x_4 + \cdots + (-1)^{n+1}x_n \equiv 0 \pmod{26}.$
+          </p>
+          <p>
+            This ensures a complete reconstructed vector $(x_1,x_2,\dots,x_n)$
+            suitable for applying the diffusion recurrence.
+          </p>
+
+          <h3>Step 3 — Apply the Inverse Recurrence as Diffusion</h3>
+          <p>
+            Once all $x_i$ are known, the <b>North inverse recurrence</b> is applied
+            as the forward diffusion mapping:
+          </p>
+          <p class="latexEqnPara">
+            $A_k \equiv -x_k + x_{k-1} - A_{k-1} \pmod{26}, \qquad A_0 = 0.$
+          </p>
+
+          <h3>Example — HELLO with Substitution Index $j=3$</h3>
+          <p>
+            Let the plaintext be <strong>HELLO</strong>, with
+            $H=7,\;E=4,\;L=11,\;L=11,\;O=14.$
+            Since $j=3$, the third letter <strong>L</strong> is treated as the Reconstruction sum:
+          </p>
+          <p class="latexEqnPara">
+            $x_0 = A_3 = 11.$
+          </p>
+          <p>
+            The assumed pseudo-diffused vector becomes:
+          </p>
+          <p class="latexEqnPara">
+            $(x_1,x_2,x_3,x_4,x_5) = (7,\,4,\,x_0,\,11,\,14) = (7,\,4,\,11,\,11,\,14).$
+          </p>
+
+          <h4>Recover missing $x_3$</h4>
+          <p>
+            Using the collision condition:
+          </p>
+          <p class="latexEqnPara">
+            $x_1 - x_2 + x_3 - x_4 + x_5 \equiv 0$
+          </p>
+          <p class="latexEqnPara">
+            $\Rightarrow x_3 \equiv -x_1 + x_2 + x_4 - x_5 \equiv -7 + 4 + 11 - 14 \equiv 20 \pmod{26} \quad(\text{U}).$
+          </p>
+
+          <p>
+            The reconstructed vector is now $(x_1,x_2,x_3,x_4,x_5) = (7,\,4,\,20,\,11,\,14)$.
+          </p>
+
+          <h4>Apply recurrence to diffuse</h4>
+          <p class="latexEqnPara">
+            $A_1 \equiv -x_1 + x_0 - A_0 \equiv -7 + 11 - 0 \equiv 4 \pmod{26} \quad (E)$
+          </p>
+          <p class="latexEqnPara">
+            $A_2 \equiv -x_2 + x_1 - A_1 \equiv -4 + 7 - 4 \equiv 25 \pmod{26} \quad (Z)$
+          </p>
+          <p class="latexEqnPara">
+            $A_3 \equiv -x_3 + x_2 - A_2 \equiv -20 + 4 - 25 \equiv 11 \pmod{26} \quad (L)$
+          </p>
+          <p class="latexEqnPara">
+            $A_4 \equiv -x_4 + x_3 - A_3 \equiv -11 + 20 - 11 \equiv 24 \pmod{26} \quad (Y)$
+          </p>
+          <p class="latexEqnPara">
+            $A_5 \equiv -x_5 + x_4 - A_4 \equiv -14 + 11 - 24 \equiv -27 \equiv 25 \pmod{26} \quad (Z)$
+          </p>
+
+          <p>
+            Therefore, the WestOdd diffusion output (for this configuration) is:
+          </p>
+          <p class="latexEqnPara">
+            $(A_1,A_2,A_3,A_4,A_5) = (4,\,25,\,11,\,24,\,25) \;\;\longleftrightarrow\;\; \textbf{EZLYZ}.$
+          </p>
+
+          <h3>Interpretation</h3>
+          <ul>
+            <li>The letter at the Substitution index is interpreted as $x_0$, not recomputed.</li>
+            <li>The missing coordinate $x_j$ is derived from the collision condition.</li>
+            <li>The same recurrence used for inversion is reused as a diffusion rule.</li>
+            <li>This mode ensures that even odd-length plaintexts can be diffused consistently and reversibly.</li>
+          </ul>
+
+        </details>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><span class="icon">👤</span> <strong>Author:</strong> Abdullahi Isah</p>
+    <p><span class="icon">📁</span> <strong>Project:</strong> TheGoodNEWSProject </p>
+    <p><span class="icon">✉️</span> <strong>Email:</strong>
+      <a href="mailto:isahabdullahi50@gmail.com">Email</a> |
+      <a href="https://mail.google.com/mail/?view=cm&to=isahabdullahi50@gmail.com" target="_blank">Gmail</a>
+    </p>
+    <p><span class="icon">📞</span> <strong>Phone:</strong>
+      <a href="tel:+2348032742729">Call</a>
+    </p>
+    <p><span class="icon">🕒</span> <em>Last Updated: October 2025</em></p>
+    <div>
+      <p><span class="icon">©</span> 2023, TheGoodNEWSProject. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/classes_NEWS/northernScripts.js"></script>
+  <script src="../scripts/formatter.js"></script>
+  <script type="text/javascript">
+
+    let originalText;
+    let outputText;
+
+    let extractedLetters;
+    let extractedDigits;
+
+    let lettersLen;
+    let digitsLen;
+
+    let _SIndexL;
+    let _SIndexD;
+
+    let myInterval;
+
+    // initializing inputs
+
+    initializeInputs();
+
+    function getFirstOrbit() {
+
+      clearInterval(myInterval);
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          const northReversedDL = new NorthReversed(extractedLetters);
+          const northReversedDD = new NorthReversed(extractedDigits);
+
+          const formatter = new Formatter(originalText);
+
+          document.getElementById("output").value = formatter.format(northReversedDL.getFirstOrbit(_SIndexL), northReversedDD.getFirstOrbit(_SIndexD));
+
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    function getLastOrbit() {
+
+      clearInterval(myInterval);
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          const northDL = new North(extractedLetters);
+          const northDD = new North(extractedDigits);
+
+          const formatter = new Formatter(originalText);
+
+          document.getElementById("output").value = formatter.format(northDL.getFirstOrbit(_SIndexL), northDD.getFirstOrbit(_SIndexD));
+
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    function getOrbitAt() {
+
+      clearInterval(myInterval);
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          const northReversedDL = new NorthReversed(extractedLetters);
+          const northReversedDD = new NorthReversed(extractedDigits);
+
+          const formatter = new Formatter(originalText);
+
+          indexL = document.getElementById("indexL").value;
+          indexD = document.getElementById("indexD").value;
+
+          document.getElementById("output").value = formatter.format(northReversedDL.getOrbitAt(indexL, _SIndexL), northReversedDD.getOrbitAt(indexD, _SIndexD));
+
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    let btn1 = document.getElementById("btn1");
+
+    btn1.onclick = function () {
+
+      clearInterval(myInterval);
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        outputText = document.getElementById("output").value;
+        originalText = outputText;
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          const northDL = new North(extractedLetters);
+          const northDD = new North(extractedDigits);
+
+          const formatter = new Formatter(outputText);
+
+          document.getElementById("output").value = formatter.format(northDL.getFirstOrbit(_SIndexL), northDD.getFirstOrbit(_SIndexD));
+
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    let btn2 = document.getElementById("btn2");
+
+    btn2.onclick = function () {
+
+      clearInterval(myInterval);
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        outputText = document.getElementById("output").value;
+        originalText = outputText;
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          nextNorthReversedDL = new NorthReversed(extractedLetters);
+          nextNorthReversedDD = new NorthReversed(extractedDigits);
+
+          const formatter = new Formatter(originalText);
+
+          document.getElementById("output").value = formatter.format(nextNorthReversedDL.getFirstOrbit(_SIndexL), nextNorthReversedDD.getFirstOrbit(_SIndexD));
+
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    const btn_play = document.getElementById("btn_play");
+
+    btn_play.onclick = function () {
+
+      originalText = document.getElementById("output").value;
+
+      if (originalText === "") {
+        enterText();
+      } else if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+        interval = document.getElementById("interval").value;
+
+        myInterval = setInterval(function () {
+
+          prepareVariables_Len_Visibility();
+
+          document.getElementById("output").value = playOrbits(originalText);
+          originalText = playOrbits(originalText);
+
+        }, interval);
+
+      } else {
+        alert("This function only operates on odd length of letters and or digits.");
+      }
+    }
+
+    const btn_stop = document.getElementById("btn_stop");
+
+    btn_stop.onclick = function () {
+
+      clearInterval(myInterval);
+    }
+
+    function printOrbitsInRange() {
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          const formatter = new Formatter(originalText);
+
+          let rangeL = document.getElementById("rangeL").value;
+          let rangeD = document.getElementById("rangeD").value;
+
+          document.getElementById("printText").value = "";
+
+          if (extractedLetters !== "") {
+
+            northReversedDL = new NorthReversed(extractedLetters);
+            northReversedDL.setMessage(originalText);
+            northReversedDL.printOrbitsInRange(rangeL, _SIndexL);
+          }
+
+          if (extractedDigits !== "") {
+
+            northReversedDD = new NorthReversed(extractedDigits);
+            northReversedDD.setMessage(originalText);
+            northReversedDD.printOrbitsInRange(rangeD, _SIndexD);
+          }
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    function printAllOrbits() {
+
+      originalText = document.getElementById("input").value;
+
+      if (originalText === "") {
+        enterText();
+      } else {
+
+        prepareVariables_Len_Visibility();
+
+        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+
+          const formatter = new Formatter(originalText);
+
+          rangeL = document.getElementById("rangeL").value;
+          rangeD = document.getElementById("rangeD").value;
+
+          document.getElementById("printText").value = "";
+
+          if (extractedLetters !== "") {
+
+            northReversedDL = new NorthReversed(extractedLetters);
+            northReversedDL.setMessage(originalText);
+            northReversedDL.printAllOrbits(_SIndexL);
+          }
+
+          if (extractedDigits !== "") {
+
+            northReversedDD = new NorthReversed(extractedDigits);
+            northReversedDD.setMessage(originalText);
+            northReversedDD.printAllOrbits(_SIndexD);
+          }
+        } else {
+          alert("This function only operates on odd length of letters and or digits.");
+        }
+      }
+    }
+
+    function printCollisions() {
+      alert("This function is collision-free");
+    }
+
+    function playOrbits(originalText) {
+
+      const northReversedDL = new NorthReversed(extractedLetters);
+      const northReversedDD = new NorthReversed(extractedDigits);
+
+      const formatter = new Formatter(originalText);
+
+      return formatter.format(northReversedDL.getFirstOrbit(_SIndexL), northReversedDD.getFirstOrbit(_SIndexD));
+
+    }
+
+    function initializeInputs() {
+
+      document.getElementById("indexL").value = 2;
+      document.getElementById("indexD").value = 2;
+      document.getElementById("rangeL").value = 2;
+      document.getElementById("rangeD").value = 2;
+      if (lettersLen % 2 === 1) {
+        document.getElementById("_SIndexL").value = 0;
+      }
+
+      document.getElementById("_SIndexL").value = 0;
+
+      document.getElementById("_SIndexD").value = 0;
+
+      // labels
+      document.getElementById("_PLabelL").style.display = "none";
+      document.getElementById("_PLabelD").style.display = "none";
+      document.getElementById("indexLabelL").style.display = "none";
+      document.getElementById("indexLabelD").style.display = "none";
+      document.getElementById("rangeLabelL").style.display = "none";
+      document.getElementById("rangeLabelD").style.display = "none";
+
+    }
+
+
+    // --- Cache all elements so we don’t keep writing document.getElementById ---
+    const inputEl = document.getElementById("input");
+    const outputEl = document.getElementById("output");
+    const printTextEl = document.getElementById("printText");
+
+    const ltrsLenEl = document.getElementById("ltrsLen");
+    const dgtsLenEl = document.getElementById("dgtsLen");
+    const ltrsInvEl = document.getElementById("ltrsInverse");
+    const dgtsInvEl = document.getElementById("dgtsInverse");
+    const syncEl = document.getElementById("sync");
+
+    // Labels
+    const indexLabelL = document.getElementById("indexLabelL");
+    const rangeLabelL = document.getElementById("rangeLabelL");
+    const _PLabelL = document.getElementById("_PLabelL");
+
+    const indexLabelD = document.getElementById("indexLabelD");
+    const rangeLabelD = document.getElementById("rangeLabelD");
+    const _PLabelD = document.getElementById("_PLabelD");
+
+    // --- Main listener ---
+    inputEl.addEventListener("input", () => {
+      const currentInput = inputEl.value.trim();
+
+      // Always update these first
+      outputEl.value = currentInput;
+      printTextEl.value = "";
+
+      // Count letters and digits
+      const lettersLen = extractLettersFrom(currentInput).length;
+      const digitsLen = extractDigitsFrom(currentInput).length;
+
+      // Show lengths
+      ltrsLenEl.textContent = "letters length: " + lettersLen;
+      dgtsLenEl.textContent = "digits length: " + digitsLen;
+
+      // Reset some things before applying rules
+      syncEl.textContent = "";
+      syncEl.style.color = "";
+      ltrsInvEl.textContent = "";
+      dgtsInvEl.textContent = "";
+
+      // --- CASE 1: Both odd ---
+      if (lettersLen % 2 === 1 && digitsLen % 2 === 1) {
+        // Both lengths are odd → fully synchronized → GREEN
+        ltrsLenEl.style.color = "green";
+        dgtsLenEl.style.color = "green";
+        syncEl.style.color = "green";
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/COPY_north_diffusion.html">North</a>';
+
+        // --- CASE 3: One odd, one even ---
+      } else if (
+        (lettersLen % 2 === 1 && digitsLen % 2 === 0 && digitsLen !== 0) ||
+        (lettersLen % 2 === 0 && lettersLen !== 0 && digitsLen % 2 === 1)
+      ) {
+        // Mismatch → NOT synchronized → RED warning
+        ltrsLenEl.style.color = "red";
+        dgtsLenEl.style.color = "red";
+        syncEl.style.color = "red";
+        syncEl.textContent = "Inverse Not SYNCHRONIZED: Ensure Letters and Digits are both odd";
+      } else {
+        // ---- Letters ----
+        if (lettersLen % 2 === 1) {
+          // Odd number of letters → WestOdd
+          ltrsLenEl.style.color = "green";
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="../NEWS_diffusion/west_diffusion.html">West</a>';
+          ltrsInvEl.style.color = "green";
+        } else {
+          // No letters
+          ltrsLenEl.style.color = "";
+        }
+
+        // ---- Digits ----
+        if (digitsLen % 2 === 1) {
+          // Odd number of digits → WestOdd
+          dgtsLenEl.style.color = "green";
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="../NEWS_diffusion/COPY_north_diffusion.html">North</a>';
+          dgtsInvEl.style.color = "green";
+        } else {
+          // No digits
+          dgtsLenEl.style.color = "";
+        }
+      }
+
+      // --- Show/hide labels ---
+      indexLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
+      rangeLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
+      _PLabelL.style.display = lettersLen % 2 === 1 ? "inline-block" : "none";
+
+      indexLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
+      rangeLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
+      _PLabelD.style.display = digitsLen % 2 === 1 ? "inline-block" : "none";
+
+      // --- Stop any existing interval (cleanup) ---
+      if (typeof myInterval !== "undefined") {
+        clearInterval(myInterval);
+      }
+    });
+
+    function prepareVariables_Len_Visibility() {
+
+      const formatter = new Formatter(originalText);
+
+      extractedLetters = extractLettersFrom(originalText);
+      extractedDigits = extractDigitsFrom(originalText);
+
+      lettersLen = extractedLetters.length;
+      digitsLen = extractedDigits.length;
+
+      document.getElementById("_SIndexL").max = lettersLen - 1;
+      _SIndexL = document.getElementById("_SIndexL").value;
+
+      let rangeL = document.getElementById("rangeL").value;
+      let indexL = document.getElementById("indexL").value;
+
+      document.getElementById("_SIndexD").max = digitsLen - 1;
+      _SIndexD = document.getElementById("_SIndexD").value;
+
+      let rangeD = document.getElementById("rangeD").value;
+      let indexD = document.getElementById("indexD").value;
+    }
+
+    function resetTextAreaInput() {
+
+      clearInterval(myInterval);
+
+      document.getElementById("input").value = "";
+      document.getElementById("output").value = "";
+
+      document.getElementById("_SIndexL").value = 0;
+      document.getElementById("_SIndexD").value = 0;
+      document.getElementById("indexL").value = 2;
+      document.getElementById("indexD").value = 2;
+
+      document.getElementById("_PLabelL").style.display = "none";
+      document.getElementById("_PLabelD").style.display = "none";
+      document.getElementById("indexLabelL").style.display = "none";
+      document.getElementById("indexLabelD").style.display = "none";
+
+      document.getElementById("ltrsLen").textContent = "";
+      document.getElementById("dgtsLen").textContent = "";
+
+      document.getElementById("sync").textContent = "";
+
+      document.getElementById("ltrsInverse").textContent = "";
+      document.getElementById("dgtsInverse").textContent = "";
+
+
+    }
+
+    function resetPrintOutPut() {
+
+      document.getElementById("printText").value = "";
+      document.getElementById("rangeL").value = 2;
+      document.getElementById("rangeD").value = 2;
+      document.getElementById("rangeLabelL").style.display = "none";
+      document.getElementById("rangeLabelD").style.display = "none";
+
+    }
+
+    function extractLettersFrom(text) {
+
+      let extractedLetters = "";
+      text = text.toUpperCase();
+
+      for (let i = 0; i < text.length; i++) {
+
+        if (this.isLetter(text.charAt(i))) {
+          extractedLetters = extractedLetters + text.charAt(i);
+        } else {
+          continue;
+        }
+      }
+
+      return extractedLetters;
+    }
+
+    function isLetter(myChar) {
+      myChar = myChar.toUpperCase();
+      let result = false;
+      if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
+
+        result = true;
+      }
+      return result;
+    }
+
+    function extractDigitsFrom(text) {
+      let extractedDigits = "";
+
+      for (let i = 0; i < text.length; i++) {
+
+        if (this.isDigit(text.charAt(i))) {
+          extractedDigits = extractedDigits + text.charAt(i);
+        } else {
+          continue;
+        }
+      }
+
+      return extractedDigits;
+    }
+
+    function isDigit(myChar) {
+      let result = false;
+      if (myChar.charCodeAt(0) >= 48 && myChar.charCodeAt(0) <= 57) {
+
+        result = true;
+      }
+      return result;
+    }
+
+    function enterText() {
+      alert("Enter some text in the plain text box");
+    }
+
+  </script>
+
+</body>
+
+</html>

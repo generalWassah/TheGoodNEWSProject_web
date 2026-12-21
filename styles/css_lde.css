@@ -1,0 +1,663 @@
+ :root {
+   --main-bg: #f9f9fb;
+   --nav-bg: #0d1321;
+   --nav-link: #fff;
+   --accent: #3498db;
+   --border-radius: 12px;
+ }
+
+ * {
+   box-sizing: border-box;
+   font-family: 'Poppins', sans-serif;
+ }
+
+ body {
+   margin: 0;
+   padding: 0;
+   background-color: var(--main-bg);
+   color: #333;
+   line-height: 1.6;
+ }
+
+ header {
+   background: var(--nav-bg);
+   padding: 1rem;
+   text-align: center;
+   color: white;
+   font-size: 1.4rem;
+   font-weight: 600;
+ }
+
+ footer.site-footer {
+   background-color: var(--nav-bg);
+   color: white;
+   text-align: center;
+   padding: 1.2rem 1rem;
+   font-size: 0.95rem;
+   line-height: 1.5;
+   display: flex;
+   flex-direction: column;
+   gap: 0.3rem;
+   border-top: 2px solid var(--accent);
+ }
+
+ footer.site-footer a {
+   color: var(--accent);
+   text-decoration: none;
+   font-weight: 500;
+ }
+
+ footer.site-footer a:hover {
+   text-decoration: underline;
+ }
+
+ footer.site-footer p {
+   margin: 0;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.5rem;
+ }
+
+ footer.site-footer .icon {
+   font-size: 1rem;
+   color: var(--accent);
+ }
+
+ footer a {
+   color: var(--accent);
+   text-decoration: none;
+   font-weight: 500;
+   transition: color 0.3s ease;
+ }
+
+ footer a:hover {
+   color: #2980b9;
+   /* darker shade of accent on hover */
+ }
+
+ /* Responsive tweak */
+ @media (max-width: 480px) {
+   footer.site-footer p {
+     flex-direction: column;
+     gap: 0.2rem;
+     font-size: 0.9rem;
+   }
+ }
+
+ footer ul {
+   list-style-type: none;
+ }
+
+ footer ul li>a {
+   text-decoration: none;
+   color: white;
+   font-weight: 500;
+ }
+
+ nav.navbar,
+ footer,
+ footer>ul {
+   display: flex;
+   flex-wrap: wrap;
+   background-color: var(--nav-bg);
+   padding: 0.5rem 1rem;
+   gap: 1rem;
+ }
+
+ /* Footer links styling */
+ .site-footer a {
+   color: white;
+   /* Matches footer text color */
+   text-decoration: underline;
+   /* Makes links stand out */
+   font-weight: 500;
+   margin-left: 0.3rem;
+   transition: color 0.3s ease;
+ }
+
+ .site-footer a:hover {
+   color: var(--accent);
+   /* Accent color on hover */
+   text-decoration: none;
+   /* Optional: remove underline on hover */
+ }
+
+ .site-footer p {
+   margin: 0.4rem 0;
+   /* Small spacing between lines */
+ }
+
+ nav a,
+ .dropdown .dropbtn {
+   color: var(--nav-link);
+   padding: 0.5rem 1rem;
+   text-decoration: none;
+   background: transparent;
+   border: none;
+   cursor: pointer;
+   font-weight: 500;
+   transition: background 0.3s ease;
+ }
+
+ nav a:hover,
+ .dropdown:hover .dropbtn {
+   background-color: #1f2a40;
+   border-radius: var(--border-radius);
+ }
+
+ .dropdown {
+   position: relative;
+ }
+
+ .dropdown-content {
+   display: none;
+   position: absolute;
+   background-color: var(--nav-bg);
+   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+   z-index: 1;
+   border-radius: var(--border-radius);
+   border: 1px solid grey;
+ }
+
+ .dropdown:hover .dropdown-content {
+   display: block;
+ }
+
+ .dropdown-content a {
+   display: block;
+   padding: 0.5rem 1rem;
+ }
+
+ /* Active link styling */
+ nav.navbar a.active,
+ nav.navbar .dropdown .dropbtn.active,
+ nav.navbar .dropdown .dropbtn.active-parent {
+   background-color: var(--accent);
+   /* Accent background */
+   color: white;
+   /* White text */
+   border-radius: var(--border-radius);
+   font-weight: 600;
+   /* Slightly bolder */
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+   /* Subtle shadow */
+   transform: scale(1.05);
+   /* Slight zoom */
+   transition: all 0.3s ease;
+ }
+
+ /* Keep hover smooth for active items too */
+ nav.navbar a.active:hover,
+ nav.navbar .dropdown .dropbtn.active:hover,
+ nav.navbar .dropdown .dropbtn.active-parent:hover {
+   background-color: #2980b9;
+   /* Darker accent */
+   color: #fff;
+ }
+
+ .my_title {
+   text-align: center;
+   font-size: 1.8rem;
+   font-weight: bold;
+   margin: 1rem 2rem;
+ }
+
+ .section,
+ #six-modes {
+   max-width: 1000px;
+   margin: auto;
+   padding: 1rem;
+   background-color: white;
+   margin-bottom: 2rem;
+   border-radius: var(--border-radius);
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+ }
+
+ .heading1 {
+   font-size: 1.5rem;
+   margin-bottom: 1rem;
+   color: #222;
+ }
+
+ #enable_diff_cont {
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+ }
+
+ #modulo {
+   visibility: hidden;
+   padding: 6px;
+   width: 128px;
+   border-radius: 5px;
+ }
+
+ #copyoption {
+   display: none;
+ }
+
+ .orbit-table {
+   width: 100%;
+   border-collapse: collapse;
+   margin-top: 1rem;
+   font-size: 0.95rem;
+   border: 2px solid #444;
+   /* outer border */
+ }
+
+ .orbit-table th,
+ .orbit-table td {
+   border: 1px solid #444;
+   /* row + column borders */
+   padding: 8px 12px;
+   text-align: left;
+ }
+
+ .orbit-table th {
+   background-color: #f5f5f5;
+   font-weight: bold;
+ }
+
+ .orbit-table tr:nth-child(even) {
+   background-color: #fafafa;
+ }
+
+ .orbit-table tr:hover {
+   background-color: #f0f8ff;
+ }
+
+ /* Solver container */
+ .solver,
+ .diffuser {
+   max-width: 500px;
+   margin: 2rem auto;
+   padding: 2rem 1.5rem;
+   background: #ffffff;
+   border-radius: var(--border-radius);
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+   border: 1px solid #e0e0e0;
+   text-align: center;
+   transition: transform 0.3s ease, box-shadow 0.3s ease;
+ }
+
+ .solver:hover,
+ .diffuser:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+ }
+
+ /* Title inside solver */
+ .solver-title,
+ .diffuser-title {
+   font-size: 1.4rem;
+   font-weight: 600;
+   color: var(--accent);
+   margin-bottom: 1.2rem;
+   border-bottom: 2px solid var(--accent);
+   display: inline-block;
+   padding-bottom: 0.3rem;
+ }
+
+ /* Number input */
+ .solver input[type="number"],
+ #compact_soln {
+   /)* width: 100%;
+   */ padding: 0.7rem 1rem;
+   margin: 0.6rem 0;
+   border-radius: var(--border-radius);
+   border: 1px solid #ccc;
+   font-size: 1rem;
+   text-align: center;
+   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+ }
+
+ .solver input[type="number"]:focus {
+   border-color: var(--accent);
+   box-shadow: 0 0 6px rgba(52, 152, 219, 0.4);
+   outline: none;
+ }
+
+ /* Checkbox */
+ .solver input[type="checkbox"] {
+   accent-color: var(--accent);
+   transform: scale(1.2);
+   margin-right: 0.5rem;
+   cursor: pointer;
+ }
+
+ .solver label,
+ .diffuser label {
+   font-size: 1rem;
+   cursor: pointer;
+   color: #333;
+   transition: color 0.3s ease;
+ }
+
+ .solver label:hover,
+ .diffuser label:hover {
+   color: var(--accent);
+ }
+
+ /* Button */
+ .solver .button,
+ .solver input[type="button"],
+ .solver button {
+   background-color: var(--accent);
+   color: #fff;
+   border: none;
+   border-radius: var(--border-radius);
+   padding: 0.7rem 1.4rem;
+   margin-top: 1rem;
+   cursor: pointer;
+   font-weight: 500;
+   transition: background 0.3s ease, transform 0.2s ease;
+ }
+
+ .solver .button:hover,
+ .solver input[type="button"]:hover,
+ .solver button:hover {
+   background-color: #2980b9;
+   transform: scale(1.05);
+ }
+
+ #solverEqn {
+   padding: 1px;
+   margin: 0;
+   font-weight: bold;
+   font-style: oblique;
+   font-size: x-small;
+ }
+
+ #displayAlgoSteps {
+   display: none;
+ }
+
+ .button {
+   background-color: var(--accent);
+   color: white;
+   padding: 0.6rem 1.2rem;
+   border: none;
+   border-radius: var(--border-radius);
+   cursor: pointer;
+   font-weight: 500;
+   transition: background-color 0.3s ease;
+ }
+
+ .button:hover {
+   background-color: #2980b9;
+ }
+
+ h1,
+ h2,
+ h3,
+ h4,
+ h5,
+ h6 {
+   color: #073642;
+ }
+
+ details summary h3,
+ details summary h2 {
+   display: inline;
+   cursor: pointer;
+   /*  color: var(--accent); */
+ }
+
+ .iterateOrb,
+ .collisionSet {
+   font-size: smaller;
+ }
+
+ .my_eqn,
+ .eqn_n_soln,
+ .latexEqnPara {
+   background: #f1f1f1;
+   padding: 0.75rem;
+   border-left: 4px solid var(--accent);
+   border-radius: 6px;
+   font-family: monospace;
+   white-space: nowrap margin-top: 1rem;
+ }
+
+ .diveqn {
+   margin: 0;
+   /* padding: 3px; */
+   border-radius: 5px;
+   border-bottom: .3px solid grey;
+   transition: all .3s ease-in-out;
+ }
+
+ .diveqn:hover {
+   font-size: larger;
+   border-left: 2px solid purple;
+ }
+
+ #latexEqnPara,
+ #latexEqnParaInv {
+   padding-top: 10px;
+ }
+
+ .latexEqnPara {
+   padding: 5px;
+   border-radius: 8px;
+ }
+
+ .diveqn:nth-child(even),
+ .latexEqnPara:nth-child(even) {
+   background-color: #f9f8fa;
+ }
+
+ .diveqn:nth-child(odd),
+ .latexEqnPara:nth-child(odd) {
+   background-color: #f8f9f7;
+ }
+
+
+ input[type="button"],
+ input[type="text"] {
+   margin-top: 1rem;
+   padding: 0.6rem;
+   border: 1px solid #ccc;
+   border-radius: var(--border-radius);
+   font-size: 1rem;
+ }
+
+ @media (max-width: 768px) {
+   nav.navbar {
+     flex-direction: column;
+   }
+
+   .dropdown-content {
+     position: static;
+   }
+ }
+
+ /* DIFFUSION */
+ /* Container layout */
+
+ .main_container_diff {
+   display: flex;
+   padding: 8px 10px;
+   flex-direction: column;
+ }
+
+ .container_txtbx {
+   display: flex;
+   gap: 8px;
+   flex-wrap: wrap;
+   /* allows stacking on mobile */
+ }
+
+ #ips {
+   display: flex;
+   flex-direction: row;
+   /* children arranged horizontally */
+   justify-content: flex-end;
+   /* pushes children to the right */
+   align-items: flex-end;
+ }
+
+ /* Left side (Input + Output stacked) */
+ .left-side {
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+   flex: 1;
+   min-width: 280px;
+ }
+
+ /* Right side (Iterate) */
+ .right-side {
+   flex: 1;
+   min-width: 280px;
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+   justify-content: flex-start;
+
+ }
+
+ /* Box for each section */
+ .box {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+ }
+
+ /* Textareas */
+ textarea {
+   width: 100%;
+   height: 120px;
+   padding: 10px;
+   border-radius: 8px;
+   border: 1px solid #ccc;
+   outline: none;
+   resize: vertical;
+   font-size: 14px;
+ }
+
+ /* Background color change on focus */
+ input:focus {
+   background-color: #f0f8ff;
+   /* light blue */
+   border-color: #007bff;
+   outline: none;
+ }
+
+ textarea:focus {
+   background-color: #fffaf0;
+   /* light warm */
+   border-color: #28a745;
+   outline: none;
+ }
+
+ /* When value changes (input event) */
+ input:focus:valid {
+   border-color: #17a2b8;
+   /* cyan highlight */
+ }
+
+ textarea:focus:valid {
+   border-color: #ff9800;
+   /* orange highlight */
+ }
+
+ /* Placeholder color */
+ textarea::placeholder,
+ input::placeholder {
+   color: #999;
+   /* light gray */
+   font-style: italic;
+ }
+
+ /* Optional: different placeholder color when focused */
+ textarea:focus::placeholder,
+ input:focus::placeholder {
+   color: #555;
+   /* darker gray */
+ }
+
+ .txtLen_txtInverse {
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   justify-content: space-evenly;
+   font-size: 12px;
+   font-family: monospace;
+   margin: 0;
+ }
+
+ .txtLen_txtInverse>div {
+   margin: 0;
+   padding: 0;
+ }
+
+ /* Make Iterate textarea match Input + Output height */
+ .right-side textarea {
+   height: calc(315px + 40px);
+   /* two textareas (120px each) + gap (20px) */
+ }
+
+ /* Buttons styling */
+ .buttons {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+ }
+
+ .buttons button {
+   padding: 6px 12px;
+   border: none;
+   border-radius: 6px;
+   background: #007bff;
+   color: #fff;
+   cursor: pointer;
+   transition: background 0.3s;
+ }
+
+ .buttons button:hover {
+   background: #0056b3;
+ }
+
+ #indexL,
+ #indexD,
+ #rangeL,
+ #rangeD,
+ #_SIndexL,
+ #_SIndexD,
+ .input_info {
+   width: 10ch;
+   /* space for ~10 digits, ensures >=8 are visible */
+   padding: 0.4em 0.6em;
+   font-size: 1rem;
+   font-family: monospace;
+   /* consistent digit width */
+   text-align: center;
+   border: 1px solid #ccc;
+   border-radius: 6px;
+   outline: none;
+   transition: border-color 0.2s, box-shadow 0.2s;
+ }
+
+ .input_info,
+ .orbitIndex {
+   margin: 2px;
+ }
+
+ #indexL:focus,
+ #indexD:focus,
+ #rangeL:focus,
+ #rangeD:focus,
+ #_SIndexL:focus,
+ #_SIndexD:focus {
+   border-color: #0077cc;
+   box-shadow: 0 0 4px rgba(0, 119, 204, 0.5);
+ }
+
+ /* Mobile view: stack everything */
+ @media (max-width: 768px) {
+   .container_txtbx {
+     flex-direction: column;
+   }
+ }

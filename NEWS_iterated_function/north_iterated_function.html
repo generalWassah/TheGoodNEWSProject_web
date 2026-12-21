@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>North Algorithm | Iteration</title>
+
+    <!-- Font & Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <!-- MathJax -->
+    <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                tags: "ams",
+            }
+        };
+    </script>
+    <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <link rel="stylesheet" href="../styles/css_lde.css" />
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="the_NEWS">TheGoodNEWSProject</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html">Home</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">HLDE Solution Solver <i class="fa fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <a href="../NEWS_solution/north_solution.html">North Solution</a>
+                <a href="../NEWS_solution/south_solution.html">South Solution</a>
+                <a href="../NEWS_solution/east_solution.html">East Solution</a>
+                <a href="../NEWS_solution/west_solution.html">West Solution</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">HLDE Diffusion Solver<i class="fa fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <a href="../NEWS_diffusion/north_diffusion.html">North Diffusion</a>
+                <a href="../NEWS_diffusion/northReversed_diffusion.html">NorthOdd Diffusion</a>
+                <a href="../NEWS_diffusion/south_diffusion.html">South Diffusion</a>
+                <a href="../NEWS_diffusion/southReversed_diffusion.html">SouthOdd Diffusion</a>
+                <a href="../NEWS_diffusion/east_diffusion.html">East Diffusion</a>
+                <a href="../NEWS_diffusion/eastReversed_diffusion.html">EastOdd Diffusion</a>
+                <a href="../NEWS_diffusion/west_diffusion.html">West Diffusion</a>
+                <a href="../NEWS_diffusion/westReversed_diffusion.html">WestOdd Diffusion</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn active-parent">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <a class="active" href="north_iterated_function.html">North function</a>
+                <a href="south_iterated_function.html">South function</a>
+                <a href="east_iterated_function.html">East function</a>
+                <a href="west_iterated_function.html">West function</a>
+            </div>
+        </div>
+
+        <div>
+            <a href="http://palestineguard.w3spaces.com">NEWS cipher</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="my_title">
+            North Iterated Function
+        </section>
+
+        <section class="section solver">
+
+            <h2 class="heading1 solver-title">North Iteration Solver</h2>
+            <div id="solverEqn" class="latexEqnPara">
+                $$
+                \sum^n_{k=1} A_k x_k = 0
+                $$
+            </div>
+            <input id="input" type="text" class="my_Input" placeholder="Enter the coefficients here..." autofocus>
+
+            <div id="enable_diff_cont">
+                <div>
+                    <label for=" checkbox">
+                        Enable diffusion:
+                    </label>
+                    <input id="checkbox" type="checkbox">
+                </div>
+                <div>
+                    <input id="modulo" type="number" min="2" placeholder="e.g 10 or 26">
+                </div>
+            </div>
+
+            <div>
+                <textarea id="printOrbits" class="printText" readonly> </textarea>
+                <div>
+                    <button id="btn_orbitAt" class="button" type="button" onclick="getOrbitAtIndex()">Orbit
+                        at
+                    </button>
+                    <label id="indexLabelD" class="index">
+                        <input id="indexD" class="orbitIndex" type="number" min="1" placeholder="no." />
+                    </label>
+
+                    <button id="btn_orbitsInRange" class="button" type="button" onclick="printOrbitsInRange()">Orbits
+                        in
+                        range</button>
+                    <input id="rangeD" min="2" type="number"></input>
+                    <br>
+                    <button id="btn_printAllOrbits" class="button" type="button" onclick="printAllOrbits()">All
+                        orbits</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p><span class="icon">👤</span> <strong>Author:</strong> Abdullahi Isah</p>
+        <p><span class="icon">📁</span> <strong>Project:</strong> TheGoodNEWSProject </p>
+        <p><span class="icon">✉️</span> <strong>Email:</strong>
+            <a href="mailto:isahabdullahi50@gmail.com">Email</a> |
+            <a href="https://mail.google.com/mail/?view=cm&to=isahabdullahi50@gmail.com" target="_blank">Gmail</a>
+        </p>
+        <p><span class="icon">📞</span> <strong>Phone:</strong>
+            <a href="tel:+2348032742729">Call</a>
+        </p>
+        <p><span class="icon">🕒</span> <em>Last Updated: September 2025</em></p>
+        <div>
+            <p><span class="icon">©</span> 2023, TheGoodNEWSProject. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../scripts/classes_NEWS/northernScripts.js"></script>
+    <script type="text/javascript">
+
+        document.getElementById("indexD").value = 1;
+        document.getElementById("rangeD").value = 2;
+
+        let myCoeff = document.getElementById("input").value;
+        let modulo;
+
+        inputChanges();
+
+        /**
+         * Get and validate the coefficients.
+         */
+        function getNumberArray() {
+            const input = document.getElementById("input");
+            const value = input.value.trim();
+
+            if (value === "") {
+                return [];
+            }
+
+            // Accept spaces, commas, tabs and multiple separators.
+            const coefficients = value.split(/[\s,]+/);
+
+            // Ensure every coefficient is a valid integer.
+            if (coefficients.some(
+                coefficient => !/^[+-]?\d+$/.test(coefficient)
+            )) {
+                return [];
+            }
+
+            const numberCoefficients = coefficients.map(Number);
+
+            // Reject integers outside JavaScript's safe integer range.
+            if (!numberCoefficients.every(Number.isSafeInteger)) {
+                return [];
+            }
+
+            // Display coefficients in comma-separated form.
+            input.value = coefficients.join(",");
+
+            return numberCoefficients;
+        }
+
+        /**
+         * Validate the coefficients and modulo.
+         */
+        function validateInputs() {
+            myCoeff = document.getElementById("input").value.trim();
+
+            const coefficients = getNumberArray();
+
+            if (coefficients.length === 0) {
+                alert(
+                    "Please enter valid integer coefficients, " +
+                    "separating each with a space or comma."
+                );
+
+                return false;
+            }
+
+            const useModulo = document.getElementById("checkbox").checked;
+            const moduloInput = document.getElementById("modulo").value.trim();
+
+            if (useModulo) {
+                modulo = Number(moduloInput);
+
+                if (
+                    moduloInput === "" ||
+                    !Number.isSafeInteger(modulo) ||
+                    modulo < 2
+                ) {
+                    alert("Please enter an integer modulo greater than 1.");
+
+                    return false;
+                }
+            } else {
+                modulo = 0;
+            }
+
+            return true;
+        }
+
+        /**
+         * Get the orbit at a particular index.
+         */
+        function getOrbitAtIndex() {
+            if (!validateInputs()) {
+                return;
+            }
+
+            const indexD = Number(
+                document.getElementById("indexD").value
+            );
+
+            if (!Number.isSafeInteger(indexD) || indexD < 0) {
+                alert("Please enter a valid non-negative index.");
+
+                return;
+            }
+
+            document.getElementById("printOrbits").value = "";
+
+            const orbitAtIndex = new NorthHLDE(getNumberArray());
+
+            orbitAtIndex.setModulo(modulo);
+
+            document.getElementById("printOrbits").value =
+                orbitAtIndex.getOrbitAtIndex(indexD).join(" ");
+        }
+
+        /**
+         * Print orbits within the specified range.
+         */
+        function printOrbitsInRange() {
+            if (!validateInputs()) {
+                return;
+            }
+
+            const rangeD = Number(
+                document.getElementById("rangeD").value
+            );
+
+            if (!Number.isSafeInteger(rangeD) || rangeD < 1) {
+                alert("Please enter a valid positive range.");
+
+                return;
+            }
+
+            document.getElementById("printOrbits").value = "";
+
+            const orbitsInRange = new NorthHLDE(getNumberArray());
+
+            orbitsInRange.setModulo(modulo);
+
+            orbitsInRange.printOrbitsInRange(rangeD);
+        }
+
+        /**
+         * Print all orbits.
+         */
+        function printAllOrbits() {
+            if (!validateInputs()) {
+                return;
+            }
+
+            const coefficients = getNumberArray();
+
+            // Prevent potentially unbounded orbit generation.
+            if (coefficients.length > 2 && modulo < 2) {
+                alert(
+                    "To print all orbits, the modulo must be " +
+                    "set to an integer greater than 1. " +
+                    "Otherwise, very large values may be " +
+                    "generated and affect program flow."
+                );
+
+                return;
+            }
+
+            document.getElementById("printOrbits").value = "";
+
+            const allOrbits = new NorthHLDE(coefficients);
+
+            allOrbits.setModulo(modulo);
+
+            allOrbits.printAllOrbits();
+        }
+
+        /**
+         * Handle changes to the input fields.
+         */
+        function inputChanges() {
+            const inputChange = document.getElementById("input");
+            const checkboxMod = document.getElementById("checkbox");
+            const inputModChange = document.getElementById("modulo");
+            const printOrbits = document.getElementById("printOrbits");
+
+            inputChange.addEventListener("change", function () {
+                printOrbits.value = "";
+
+                myCoeff = inputChange.value.trim();
+
+                if (myCoeff === "") {
+                    inputModChange.style.visibility = "hidden";
+                    checkboxMod.checked = false;
+                    inputModChange.value = "";
+                }
+            });
+
+            checkboxMod.addEventListener("change", function () {
+                if (checkboxMod.checked) {
+                    if (getNumberArray().length === 0) {
+                        alert(
+                            "Please enter valid integer coefficients, " +
+                            "separating each with a space or comma."
+                        );
+
+                        checkboxMod.checked = false;
+                        inputModChange.style.visibility = "hidden";
+
+                        return;
+                    }
+
+                    inputModChange.style.visibility = "visible";
+                } else {
+                    inputModChange.style.visibility = "hidden";
+                    inputModChange.value = "";
+                }
+
+                printOrbits.value = "";
+
+                document.getElementById("indexD").value = 1;
+                document.getElementById("rangeD").value = 2;
+            });
+
+            inputModChange.addEventListener("change", function () {
+                printOrbits.value = "";
+            });
+        }
+
+    </script>
+</body>
+
+</html>

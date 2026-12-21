@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Algorithm | HLDE Solver</title>
+
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <!-- MathJax -->
+  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        tags: "ams",
+      }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link rel="stylesheet" href="../styles/css_lde.css" />
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="the_NEWS">TheGoodNEWSProject</div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="../index.html">Home</a>
+
+    <div class="dropdown">
+      <button class="dropbtn active-parent">HLDE Solution Solver <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a class="active" href="north_solution.html">North Solution</a>
+        <a href="south_solution.html">South Solution</a>
+        <a href="east_solution.html">East Solution</a>
+        <a href="west_solution.html">West Solution</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">HLDE Diffusion Solver <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="../NEWS_diffusion/north_diffusion.html">North Diffusion</a>
+        <a href="../NEWS_diffusion/northReversed_diffusion.html">NorthOdd Diffusion</a>
+        <a href="../NEWS_diffusion/south_diffusion.html">South Diffusion</a>
+        <a href="../NEWS_diffusion/southReversed_diffusion.html">SouthOdd Diffusion</a>
+        <a href="../NEWS_diffusion/east_diffusion.html">East Diffusion</a>
+        <a href="../NEWS_diffusion/eastReversed_diffusion.html">EastOdd Diffusion</a>
+        <a href="../NEWS_diffusion/west_diffusion.html">West Diffusion</a>
+        <a href="../NEWS_diffusion/westReversed_diffusion.html">WestOdd Diffusion</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a href="../NEWS_diffusion/north_iterated_function.html">North function</a>
+        <a href="../NEWS_diffusion/south_iterated_function.html">South function</a>
+        <a href="../NEWS_diffusion/east_iterated_function.html">East function</a>
+        <a href="../NEWS_diffusion/west_iterated_function.html">West function</a>
+      </div>
+    </div>
+
+    <div>
+      <a href="http://palestineguard.w3spaces.com">NEWS cipher</a>
+    </div>
+  </nav>
+
+  <!-- Main Title -->
+  <main class="content">
+    <section class="my_title">
+      HLDE Solver: North Algorithm
+    </section>
+
+    <section class="section solver">
+
+      <h2 class="heading1 solver-title">North Solution Solver</h2>
+      <div id="solverEqn" class="latexEqnPara">
+        $$
+        \sum^n_{k=1} A_k x_k = 0
+        $$
+      </div>
+      <input id="input" type="text" class="my_Input" placeholder="Enter the coefficients here..." autofocus>
+
+      <div id="enable_diff_cont">
+        <div>
+          <label for="checkbox">
+            Enable diffusion:
+          </label>
+          <input id="checkbox" type="checkbox">
+        </div>
+        <div>
+          <input id="modulo" type="number" min="2" placeholder="e.g 10 or 26">
+        </div>
+      </div>
+
+      <div id="solve_btn_cont">
+        <a href="#dtls"><button id="btn_solve" class="button" type="button" onclick="getSolution()">Solve</button></a>
+      </div>
+
+    </section>
+
+    <!-- About the Program -->
+    <section class="section">
+      <details>
+        <summary>
+          <h3>Program Instructions</h3>
+        </summary>
+        <ol>
+          <li>Enter the coefficients of the HLDE, separated by commas or spaces.</li>
+          <li>Click the "Solve" or "Diffuse" button to compute the result.</li>
+        </ol>
+
+        <h4>Note:</h4>
+        <ul>
+          <li>The GCD of the coefficients $A_i$ is not required, as the constant term $0$ does not have a greatest
+            divisor.</li>
+          <li>Zero and negative integers are accepted as valid coefficients.</li>
+          <li>Only the coefficients are required; the program automatically constructs the equation.</li>
+        </ul>
+
+        <h4>Sample Coefficients:</h4>
+        <p class="my_eqn">$8, 3, -10, 5, 0, 17$</p>
+
+        <h4>Generated Equation:</h4>
+        <p class="my_eqn">$8x_1 + 3x_2 - 10x_3 + 5x_4 + 0x_5 + 17x_6 = 0$</p>
+      </details>
+    </section>
+
+    <section id="displayAlgoSteps" class="section">
+      <div id="dtls">
+
+        <h2 id="askProg">You Asked to Solve the Equation</h2>
+        <p id="printEqn" class="eqn_n_soln"></p>
+
+        <h2 id="soln1hdn">North Solution</h2>
+        <p id="soln" class="eqn_n_soln"></p>
+
+        <details id="showAlgoSteps">
+          <summary>
+            <h2>Show Algorithm Steps</h2>
+          </summary>
+          <hr>
+
+          <div id="steps">
+            <h3>Function Definition</h3>
+
+            <div class="eqn_n_soln">
+              <p>$x_{k} = -A_{k} + x_{k-1} - A_{k-1}$</p>
+              <p id="k"></p>
+              <p>$A_0 = 0$</p>
+              <p>$x_0 = $ <span id="x0"></span></p>
+            </div>
+
+            <h3 id="soln2hdn">Step-by-Step Calculation</h3>
+            <div id="varAlgo" class="eqn_n_soln"></div>
+
+            <div id="copyoption">
+              <h2>Recover Coefficients</h2>
+              <p>
+                If the number of coefficients (n) is even, you can recover them from the solution by using the
+                <a href="south_solution.html">South</a> function.
+              </p>
+              <p>
+                To recover the coefficients:
+              <ol>
+                <li>Click the <strong>Copy Solution</strong> button below.</li>
+                <li>Go to the <a href="south_solution.html">South</a> solution page.</li>
+                <li>Paste the solution and click <strong>Solve</strong> or <strong>Diffuse</strong>.</li>
+              </ol>
+              </p>
+              <input id="compact_soln" readonly />
+              <input id="copybtn" class="button" type="button" value="Copy Solution" onclick="copySolution();" />
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <details open="true">
+        <summary>
+          <h2>Homogeneous Linear Diophantine Equation (HLDE)</h2>
+        </summary>
+        <p>
+          An HLDE is a linear Diophantine equation with zero constant term:
+        </p>
+        <p class="my_eqn">
+          $A_1x_1 + A_2x_2 + \dots + A_nx_n = 0$
+        </p>
+        <p>
+          It always has a trivial solution $x_i = 0$, but non-trivial partial solutions are of interest. The NEWS
+          algorithms—<strong>North</strong>, <a href="east_solution.html">East</a>, <a
+            href="west_solution.html">West</a>,
+          and <a href="south_solution.html">South</a>—provide efficient compact solutions suitable for cryptography.
+        </p>
+      </details>
+    </section>
+
+    <details class="section" close>
+      <summary>
+        <h2>General Form of the North Solution</h2>
+      </summary>
+      <p>
+        The North matrix is skew-symmetric:
+        diagonal = 0, upper triangle = 1, lower triangle = -1.
+        <br>Even $n$ → invertible (det = 1), Odd $n$ → det = 0.
+      </p>
+      <p class="latexEqnPara">
+        \[
+        \begin{bmatrix} x_1 \\ \vdots \\ x_n \end{bmatrix}
+        =
+        \begin{bmatrix}
+        0 & 1 & \dots & 1 \\
+        -1 & 0 & \dots & 1 \\
+        \vdots & \vdots & \ddots & \vdots \\
+        -1 & \dots & -1 & 0
+        \end{bmatrix}
+        \begin{bmatrix} A_1 \\ \vdots \\ A_n \end{bmatrix}
+        \]
+      </p>
+      <details close>
+        <summary>
+          <h4>Compact Form</h4>
+        </summary>
+        <p class="latexEqnPara">
+          $x_{k} = -A_{k} + x_{k-1} - A_{k-1}$,
+          <br>
+          $k=1,...,n$,
+          <br>
+          $A_0=0$,
+          <br>
+          $x_0 = \sum A_i$
+        </p>
+      </details>
+
+      <details close>
+        <summary>
+          <h4>Compact Inverse Form (for Even $n$)</h4>
+        </summary>
+        <p class="latexEqnPara">
+          $A_{k} = -x_{k} + x_{k-1} - A_{k-1}$,
+          <br>
+          $k=1,...,n$,
+          <br>
+          $A_0=0$,
+          <br>
+          $x_0 = x_1 - x_2 + x_3 - x_4 + \cdots + x_{n-1} - x_n$
+        </p>
+      </details>
+
+    </details>
+
+    <details class="section" close>
+      <summary>
+        <h2>Examples</h2>
+      </summary>
+
+      <h3>Two Variables</h3>
+      <p class="my_eqn">$4x_1 + 9x_2 = 0$</p>
+      <p class="latexEqnPara">
+        Matrix form:
+        \[
+        \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} =
+        \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}
+        \begin{bmatrix} 4 \\ 9 \end{bmatrix}
+        =
+        \begin{bmatrix} 9 \\ -4 \end{bmatrix}
+        \]
+      </p>
+      <p class="latexEqnPara">
+        Compact form:
+        <br>
+        $x_0 = 4+9=13$,
+        <br>
+        $x_1 = -4+13-0=9$,
+        <br>
+        $x_2=-9+9-4=-4$
+      </p>
+
+      <h3>Three Variables</h3>
+      <p class="my_eqn">$5x_1 + 7x_2 + 3x_3 = 0$</p>
+      <p class="latexEqnPara">
+        Matrix form:
+        \[
+        \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} =
+        \begin{bmatrix} 0 & 1 & 1 \\ -1 & 0 & 1 \\ -1 & -1 & 0 \end{bmatrix}
+        \begin{bmatrix} 5 \\ 7 \\ 3 \end{bmatrix}
+        =
+        \begin{bmatrix} 10 \\ -2 \\ -12 \end{bmatrix}
+        \]
+      </p>
+      <p class="latexEqnPara">
+        Compact form:
+        <br>
+        $x_0=5+7+3=15$,
+        <br>
+        $x_1=-5+15-0=10$,
+        <br>
+        $x_2=-7+10-5=-2$,
+        <br>
+        $x_3=-3-2-7=-12$
+      </p>
+
+      <h3>Four Variables</h3>
+      <p class="my_eqn">$8x_1 + 4x_2 + 11x_3 + 6x_4 = 0$</p>
+      <p class="latexEqnPara">
+        Matrix form:
+        \[
+        \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} =
+        \begin{bmatrix} 0 & 1 & 1 & 1 \\ -1 & 0 & 1 & 1 \\ -1 & -1 & 0 & 1 \\ -1 & -1 & -1 & 0 \end{bmatrix}
+        \begin{bmatrix} 8 \\ 4 \\ 11 \\ 6 \end{bmatrix}
+        =
+        \begin{bmatrix} 21 \\ 9 \\ -6 \\ -23 \end{bmatrix}
+        \]
+      </p>
+      <p class="latexEqnPara">
+        Compact form:
+        <br>
+        $x_0=8+4+11+6=29$,
+        <br>
+        $x_1=-8+29-0=21$,
+        <br>
+        $x_2=-4+21-8=9$,
+        <br>
+        $x_3=-11+9-4=-6$,
+        <br>
+        $x_4=-6-6-11=-23$
+      </p>
+
+    </details>
+    </section>
+    <section class="section">
+      <details>
+        <summary>
+          <h2>Cryptographic Features of the North Algorithm</h2>
+        </summary>
+        <p>
+          The North function exhibits several properties that make it highly suitable for cryptographic applications:
+        </p>
+        <ul>
+          <li><strong>Compact Computation:</strong> Converts an O(n²) matrix multiplication problem into a simple O(n)
+            recursive formula, reducing computational complexity and memory usage.</li>
+          <li><strong>Skew-Symmetric Structure:</strong> The underlying matrix is skew-symmetric, ensuring predictable
+            yet non-trivial diffusion patterns.</li>
+          <li><strong>Invertibility:</strong> For even n, the determinant is ±1, allowing the function to be reversible
+            modulo any number, which is essential for encryption and decryption.</li>
+          <li><strong>Modular Arithmetic Ready:</strong> Easily supports modular arithmetic, enabling diffusion over
+            finite fields like mod 26 (for letters) or mod 10 (for digits).</li>
+          <li><strong>Iterative Application:</strong> Can be applied multiple times to amplify diffusion and enhance
+            resistance against statistical attacks.</li>
+          <li><strong>Preservation of Reversibility in Odd Cases:</strong> Using the Reconstruction sum $x_0$, the
+            function
+            remains invertible even when n is odd, maintaining cryptographic usability.</li>
+          <li><strong>Deterministic Diffusion:</strong> Each output depends on multiple inputs, creating a strong
+            avalanche effect necessary for secure symmetric ciphers.</li>
+        </ul>
+
+        <h3>Applications in Cryptography</h3>
+
+        <h4>1. Symmetric Encryption Diffusion</h4>
+        <p>
+          The North function can serve as a diffusion layer in symmetric encryption schemes. By mapping input
+          coefficients through the North algorithm, each output value becomes dependent on multiple input values,
+          spreading plaintext patterns across the ciphertext. For a practical implementation, see the
+          <a href="https://palestineguard.w3spaces.com" target="_blank">NEWS cipher</a>.
+        </p>
+
+        <h4>2. Key Expansion and Masking</h4>
+        <p>
+          The North function can be used to transform a short key into a longer, pseudo-random sequence suitable for
+          cryptographic operations. Its compact O(n) form makes it efficient for generating diffusion-based key streams
+          without large matrix operations.
+        </p>
+
+        <h4>3. Reversible Hash-Like Transformations</h4>
+        <p>
+          By applying the North function iteratively, a plaintext sequence can be diffused multiple times to produce
+          outputs resembling hash outputs while remaining reversible. This allows reversible scrambling for applications
+          where controlled undiffusion is needed.
+        </p>
+
+        <h4>4. Modular Arithmetic Diffusion</h4>
+        <p>
+          Because the North function is inherently compatible with modular arithmetic, it is ideal for ciphers operating
+          over finite sets such as letters (mod 26) or numbers (mod 10). This property enhances cryptanalysis resistance
+          while ensuring compatibility with digital data.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><span class="icon">👤</span> <strong>Author:</strong> Abdullahi Isah</p>
+    <p><span class="icon">📁</span> <strong>Project:</strong> TheGoodNEWSProject </p>
+    <p><span class="icon">✉️</span> <strong>Email:</strong>
+      <a href="mailto:isahabdullahi50@gmail.com">Email</a> |
+      <a href="https://mail.google.com/mail/?view=cm&to=isahabdullahi50@gmail.com" target="_blank">Gmail</a>
+    </p>
+    <p><span class="icon">📞</span> <strong>Phone:</strong>
+      <a href="tel:+2348032742729">Call</a>
+    </p>
+    <p><span class="icon">🕒</span> <em>Last Updated: September 2025</em></p>
+    <div>
+      <p><span class="icon">©</span> 2023, TheGoodNEWSProject. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- External JavaScript -->
+  <script src="../scripts/classes_NEWS/northernScripts.js"></script>
+
+  <script type="text/javascript">
+    /* =========================
+       HLDE North Function JS
+    ========================= */
+
+    // Initialize
+    setupEventListeners();
+
+    // Main Solve/Diffuse function
+    function getSolution() {
+      const inputField = document.getElementById("input");
+      let myCoeffRaw = inputField.value.trim();
+
+      if (myCoeffRaw === "") {
+        alert("Please enter valid coefficients separated by commas or spaces");
+        return;
+      }
+
+      // Split by commas or spaces, convert to numbers
+      let myCoeffArray = myCoeffRaw.split(/[\s,]+/).map(Number);
+      if (myCoeffArray.some(isNaN)) {
+        alert("Please enter valid coefficients separated by commas or spaces");
+        return;
+      }
+
+      const isChecked = document.getElementById("checkbox").checked;
+      let modValue = document.getElementById("modulo").value;
+      let useModulo = modValue !== "" && !isNaN(modValue);
+      modulo = useModulo ? Number(modValue) : null;
+
+      // Update equation display
+      document.getElementById("printEqn").innerHTML = getEquation(myCoeffArray);
+
+      // Clear previous solutions/steps
+      document.getElementById("soln").innerHTML = "";
+      document.getElementById("varAlgo").innerHTML = "";
+      document.getElementById("dtls").style.display = "block";
+
+      // Update headings based on diffusion
+      if (useModulo && isChecked) {
+        document.getElementById("soln1hdn").innerHTML = "North diffusion";
+        document.getElementById("soln2hdn").innerHTML = "Diffusion steps";
+        document.getElementById("askProg").innerHTML = "You have asked to Diffuse the Coefficients of the Equation";
+      } else {
+        document.getElementById("soln1hdn").innerHTML = "North solution";
+        document.getElementById("soln2hdn").innerHTML = "Algorithm steps";
+        document.getElementById("askProg").innerHTML = "You have asked to Solve the Equation";
+      }
+
+      // Solve using NorthHLDE class
+      const firstOrbit = new NorthHLDE(myCoeffArray);
+      if (useModulo) firstOrbit.setModulo(modulo);
+
+      let _NorthSolution = firstOrbit.getFirstOrbit();
+      if (useModulo) {
+        // Apply modulo to each solution
+        _NorthSolution = _NorthSolution.map(val => ((val % modulo) + modulo) % modulo);
+      }
+
+      const varAlgoArray = firstOrbit.getVarAlgorithm();
+      const numAlgoArray = firstOrbit.numAlgoArray;
+      const kis = firstOrbit.getKis();
+      const variablesArray = myCoeffArray.map((_, i) => "x_{" + (i + 1) + "}");
+
+      // Display solution and steps
+      _NorthSolution.forEach((val, i) => {
+        document.getElementById("soln").innerHTML += "$" + variablesArray[i] + " = " + val + "$ <br>";
+        const diveqn = document.createElement("div");
+        diveqn.className = "diveqn";
+        diveqn.appendChild(kis[i]);
+        diveqn.appendChild(varAlgoArray[i]);
+        diveqn.appendChild(numAlgoArray[i]);
+        document.getElementById("varAlgo").appendChild(diveqn);
+      });
+
+      // Display Diophantine sum
+      document.getElementById("x0").innerHTML = "$" + firstOrbit.x0.join("") + "$";
+
+      // Kth arrangements
+      const kArr = ["$k = 1$", "$k = 1,2$", "$k = 1,2,3$", "$k = 1,2,3,4$", "$k = 1,2,3,...,"];
+      const len = firstOrbit.len;
+      document.getElementById("k").innerHTML = kArr[len - 1] || kArr[4] + (len) + "$";
+
+      // Compact solution for copying
+      document.getElementById("compact_soln").value = _NorthSolution.join(",");
+
+      document.getElementById("displayAlgoSteps").style.display = "block";
+      document.getElementById("dtls").style.display = "block";
+      document.getElementById("steps").style.display = "block";
+      if (numAlgoArray.length % 2 == 0) {
+        document.getElementById("copyoption").style.display = "block";
+      } else {
+        document.getElementById("copyoption").style.display = "none";
+      }
+      reloadMathJax();
+    }
+
+    // Generate equation string
+    function getEquation(coeffArray) {
+      return coeffArray
+        .map((num, i) => {
+          let sign = num < 0 ? " - " : (i === 0 ? "" : " + ");
+          return "$" + sign + Math.abs(num) + "x_{" + (i + 1) + "}" + (i === coeffArray.length - 1 ? " = 0$" : "$");
+        })
+        .join("");
+    }
+
+    // Reload MathJax
+    function reloadMathJax() {
+      if (window.MathJax) {
+        MathJax.typesetPromise()
+          .then(() => console.log("MathJax re-rendered"))
+          .catch(err => console.error("MathJax error:", err));
+      }
+    }
+
+    // Copy solution to clipboard
+    function copySolution() {
+      const text = document.getElementById("compact_soln").value;
+      navigator.clipboard.writeText(text)
+        .then(() => alert("Copied to clipboard!"))
+        .catch(err => console.error("Failed to copy: ", err));
+    }
+
+    // Event listeners for input changes and diffusion checkbox
+    function setupEventListeners() {
+      const inputField = document.getElementById("input");
+      const checkbox = document.getElementById("checkbox");
+      const moduloInput = document.getElementById("modulo");
+
+      inputField.addEventListener("input", () => {
+        document.getElementById("dtls").style.display = "none";
+        document.getElementById("steps").style.display = "block";
+
+        if (!inputField.value.trim()) {
+          moduloInput.style.visibility = "hidden";
+          checkbox.checked = false;
+          moduloInput.value = "";
+        }
+      });
+
+      checkbox.addEventListener("change", () => {
+        if (!inputField.value.trim()) {
+          alert("Please enter valid coefficients separated by commas or spaces");
+          checkbox.checked = false;
+          return;
+        }
+        if (checkbox.checked) {
+          moduloInput.style.visibility = "visible";
+          document.getElementById("btn_solve").textContent = "Diffuse";
+        } else {
+          document.getElementById("btn_solve").textContent = "Solve";
+          moduloInput.style.visibility = "hidden";
+          moduloInput.value = "";
+          document.getElementById("steps").style.display = "none";
+        }
+        document.getElementById("dtls").style.display = "none";
+      });
+
+      moduloInput.addEventListener("change", () => {
+        document.getElementById("dtls").style.display = "none";
+        document.getElementById("steps").style.display = "none";
+      });
+
+    }
+  </script>
+
+</body>
+
+</html>
