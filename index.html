@@ -4,46 +4,48 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cryptography and Homogeneous Linear Diophantine Equations (HLDEs) </title>
+    <meta name="description"
+        content="The Good NEWS Project explores structured integer solutions to homogeneous linear Diophantine equations and their applications to reversible modular transformations and cryptographic research." />
+    <title>The Good NEWS Project | HLDEs and NEWS Functions</title>
 
-    <!-- Font & Icons -->
+    <!-- Existing site typography and icon resources -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
     <!-- MathJax -->
-    <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script>
-        MathJax = {
+        window.MathJax = {
             tex: {
                 inlineMath: [['$', '$']],
-                tags: "ams",
+                displayMath: [['\\[', '\\]']],
+                tags: "ams"
             }
         };
     </script>
-    <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
+    <!-- Keep the existing stylesheet path so the page continues to use the site's CSS. -->
     <link rel="stylesheet" href="styles/css_lde.css" />
-
 </head>
 
 <body>
-
     <!-- Header -->
     <header>
         <div class="the_NEWS">TheGoodNEWSProject</div>
     </header>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a class="active" href="index.html">Home</a>
+    <!-- Navigation: existing navbar/dropdown classes retained; links now target this overview
+         and the current GitHub repositories rather than unavailable legacy website pages. -->
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
 
         <div class="dropdown">
             <button class="dropbtn">HLDE Solution Solver<i class="fa fa-caret-down"></i></button>
             <div class="dropdown-content">
                 <a href="NEWS_solution/north_solution.html">North Solution</a>
-                <a href="NEWS_solution/south_solution.html">South Solution</a>
                 <a href="NEWS_solution/east_solution.html">East Solution</a>
                 <a href="NEWS_solution/west_solution.html">West Solution</a>
+                <a href="NEWS_solution/south_solution.html">South Solution</a>
             </div>
         </div>
 
@@ -51,13 +53,13 @@
             <button class="dropbtn">HLDE Diffusion Solver<i class="fa fa-caret-down"></i></button>
             <div class="dropdown-content">
                 <a href="NEWS_diffusion/north_diffusion.html">North diffusion</a>,
-                <a href="NEWS_diffusion/south_diffusion.html">South diffusion</a>,
+                <a href="NEWS_diffusion/inverse_north_diffusion.html">InverseNorth diffusion</a>,
                 <a href="NEWS_diffusion/east_diffusion.html">East diffusion</a>,
+                <a href="NEWS_diffusion/inverse_east_diffusion.html">InverseEast diffusion</a>,
                 <a href="NEWS_diffusion/west_diffusion.html">West diffusion</a>,
-                <a href="NEWS_diffusion/northOdd_diffusion.html">NorthOdd diffusion</a>,
-                <a href="NEWS_diffusion/southOdd_diffusion.html">SouthOdd diffusion</a>,
-                <a href="NEWS_diffusion/eastOdd_diffusion.html">EastOdd diffusion</a>,
-                <a href="NEWS_diffusion/westOdd_diffusion.html">WestOdd diffusion</a>
+                <a href="NEWS_diffusion/inverse_west_diffusion.html">InverseWest diffusion</a>,
+                <a href="NEWS_diffusion/south_diffusion.html">South diffusion</a>,
+                <a href="NEWS_diffusion/inverse_south_diffusion.html">InverseSouth diffusion</a>
             </div>
         </div>
 
@@ -65,868 +67,588 @@
             <button class="dropbtn">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
             <div class="dropdown-content">
                 <a href="NEWS_iterated_function/north_iterated_function.html">North function</a>
-                <a href="NEWS_iterated_function/south_iterated_function.html">South function</a>
                 <a href="NEWS_iterated_function/east_iterated_function.html">East function</a>
                 <a href="NEWS_iterated_function/west_iterated_function.html">West function</a>
+                <a href="NEWS_iterated_function/south_iterated_function.html">South function</a>
             </div>
         </div>
-
         <div>
-            <a href="http://NEWSguard.w3spaces.com">NEWS cipher</a>
+            <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                rel="noopener noreferrer">NEWS
+                Cipher <i class="fa fa-external-link"></i></a>
         </div>
     </nav>
 
-    <main class="content">
+    <main class="content" id="home">
         <section class="my_title">
-            Cryptography and Homogeneous Linear Diophantine Equations (HLDEs)
+            The Good NEWS Project: Homogeneous Linear Diophantine Equations and Structured Transformations
         </section>
+
+        <!-- 1. Introduction -->
         <section class="section">
             <details id="section1" open>
                 <summary>
-                    <h2>1. Homogeneous Linear Diophantine Equations (HLDEs)</h2>
+                    <h2>1. Introduction to The Good NEWS Project</h2>
                 </summary>
                 <div class="details-content">
                     <p>
-                        A <strong>Homogeneous Linear Diophantine Equation (HLDE)</strong> is an equation of the form:
+                        <strong>The Good NEWS Project</strong> is a mathematical and cryptographic research project
+                        exploring structured transformations derived from <strong>Homogeneous Linear Diophantine
+                            Equations (HLDEs)</strong>. The project introduces four related functions — North, East,
+                        West and South — for generating structured, non-trivial integer solutions to these equations.
                     </p>
                     <p>
-                        $A_1x_1 + A_2x_2 + \cdots + A_nx_n = 0$
+                        Each NEWS function has two computational representations: a <strong>compact recurrence
+                            form</strong> and a <strong>matrix form</strong>. The project studies the relationship
+                        between these representations and their properties, including determinants, invertibility,
+                        modular reversibility and repeated application.
                     </p>
                     <p>
-                        where $A_i$ are integer coefficients and the goal is to find integer solutions $x_i$.
+                        The framework is explored through three principal areas: generating integer solutions to
+                        HLDEs, applying NEWS transformations as modular diffusion operations, and investigating
+                        the sequences produced by iterating the functions. These mathematical and computational
+                        investigations also inform the development of the
+                        <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                            rel="noopener noreferrer">NEWS Cipher</a>.
                     </p>
-                    <p>Key properties include:</p>
-                    <ul>
-                        <li>Always has the trivial solution $x_1 = x_2 = \cdots = x_n = 0$.</li>
-                        <li>May also have infinitely many non-trivial solutions depending on the $A_i$.</li>
-                        <li>The solution space often forms a lattice structure.</li>
-                    </ul>
                     <p>
-                        In cryptography, HLDEs can be used to build diffusion layers, pseudorandom generators, and
-                        reversible
-                        transformations with near-uniform statistical properties. Algorithms exist for finding specific
-                        non-trivial
-                        partial solutions of HLDEs, called the <strong>NEWS algorithms</strong>.
+                        The project presents ongoing research. Mathematical reversibility is an important property
+                        of the constructions, but it does not by itself establish the cryptographic security of a
+                        complete encryption system.
                     </p>
                 </div>
             </details>
         </section>
 
+        <!-- 2. Mathematical Foundation -->
         <section class="section">
             <details id="section2">
                 <summary>
-                    <h2>2. NEWS Algorithms </h2>
+                    <h2>2. Mathematical Foundation</h2>
                 </summary>
                 <div class="details-content">
+                    <h3>Homogeneous Linear Diophantine Equations</h3>
                     <p>
-                        The <strong>NEWS algorithms</strong> —
-                        <a href="NEWS_solution/north_solution.html">North</a>,
-                        <a href="NEWS_solution/east_solution.html">East</a>,
-                        <a href="NEWS_solution/west_solution.html">West</a>, and
-                        <a href="NEWS_solution/south_solution.html">South</a> —
-                        are four primary functions derived from HLDEs. They represent compact recurrence relations that
-                        generate
-                        non-trivial partial solutions of the HLDE:
+                        A <strong>Homogeneous Linear Diophantine Equation</strong> is a linear equation with integer
+                        coefficients for which integer solutions are sought. In the general form used in this project:
+                    </p>
+                    <p class="latexEqnPara">
+                        \[
+                        A_1z_1 + A_2z_2 + \cdots + A_nz_n = 0,
+                        \]
                     </p>
                     <p>
-                        $A_1x_1 + A_2x_2 + \cdots + A_nx_n = 0$
+                        where $A_1,A_2,\ldots,A_n$ are integers and
+                        $z_1,z_2,\ldots,z_n$ are integer solution variables. The all-zero solution is always
+                        available; the NEWS framework focuses on constructing structured non-trivial solutions.
                     </p>
-                    <p>Each function can be written in both:</p>
+
+                    <h3>The NEWS Approach</h3>
+                    <p>
+                        The NEWS framework explores structured methods for generating non-trivial integer solutions
+                        to HLDEs. It introduces four related functions — <strong>North, East, West and South</strong> —
+                        derived from the equation's integer coefficients.
+                    </p>
+                    <p>Each NEWS function has two representations:</p>
                     <ul>
-                        <li><strong>Compact form</strong>: efficient recurrence relations without explicit matrices.
+                        <li>
+                            <strong>Compact recurrence form:</strong> expresses the transformation through compact
+                            recurrence relations for generating the solution variables.
                         </li>
-                        <li><strong>Matrix form</strong>: skew-symmetric or modified skew-symmetric matrices operating
-                            on $(A_1,
-                            A_2, \dots, A_n)$.</li>
+                        <li>
+                            <strong>Matrix form:</strong> represents the transformation through structured matrices,
+                            using reconstruction vectors where required.
+                        </li>
                     </ul>
                     <p>
-                        For completeness, we define the implicit term $A_0x_0$, referred to as the <em>0<sup>th</sup>
-                            term</em>.
-                        This
-                        term is typically added to the left of the HLDE. Since $A_0 = 0$, it does not change the
-                        original equation.
-                        Its
-                        role is to enable the definition of the compact (non-matrix) forms, with $x_0$ serving as the
-                        <strong>Reconstruction sum</strong>. The Reconstruction sum $x_0$ is unique to each NEWS
-                        diffusion
-                        algorithm.
+                        These representations provide alternative computational approaches to the NEWS functions
+                        and form the basis for investigating their mathematical properties and applications.
                     </p>
                     <p>
-                        For even $n$, the matrices are naturally nonsingular. For odd $n$, one row or column is
-                        substituted to
-                        output
-                        the Reconstruction sum, ensuring nonsingularity and reversibility. This modification does not
-                        define
-                        a new
-                        function,
-                        but for odd $n$ special inverses are required.
+                        In defining the compact recurrence relations, the framework uses $A_0=0$. The associated
+                        initial term is called the <strong>reconstruction sum</strong> and is denoted by $z_0$.
+                        Since $A_0=0$, including this term does not alter the original HLDE.
                     </p>
                 </div>
             </details>
         </section>
 
-        <section class="section">
-            <details>
-                <summary>
-                    <h2>NEWS: Matrix and Recursive Formula</h2>
-                </summary>
-            </details>
-        </section>
-
+        <!-- 3. NEWS Functions -->
         <section class="section">
             <details id="section3">
                 <summary>
-                    <h2>3. Diffusion Using NEWS Algorithms</h2>
+                    <h2>3. The NEWS Functions</h2>
                 </summary>
                 <div class="details-content">
                     <p>
-                        Diffusion is achieved by applying one of the NEWS algorithms (or their inverses) to the input
-                        coefficients
-                        $A_i$, and then reducing the outputs modulo $N$:
+                        The NEWS framework consists of four related functions: <strong>North, East, West and
+                            South</strong>. Each is derived from the integer coefficients of an HLDE and provides a
+                        structured method for generating non-trivial integer solutions.
                     </p>
-                    <p>$y_i = x_i \pmod{N}, \quad N \geq 2$</p>
-                    <p>Examples:</p>
+                    <p>The four functions form the mathematical foundation of three project areas:</p>
                     <ul>
-                        <li>$N = 26$ for English letters</li>
-                        <li>$N = 10$ for decimal digits</li>
-                        <li>General $N \geq 2$ for other alphabets or symbol sets</li>
+                        <li>
+                            <strong>HLDE Solution:</strong> generates integer solutions using the NEWS functions.
+                            The resulting integer solutions can also be reduced modulo a specified integer $m$
+                            for modular examination. This solution process does not require iteration.
+                        </li>
+                        <li>
+                            <strong>Modular Diffusion:</strong> applies the NEWS transformations through compact
+                            recurrence iteration. The current diffusion implementation uses modulo 26 for English
+                            letters and modulo 10 for decimal digits. Each implemented diffusion function has a
+                            corresponding dedicated inverse transformation.
+                        </li>
+                        <li>
+                            <strong>Iterated NEWS Functions:</strong> repeatedly applies a selected NEWS function
+                            through its compact recurrence form under a user-specified integer modulus $m$,
+                            enabling the study of sequences and orbit behaviour.
+                        </li>
                     </ul>
                     <p>
-                        Diffusion with NEWS algorithms is <strong>blockless</strong> by default, meaning the entire
-                        input sequence
-                        is
-                        processed at once. However, implementations can also be block-based, depending on the chosen
-                        mode.
+                        An important mathematical relationship holds in even dimensions: North and South are
+                        mutual inverses, while East and West are mutual inverses. This relationship is a property
+                        of the NEWS functions and is distinct from the dedicated inverse transformations implemented
+                        specifically in the modular diffusion software.
                     </p>
                     <p>
-                        Both the primary functions and their inverses
-                        (<a href="NEWS_diffusion/north_diffusion.html">North</a>,
-                        <a href="NEWS_diffusion/south_diffusion.html">South</a>,
-                        <a href="NEWS_diffusion/east_diffusion.html">East</a>,
-                        <a href="NEWS_diffusion/west_diffusion.html">West</a>,
-                        <a href="NEWS_diffusion/northOdd_diffusion.html">NorthOdd</a>,
-                        <a href="NEWS_diffusion/southOdd_diffusion.html">SouthOdd</a>,
-                        <a href="NEWS_diffusion/eastOdd_diffusion.html">EastOdd</a>,
-                        <a href="NEWS_diffusion/westOdd_diffusion.html">WestOdd</a>) can be used as sender’s diffusion
-                        functions —
-                        a total of 8 available options.
+                        The dedicated diffusion inverse operations are named
+                        <strong>InverseNorth</strong>, <strong>InverseEast</strong>,
+                        <strong>InverseWest</strong> and <strong>InverseSouth</strong>.
+                        They belong to the modular diffusion implementation; the HLDE Solution and Iterated
+                        NEWS Functions implementations do not provide separate dedicated inverse-function interfaces.
                     </p>
                 </div>
             </details>
         </section>
 
+        <!-- 4. Even- and Odd-Dimensional Constructions -->
         <section class="section">
             <details id="section4">
                 <summary>
-                    <h2>4. Diffusion Modes</h2>
+                    <h2>4. Even- and Odd-Dimensional Constructions</h2>
                 </summary>
                 <div class="details-content">
                     <p>
-                        The efficiency of the NEWS functions allows for multiple diffusion modes. These modes determine
-                        how
-                        diffusion
-                        is applied to plaintext or key sequences. Below are examples of possible families of modes:
+                        The matrix properties of the NEWS functions depend partly on the dimension $n$, with
+                        important differences between even and odd dimensions.
                     </p>
-
-                    <h3>4.1 Multi-Modular Diffusion</h3>
                     <p>
-                        Since the determinant of NEWS matrices is $\pm 1$, they are invertible under modular arithmetic.
-                        This allows
-                        diffusion to be applied under different moduli in sequence (e.g., mod 26 → mod 10 → mod 256).
-                        Block sizes
-                        can
-                        be chosen flexibly (e.g., 4 bits × 30 symbols, 8 bits × 15 symbols). This approach strengthens
-                        diffusion by
-                        mixing multiple modular spaces.
+                        For even dimensions, the NEWS matrices have determinant $+1$. They are therefore
+                        invertible over the integers and remain invertible under modular arithmetic. In these
+                        dimensions, North and South are mutual inverses, while East and West are mutual inverses.
                     </p>
-
-                    <h3>4.2 Diffusion with Transposition</h3>
                     <p>
-                        Diffusion can be combined with transposition operations. After applying a NEWS function, outputs
-                        may be
-                        permuted (rows, columns, or key-based shuffles). This destroys positional patterns while
-                        preserving
-                        reversibility, resulting in double-layered security.
+                        For odd dimensions, the unmodified NEWS matrices are singular. Two matrix construction
+                        approaches — <strong>row substitution</strong> and <strong>column substitution</strong> —
+                        use a reconstruction vector to obtain non-singular matrices. Depending on the construction,
+                        the resulting determinant is $+1$ or $-1$.
                     </p>
-
-                    <h3>4.3 Block and Array Diffusion</h3>
                     <p>
-                        Plaintext may be divided into blocks arranged as 2D arrays. Diffusion is then applied along
-                        rows, columns,
-                        and
-                        diagonals of each array. This creates multidirectional mixing and can be iterated for stronger
-                        avalanche
-                        effects.
+                        Row substitution has a direct correspondence with the compact recurrence form. Specifically,
+                        substituting the first index with the reconstruction sum in the compact recurrence is
+                        equivalent to substituting the first row of the corresponding matrix with the reconstruction
+                        vector. The two representations therefore produce equivalent transformation outputs,
+                        including under modular arithmetic.
                     </p>
-
-                    <h3>4.4 Six Basic Implementations</h3>
                     <p>
-                        The NEWS cipher
-                        includes a canonical family of six basic diffusion modes. Each mode can be used
-                        independently as a sender’s diffusion operation; the receiver applies the corresponding reverse
-                        operation to
-                        recover the original input. Implementations may be <strong>blockless</strong> or
-                        <strong>block-based</strong>.
+                        Column substitution is an additional valid matrix construction for the odd-dimensional case,
+                        but it does not have this direct correspondence with the compact recurrence substitution.
                     </p>
-
-                    <section id="six-modes">
-                        <article>
-                            <h4>OutWard</h4>
-                            <p><strong>Overview:</strong> Diffusion begins at the centre and spreads outward.</p>
-                            <p><strong>Even <em>n</em> progression:</strong> Start with the centre 2 symbols, then
-                                expand outward
-                                symmetrically to include 4, then 6, and so on until the entire input is covered. Each
-                                outward step
-                                includes
-                                the outputs from the previous step.</p>
-                            <p><strong>Odd <em>n</em> progression:</strong> Start with the centre 3 symbols, then expand
-                                outward in
-                                odd-sized chunks (3 → 5 → 7 …). Each odd chunk includes a Reconstruction sum
-                                substitution for
-                                the required
-                                index
-                                to ensure nonsingularity.</p>
-                        </article>
-
-                        <article>
-                            <h4>InWard</h4>
-                            <p><strong>Overview:</strong> Reverse of OutWard — undiffusion proceeds from the edges
-                                toward the centre
-                                and
-                                stops after the final inner chunk is recovered.</p>
-                            <p><strong>Even <em>n</em> progression:</strong> Begin with the full sequence, then
-                                progressively shrink
-                                inward, excluding outer pairs until the last chunk consists of the innermost 2 symbols.
-                            </p>
-                            <p><strong>Odd <em>n</em> progression:</strong> Shrink inward in odd-sized chunks (… → 5 →
-                                3), ending with
-                                the innermost 3 symbols. Each odd chunk uses a Reconstruction sum substitution.</p>
-                        </article>
-
-                        <article>
-                            <h4>RightWard</h4>
-                            <p><strong>Overview:</strong> Diffusion proceeds left → right across the input, with the
-                                processed range
-                                growing from the beginning.</p>
-                            <p><strong>Even <em>n</em> progression:</strong> Start with positions 1–2, then extend to
-                                1–4, 1–6, and so
-                                forth until the end of the sequence. Each extension incorporates the outputs from the
-                                previous step.</p>
-                            <p><strong>Odd <em>n</em> progression:</strong> Start with positions 1–3, then extend to
-                                1–5, 1–7, and so
-                                on.
-                                Reconstruction sum substitutions are included in each odd-sized chunk.</p>
-                        </article>
-
-                        <article>
-                            <h4>RightWardReversed</h4>
-                            <p><strong>Overview:</strong> Inverse of RightWard. Undiffusion proceeds so that the last
-                                elements are
-                                recovered in the final steps.</p>
-                            <p><strong>Even <em>n</em> progression:</strong> Work backward so that the final undiffusion
-                                step recovers
-                                the last 2 symbols.</p>
-                            <p><strong>Odd <em>n</em> progression:</strong> Work backward so that the final undiffusion
-                                step recovers
-                                the last 3 symbols (or larger odd-sized chunk as applicable). Reconstruction sums are
-                                used
-                                within each odd
-                                chunk.</p>
-                        </article>
-
-                        <article>
-                            <h4>LeftWard</h4>
-                            <p><strong>Overview:</strong> Mirror of RightWard: diffusion proceeds right → left across
-                                the input,
-                                starting
-                                from the end and expanding leftward.</p>
-                            <p><strong>Even <em>n</em> progression:</strong> Start with the last 2 symbols, then extend
-                                to the last 4,
-                                last 6, and so on until the entire input is covered. Each extension includes outputs
-                                from the previous
-                                step.
-                            </p>
-                            <p><strong>Odd <em>n</em> progression:</strong> Start with the last 3 symbols, then extend
-                                to the last 5,
-                                last
-                                7, and so on. Each odd chunk uses a Reconstruction sum substitution.</p>
-                        </article>
-
-                        <article>
-                            <h4>LeftWardReversed</h4>
-                            <p><strong>Overview:</strong> Inverse of LeftWard. Undiffusion proceeds so that the first
-                                elements are
-                                recovered in the final steps.</p>
-                            <p><strong>Even <em>n</em> progression:</strong> Work backward so that the final undiffusion
-                                step recovers
-                                the first 2 symbols.</p>
-                            <p><strong>Odd <em>n</em> progression:</strong> Work backward so that the final undiffusion
-                                step recovers
-                                the first 3 symbols (or larger odd-sized chunk as applicable). Reconstruction sums are
-                                used
-                                within each odd
-                                chunk.</p>
-                        </article>
-
-                        <p><strong>General notes:</strong></p>
-                        <ul>
-                            <li>For <em>even n</em>, progression occurs in <strong>pairs</strong> (2, 4, 6 …) depending
-                                on the mode’s
-                                direction (outward, inward, leftward, rightward).</li>
-                            <li>For <em>odd n</em>, progression occurs in <strong>odd-sized chunks</strong> (3, 5, 7 …),
-                                each
-                                including a
-                                Reconstruction sum substitution at the appropriate index.</li>
-                            <li>Each mode is iterative: the <strong>output of the previous step is included</strong> in
-                                the next
-                                step’s
-                                input, ensuring compounding diffusion.</li>
-                        </ul>
-                    </section>
+                    <p>
+                        The determinant property is important for modular applications. Since
+                        $\gcd(+1,m)=\gcd(-1,m)=1$ for every integer modulus $m&gt;1$, a matrix with determinant
+                        $+1$ or $-1$ is invertible modulo any such $m$. This provides the mathematical basis
+                        for modular reversibility in these constructions.
+                    </p>
                 </div>
             </details>
         </section>
 
+        <!-- 5. Modular Diffusion -->
         <section class="section">
-            <details>
+            <details id="section5">
                 <summary>
-                    <h2>Strength of NEWS Diffusion Algorithms</h2>
+                    <h2>5. Modular NEWS Diffusion</h2>
                 </summary>
+                <div class="details-content">
+                    <p>
+                        The NEWS functions can be applied under modular arithmetic to produce reversible
+                        transformations of integer sequences. This provides the mathematical foundation for
+                        their use in modular diffusion.
+                    </p>
+                    <p>
+                        The determinant of a corresponding NEWS matrix being $+1$ or $-1$ ensures that the matrix
+                        is invertible modulo any integer $m&gt;1$. Consequently, the associated modular
+                        transformation can be reversed by applying its corresponding inverse operation.
+                    </p>
+                    <p>The project uses modular arithmetic in three distinct contexts:</p>
+                    <ul>
+                        <li>
+                            <strong>HLDE Solution:</strong> integer solutions generated by the NEWS functions may
+                            be reduced modulo a specified integer $m$ to examine their modular form.
+                        </li>
+                        <li>
+                            <strong>Modular Diffusion:</strong> the current implementation operates on English
+                            letters modulo 26 and decimal digits modulo 10. It applies the compact recurrence
+                            iteratively, with a user-selected index identifying the requested orbit output.
+                            Dedicated inverse transformations are provided to reverse the diffusion.
+                        </li>
+                        <li>
+                            <strong>Iterated NEWS Functions:</strong> the functions are repeatedly applied through
+                            the compact recurrence under a user-specified modulus $m$ to investigate modular
+                            sequences and orbit structures.
+                        </li>
+                    </ul>
+                    <p>
+                        Modular diffusion is therefore a specific software application of the broader modular
+                        properties of the NEWS functions. The mathematical framework is not restricted to moduli
+                        26 and 10, even though these are the moduli currently used by the diffusion implementation.
+                    </p>
+                    <p>
+                        The reversibility discussed here is a mathematical property of the transformations. It
+                        should not be taken as proof of broader cryptographic security.
+                    </p>
+                    <p>
+                        Software implementation:
+                        <a href="https://github.com/generalWassah/news-diffusion-system" target="_blank"
+                            rel="noopener noreferrer">NEWS Diffusion System on GitHub</a>.
+                    </p>
+                </div>
             </details>
         </section>
 
+        <!-- 6. Diffusion Modes -->
         <section class="section">
-            <details>
+            <details id="section6">
                 <summary>
-                    <h2>Universality of the NEWS Diffusion Algorithm</h2>
+                    <h2>6. NEWS Diffusion Modes</h2>
                 </summary>
-                <p>
-                    Thanks to its modular formulation, the NEWS algorithms are <b>universal</b>:
-                    they extends naturally beyond English letters and digits to other alphabets, languages, and symbol
-                    sets,
-                    provided the alphabet can be mapped into integers modulo $N$.
-                </p>
-
-                <p class="latexEqnPara">
-                    The guarantee of universality comes from the determinant condition:
-                    \[
-                    \gcd(\det(M), N) = \gcd(\pm 1, N) = 1, \qquad N \geq 2,
-                    \]
-                    which ensures that whenever the determinant is $\pm 1$, the transformation matrix $M$ is invertible
-                    modulo
-                    $N$.
-                </p>
+                <div class="details-content">
+                    <p>
+                        The <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                            rel="noopener noreferrer">NEWS Cipher</a> implements six basic
+                        diffusion modes. These modes define different progression arrangements for applying
+                        a selected NEWS transformation to the input sequence.
+                    </p>
+                    <ol>
+                        <li><strong>OutWardMode</strong></li>
+                        <li><strong>InWardMode</strong></li>
+                        <li><strong>RightWardMode</strong></li>
+                        <li><strong>RightWardReversedMode</strong></li>
+                        <li><strong>LeftWardMode</strong></li>
+                        <li><strong>LeftWardReversedMode</strong></li>
+                    </ol>
+                    <p>
+                        Each mode specifies a progression pattern for the diffusion operation. Depending on the
+                        selected mode, the sequence is processed from the centre outward, from the outside inward,
+                        or progressively from one side towards the other. The reversed modes provide the
+                        corresponding reverse progression.
+                    </p>
+                    <p>
+                        The choice of NEWS function is separate from the choice of diffusion mode. The NEWS
+                        function determines the mathematical transformation; the mode determines the progression
+                        arrangement used when applying it.
+                    </p>
+                    <p>
+                        The matching reverse procedure uses the appropriate inverse transformation and the
+                        corresponding reverse progression. These six modes are implemented in NEWS Cipher;
+                        they should not be confused with the separate standalone HLDE diffusion implementation.
+                    </p>
+                </div>
             </details>
         </section>
 
+        <!-- 7. Iterated Functions -->
         <section class="section">
-            <details>
+            <details id="section7">
                 <summary>
-                    <h2>Format-Preserving Diffusion</h2>
+                    <h2>7. Iterated NEWS Functions</h2>
                 </summary>
-                <p>
-                    Traditional diffusion layers in block ciphers (e.g., AES’s MixColumns)
-                    operate over binary fields and expand ciphertext into formats unsuitable
-                    for legacy databases or constrained applications. By contrast,
-                    <strong>Format-Preserving Diffusion</strong> ensures that the output
-                    remains in the same domain as the input (letters, digits, or mixed
-                    alphanumeric), allowing direct integration into systems that require
-                    fixed formats.
-                </p>
-
-                <h3>NEWS Functions as Diffusion Primitive</h3>
-                <p>
-                    The <strong>NEWS</strong> functions achieves lightweight format-preserving
-                    diffusion through their recursive definitions. An example of North recursive definition is:
-                </p>
-
-                <p class="latexEqnPara">
-                    $A_0 = 0,$ <br>
-                    $x_{0} = \sum^n_{k=1} A_k = A_{1} + A_{2} + \dots + A_{n},$ <br>
-                    $x_{k} \equiv -A_{k} + x_{k-1} - A_{k-1} \pmod{N},$ <br>
-                    $k = 1, 2, \dots, n$
-                </p>
-
-                <p>
-                    In matrix form, the transformation corresponds to a skew-symmetric matrix
-                    with determinant ±1. This property guarantees <em>reversibility</em> under
-                    modular arithmetic, making the North function suitable for format-preserving
-                    settings. After diffusion, one output variable may be replaced by the
-                    Reconstruction sum to maintain the original length, without breaking invertibility. This is also
-                    true
-                    for East, West and South functions.
-                </p>
-
-                <h3>Why they are Format-Preserving</h3>
-                <ul>
-                    <li><strong>Compact and recursive:</strong> No large state storage needed;
-                        efficient in constrained environments.</li>
-                    <li><strong>Domain closure:</strong> All operations are modular, keeping
-                        output values within the same alphabet or numeric set as the input.</li>
-                    <li><strong>Invertibility:</strong> Determinant ±1 ensures the diffusion
-                        can always be reversed, satisfying the requirements of FPE.</li>
-                    <li><strong>Collision control:</strong> For odd input lengths, substitution
-                        with the Reconstruction sum preserves both reversibility and format.</li>
-                </ul>
-
-                <h3>Application</h3>
-                <p>
-                    Using the NEWS functions as a format-preserving diffusion layer allows
-                    sensitive data (credit card numbers, identifiers, plaintext messages)
-                    to be transformed without breaking field constraints. This makes them a
-                    natural companion to higher-level format-preserving encryption schemes,
-                    providing lightweight and mathematically grounded diffusion.
-                </p>
+                <div class="details-content">
+                    <p>
+                        Iteration means repeatedly applying a NEWS function to the output of its previous
+                        application. Under a specified modulus, this process produces a sequence of values
+                        called an <strong>orbit</strong>. The orbit can be examined for recurring values,
+                        periodicity and other patterns.
+                    </p>
+                    <p>
+                        The project's HLDE Iterated Functions implementation performs this process using the
+                        <strong>compact recurrence form</strong>. It allows a user to supply a modulus $m$
+                        and investigate the resulting orbit for a selected NEWS function.
+                    </p>
+                    <p>
+                        The modular diffusion implementation also uses compact recurrence iteration, but its
+                        current character domains use modulo 26 for English letters and modulo 10 for decimal
+                        digits. A selected index identifies the orbit output to be produced by that diffusion
+                        process. This is separate from the general-purpose modulus selection in the Iterated
+                        NEWS Functions implementation.
+                    </p>
+                    <p>
+                        Matrix exponentiation is also implemented in the separate
+                        <a href="https://github.com/generalWassah/news-matrix-calculator" target="_blank"
+                            rel="noopener noreferrer">NEWS Matrix Calculator</a>.
+                        It allows individual NEWS matrices to be raised to powers through repeated matrix
+                        multiplication. This matrix capability is distinct from the compact-recurrence-based
+                        iteration interface in the HLDE Iterated Functions implementation.
+                    </p>
+                    <p>
+                        Studying the integer entries and other mathematical properties of matrix powers,
+                        alongside the sequences generated by compact recurrence iteration, remains an
+                        important area of mathematical investigation.
+                    </p>
+                </div>
             </details>
         </section>
 
+        <!-- 8. NEWS Cipher -->
         <section class="section">
-            <details>
+            <details id="section8">
                 <summary>
-                    <h2>Inverse Transformations</h2>
+                    <h2>8. NEWS Cipher</h2>
                 </summary>
+                <div class="details-content">
+                    <p>
+                        <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                            rel="noopener noreferrer"><strong>NEWS Cipher</strong></a>
+                        is a cryptographic research project that explores extensions to the classical
+                        Vigenère cipher through structured key expansion and modular diffusion based on
+                        the NEWS functions.
+                    </p>
+                    <p>It has three enhancement approaches, identified as Alpha, Beta and Gamma:</p>
+                    <ul>
+                        <li>
+                            <strong>Alpha:</strong> generates a non-repeating expanded key from a Vigenère
+                            key seed. This approach changes the key sequence without applying plaintext diffusion.
+                        </li>
+                        <li>
+                            <strong>Beta:</strong> applies a single-pass, blockless NEWS diffusion transformation
+                            to the entire plaintext and combines it with a repeating Vigenère key.
+                        </li>
+                        <li>
+                            <strong>Gamma:</strong> combines the Alpha and Beta approaches, incorporating both
+                            key expansion and plaintext diffusion.
+                        </li>
+                    </ul>
+                    <p>
+                        NEWS Cipher also incorporates the six diffusion modes described in the previous section.
+                        These modes provide alternative progression arrangements for applying the NEWS diffusion
+                        transformation.
+                    </p>
+                    <p>
+                        The current NEWS Cipher implementation is alphabet-based and uses modulo 26 for English
+                        letters. Other modular configurations supported by the broader NEWS mathematical
+                        framework are not necessarily implemented in the cipher.
+                    </p>
+                    <p>
+                        The determinant and inverse properties of the NEWS transformations provide a mathematical
+                        basis for reversible diffusion. However, reversibility alone does not establish the
+                        overall cryptographic security of an encryption system. The NEWS Cipher remains a subject
+                        of continuing development and independent cryptographic analysis.
+                    </p>
+                    <p>
+                        Source code:
+                        <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                            rel="noopener noreferrer">NEWS Cipher Alphabets repository</a>.
+                    </p>
+                </div>
             </details>
         </section>
 
+        <!-- 9. Research Directions -->
         <section class="section">
-            <details>
+            <details id="section9">
                 <summary>
-                    <h2>Collision Sets</h2>
+                    <h2>9. Research Directions and Applications</h2>
                 </summary>
+                <div class="details-content">
+                    <p>
+                        The Good NEWS Project provides a foundation for further mathematical and computational
+                        investigations into HLDEs, structured transformations and modular arithmetic.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Mathematical Analysis:</strong> further investigation of NEWS function
+                            properties, including determinants, inverse relationships and odd-dimensional
+                            constructions.
+                        </li>
+                        <li>
+                            <strong>Modular Transformations:</strong> exploration of the functions under different
+                            integer moduli and examination of the implications of modular reversibility.
+                        </li>
+                        <li>
+                            <strong>Iterative Behaviour:</strong> study of sequences, orbit structures, periodicity
+                            and other properties arising from repeated compact recurrence application.
+                        </li>
+                        <li>
+                            <strong>Matrix-Based Investigation:</strong> computational examination of NEWS matrices
+                            through matrix–vector multiplication, determinants, matrix powers, matrix multiplication,
+                            addition and subtraction. These operations are implemented in the
+                            <a href="https://github.com/generalWassah/news-matrix-calculator" target="_blank"
+                                rel="noopener noreferrer">NEWS Matrix Calculator</a>.
+                        </li>
+                        <li>
+                            <strong>Cryptographic Exploration:</strong> continued investigation of structured
+                            reversible diffusion and possible applications in encryption systems, including
+                            further development and analysis of
+                            <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                                rel="noopener noreferrer">NEWS Cipher</a>.
+                        </li>
+                    </ul>
+
+                    <h3>Matrix Calculator Capabilities</h3>
+                    <p>
+                        The NEWS Matrix Calculator supports matrix–vector multiplication, where the vector may
+                        represent plaintext or integer coefficients depending on the application. Under modular
+                        reduction, the matrix–vector output corresponds to the result obtained from the compact
+                        recurrence form.
+                    </p>
+                    <p>
+                        For relevant odd-dimensional constructions, the calculator supports both row substitution
+                        and column substitution. It also provides operations for examining individual NEWS matrices:
+                        determinant calculation, matrix exponentiation through repeated matrix multiplication,
+                        multiplication with another NEWS matrix, matrix addition and matrix subtraction.
+                    </p>
+                    <p>
+                        These are implemented calculator capabilities. Further mathematical interpretation of
+                        matrix powers, recurrence orbits and their relationships remains part of the project's
+                        ongoing research.
+                    </p>
+                    <p>
+                        These research directions represent ongoing mathematical and cryptographic work. Their
+                        practical significance and suitability for particular applications require further
+                        theoretical investigation, implementation and independent evaluation.
+                    </p>
+                </div>
             </details>
         </section>
 
+        <!-- 10. Glossary and Resources -->
         <section class="section">
-            <details>
+            <details id="section10">
                 <summary>
-                    <h2>Iterated Matrices and NEWS Numbers</h2>
+                    <h2>10. Glossary and Project Resources</h2>
                 </summary>
+                <div class="details-content">
+                    <h3>Glossary</h3>
+                    <dl>
+                        <dt><strong>Homogeneous Linear Diophantine Equation (HLDE)</strong></dt>
+                        <dd>A linear equation with integer coefficients, equal to zero, for which integer solutions are
+                            sought.</dd>
+
+                        <dt><strong>NEWS Functions</strong></dt>
+                        <dd>The four related functions — North, East, West and South — derived from HLDE coefficients.
+                        </dd>
+
+                        <dt><strong>Compact Recurrence Form</strong></dt>
+                        <dd>The representation of a NEWS function through recurrence relations used to generate solution
+                            or transformation values.</dd>
+
+                        <dt><strong>Matrix Form</strong></dt>
+                        <dd>The representation of a NEWS function by a structured matrix acting on an input vector.</dd>
+
+                        <dt><strong>Reconstruction Sum</strong></dt>
+                        <dd>The initial term $z_0$ associated with the compact recurrence definition. The NEWS
+                            recurrences use $A_0=0$.</dd>
+
+                        <dt><strong>Reconstruction Vector</strong></dt>
+                        <dd>A vector used in matrix construction, including row or column substitution for relevant
+                            odd-dimensional cases.</dd>
+
+                        <dt><strong>Row Substitution</strong></dt>
+                        <dd>A matrix construction that replaces a selected row with the reconstruction vector. The
+                            first-row construction has a direct correspondence with the compact recurrence substitution.
+                        </dd>
+
+                        <dt><strong>Column Substitution</strong></dt>
+                        <dd>An alternative matrix construction that replaces a selected column with the reconstruction
+                            vector.</dd>
+
+                        <dt><strong>Modular Arithmetic</strong></dt>
+                        <dd>Arithmetic performed with respect to an integer modulus $m$.</dd>
+
+                        <dt><strong>Modular Diffusion</strong></dt>
+                        <dd>The application of NEWS transformations under modular arithmetic to an input sequence.</dd>
+
+                        <dt><strong>Diffusion Mode</strong></dt>
+                        <dd>A progression arrangement that determines how a NEWS diffusion transformation is applied to
+                            a sequence.</dd>
+
+                        <dt><strong>Iteration</strong></dt>
+                        <dd>Repeated application of a function or transformation, using each output as the input to the
+                            next application.</dd>
+
+                        <dt><strong>Orbit</strong></dt>
+                        <dd>The sequence of values generated by repeated application of a function, often examined for
+                            recurring values and periodicity.</dd>
+
+                        <dt><strong>NEWS Cipher</strong></dt>
+                        <dd>A cryptographic research project exploring Alpha, Beta and Gamma approaches that combine
+                            Vigenère key processing with NEWS-based diffusion.</dd>
+                    </dl>
+
+                    <h3>GitHub Repository Resources</h3>
+                    <p>
+                        The following repositories contain the project's principal software implementations.
+                        They provide access to the code and implementation details for the different applications
+                        of the NEWS functions.
+                    </p>
+
+                    <h4>1. NEWS Matrix Calculator</h4>
+                    <p>
+                        <a href="https://github.com/generalWassah/news-matrix-calculator" target="_blank"
+                            rel="noopener noreferrer">github.com/generalWassah/news-matrix-calculator</a>
+                    </p>
+                    <p>
+                        Implements the matrix representation of the NEWS functions. It supports matrix–vector
+                        multiplication, with vectors that may represent plaintext or integer coefficients. Under
+                        modular reduction, the matrix–vector result corresponds to the compact recurrence output.
+                        The calculator supports row and column substitutions for relevant odd-dimensional
+                        constructions, as well as determinant calculation, matrix exponentiation, matrix
+                        multiplication with another NEWS matrix, addition and subtraction.
+                    </p>
+
+                    <h4>2. NEWS Diffusion System</h4>
+                    <p>
+                        <a href="https://github.com/generalWassah/news-diffusion-system" target="_blank"
+                            rel="noopener noreferrer">github.com/generalWassah/news-diffusion-system</a>
+                    </p>
+                    <p>
+                        Provides a software implementation of NEWS diffusion, including modular transformations
+                        based on compact recurrence operations and corresponding inverse operations. The project
+                        is also published as the <strong>news-diffusion-system</strong> package on npm.
+                    </p>
+
+                    <h4>3. NEWS Cipher Alphabets</h4>
+                    <p>
+                        <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+                            rel="noopener noreferrer">github.com/generalWassah/news-cipher-alphabets</a>
+                    </p>
+                    <p>
+                        Provides the alphabet-based NEWS Cipher implementation. It demonstrates the Alpha, Beta
+                        and Gamma approaches and the six NEWS Cipher diffusion modes.
+                    </p>
+                </div>
             </details>
         </section>
-
-        <section class="section">
-            <details>
-                <summary>
-                    <h2>Cryptographic Applications of NEWS Diffusion</h2>
-                </summary>
-                <p>Below are some applications of North diffusion</p>
-
-                <section class="section">
-                    <details open>
-                        <summary>
-                            <h3>Format-Preserving Encryption (FPE): NEWS cipher</h3>
-                        </summary>
-                        <p>
-                            NEWS diffusion provides strong avalanche while preserving the input alphabet,
-                            making it suitable for <strong>Format-Preserving Encryption (FPE)</strong>.
-                            In the NEWS cipher,
-                            ciphertext retains the same character set and length as plaintext
-                            while destroying frequency patterns.
-                        </p>
-                        <p>
-                            This property comes from <strong>Format-Preserving Diffusion (FPD)</strong>,
-                            where NEWS diffusion spreads input influence without changing its format.
-                            FPD ensures that each transformation remains within the same domain
-                            (letters stay letters, digits stay digits), and it is this mechanism that
-                            allows secure <strong>FPE</strong> to be achieved.
-                            Thus, FPE and FPD are fundamentally intertwined: FPD provides the diffusion layer
-                            that makes format-preserving encryption possible.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details open>
-                        <summary>
-                            <h3>Stream Cipher-Like Encryption</h3>
-                        </summary>
-                        <p>
-                            The <b>Alpha implementation</b> of the
-                            NEWS cipher
-                            generates a <i>non-repeating Expanded key</i> from a short seed, expanding it
-                            deterministically to match the exact length of the plaintext.
-                            This ensures that the key is only reused when encrypting plaintexts of <em>equal
-                                length</em>,
-                            avoiding the cyclic repetition characteristic of classical polyalphabetic ciphers.
-                        </p>
-                        <p>
-                            This approach is <i>stream cipher-like</i>: encryption proceeds symbol by symbol,
-                            much like the <b>Vernam cipher</b>.
-                            However, unlike the <b>one-time pad</b> (where the key is truly random, as long as the
-                            message,
-                            and never reused), the Expanded key is generated algorithmically from a shorter seed.
-                            This makes Alpha practical for real systems, while still resisting the weaknesses
-                            of cyclic-key ciphers.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details open>
-                        <summary>
-                            <h3>Blockless Diffusion</h3>
-                        </summary>
-                        <p>
-                            Unlike traditional block-based designs, NEWS diffusion applies to entire sequences at once.
-                            This <i>blockless diffusion</i> avoids padding overhead and ensures that every symbol in the
-                            input
-                            influences every output position.
-                        </p>
-                        <p>
-                            The NEWS cipher implements
-                            this blockless
-                            approach
-                            specifically in its <b>Beta</b> and <b>Gamma</b> variants.
-                            These designs leverage NEWS functions to achieve full-sequence diffusion without the
-                            limitations of block partitioning.
-                            Because diffusion is applied globally rather than locally, inputs evolve into
-                            <strong>orbit cycles</strong> under iteration, a property that would be lost in block-based
-                            designs.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details open>
-                        <summary>
-                            <h3>Multi-Modular Diffusion</h3>
-                        </summary>
-                        <p>
-                            NEWS diffusion generalizes naturally across different modular bases
-                            (e.g., mod 26 for letters, mod 10 for digits).
-                            This enables <strong>multi-modular diffusion</strong>, where the same plaintext
-                            can be securely transformed under multiple moduli, adapting to mixed-alphabet
-                            systems such as alphanumeric codes or symbolic strings.
-                        </p>
-
-                        <p>North Example: for the plaintext</p>
-                        <p class="latexEqnPara">000000000000000000000001</p>
-
-                        <p>Diffusion under different modular groups produces:</p>
-
-                        <style>
-                            .io-grid {
-                                display: grid;
-                                grid-template-columns: 80px auto;
-                                font-family: monospace;
-                                gap: 0.5em 1em;
-                                margin: 0.5em 0 1.5em 0;
-                                background: #f8f9fa;
-                                padding: 0.8em;
-                                border-radius: 8px;
-                                border: 1px solid #ddd;
-                            }
-
-                            .io-grid div {
-                                white-space: pre;
-                            }
-
-                            .group-label {
-                                font-weight: bold;
-                                margin-top: 1em;
-                            }
-                        </style>
-
-                        <div class="group-label">1. Group (mod 10, n = 24)</div>
-                        <div class="io-grid">
-                            <div>input:</div>
-                            <div>0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1</div>
-                            <div>output:</div>
-                            <div>1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0</div>
-                        </div>
-
-                        <div class="group-label">2. Group (mod 100, n = 12)</div>
-                        <div class="io-grid">
-                            <div>input:</div>
-                            <div>11,11,11,11,11,11,11,11,11,11,11,10</div>
-                            <div>output:</div>
-                            <div>20,98,76,54,32,10,88,66,44,22,00,79</div>
-                        </div>
-
-                        <div class="group-label">3. Group (mod 1000, n = 8)</div>
-                        <div class="io-grid">
-                            <div>input:</div>
-                            <div>209,876,543,210,886,644,220,079</div>
-                            <div>output:</div>
-                            <div>458,373,954,201,105,575,711,412</div>
-                        </div>
-
-                        <div class="group-label">4. Group (mod 10000, n = 6)</div>
-                        <div class="io-grid">
-                            <div>input:</div>
-                            <div>4583,7395,4201,1055,7571,1412</div>
-                            <div>output:</div>
-                            <div>1634,9656,8060,2804,4178,5195</div>
-                        </div>
-
-                        <div class="group-label">5. Group (mod 1000000, n = 4)</div>
-                        <div class="io-grid">
-                            <div>input:</div>
-                            <div>163496,568060,280441,785195</div>
-                            <div>output:</div>
-                            <div>633696,902140,053639,988003</div>
-                        </div>
-
-                        <div class="group-label">6. Group (mod 1000000000000, n = 2)</div>
-                        <div class="io-grid">
-                            <div>input:</div>
-                            <div>633696902140,053639988003</div>
-                            <div>output:</div>
-                            <div>053639988003,366303097860</div>
-                        </div>
-
-                        <p>
-                            Remarkably, the original plaintext had only a single non-zero digit,
-                            yet diffusion spreads its effect across <em>all positions</em> in every group.
-                            This demonstrates the <strong>avalanche effect</strong>: even the smallest change in input
-                            influences the entire output.
-                            Only factors of 24 that yield an even $n$ are used here to avoid <em>Substitution Index</em>
-                            substitution,
-                            though substitution can also be applied if desired.
-                            Furthermore, <strong>each modular group can itself be iterated</strong>, producing orbit
-                            cycles
-                            within that modulus and extending the diffusion process even further.
-                        </p>
-
-                        <p>
-                            The output at each step (group) can be independently verified using the
-                            <a href="solution/north_solution.html" target="_blank"><b>North Solution Solver</b></a>.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details open>
-                        <summary>
-                            <h3>Generation of non-repeating Keys: Expanded key</h3>
-                        </summary>
-                        <p>
-                            In the NEWS cipher,
-                            a dedicated key generator
-                            applies the
-                            NEWS functions to expand a short secret (Vigenère key)
-                            into a long, non-repeating pseudorandom key called the <em>Expanded key</em> which matches
-                            the plaintext
-                            length.
-                            This key resists repetition, avoids classical periodic weaknesses,
-                            and ensures strong diffusion across the entire ciphertext.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details>
-                        <summary>
-                            <h3>Pseudorandom String Generation</h3>
-                        </summary>
-                        <p>
-                            Iterating NEWS diffusion produces highly mixed, non-repeating strings.
-                            Such sequences act as pseudorandom outputs useful in stream ciphers, key expansion,
-                            random tokens, or one-time pads.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details>
-                        <summary>
-                            <h3>Hash Function Components</h3>
-                        </summary>
-                        <p>
-                            NEWS diffusion spreads local changes across all positions, achieving strong avalanche.
-                            Embedded in compression or hashing functions, it ensures robustness against differential
-                            and statistical attacks.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details>
-                        <summary>
-                            <h3>Error Detection & Integrity Checking</h3>
-                        </summary>
-                        <p>
-                            A single-bit error or modification in the diffused text disrupts the avalanche balance,
-                            preventing correct plaintext recovery.
-                            This makes NEWS diffusion inherently sensitive to tampering and suitable for integrity
-                            checking.
-                        </p>
-                        <p>
-                            In the NEWS cipher, both the
-                            <b>Beta</b> and <b>Gamma</b> implementations are <i>blockless by design</i>.
-                            As a result, even the smallest alteration in the ciphertext propagates globally.
-                            The plaintext cannot be correctly recovered if any error or modification is introduced,
-                            ensuring that unauthorized changes never go unnoticed.
-                        </p>
-                        <p>
-                            Importantly, this integrity protection comes <i>for free</i> from the
-                            <strong>avalanche effect</strong> — it is a built-in property of the diffusion process,
-                            not an added feature.
-                        </p>
-                    </details>
-                </section>
-
-                <section class="section">
-                    <details>
-                        <summary>
-                            <h3>Mathematical Research</h3>
-                        </summary>
-                        <p>
-                            NEWS diffusion links directly to homogeneous linear Diophantine equations
-                            and modular dynamics.
-                            Iteration of the NEWS matrices produces sequences connected to Pell-type relations,
-                            square-root approximations, and Lucas-type numbers.
-                            Moreover, powers of the NEWS matrices generate fixed families of matrices
-                            with guaranteed determinant $\pm 1$, opening further avenues in algebraic
-                            and number-theoretic research.
-                        </p>
-                    </details>
-                </section>
-
-            </details>
-        </section>
-
-        <section class="section">
-            <details>
-                <summary>
-                    <h2>Definition of Terms</h2>
-                </summary>
-                <dl>
-                    <dt><b>North diffusion</b></dt>
-                    <dd>A diffusion algorithm in the NEWS cipher, defined by a recursive relation or equivalent
-                        skew-symmetric matrix. It ensures each output depends on nearly all input elements, achieving
-                        Shannon’s
-                        diffusion property.</dd>
-
-                    <dt><b>NEWS functions</b></dt>
-                    <dd>The four diffusion transformations of the NEWS cipher: North, East, West, and South. Each
-                        has a
-                        compact recursive definition and specific collision conditions for odd-length inputs.</dd>
-
-                    <dt><b>NEWS cipher</b></dt>
-                    <dd>A cipher designed as an enhancement of the Vigenère cipher. It has three main implementations
-                        (Alpha,
-                        Beta, Gamma) combining stream-like key expansion with blockless global diffusion based on
-                        skew-symmetric
-                        matrices.</dd>
-
-                    <dt><b>Alpha implementation</b></dt>
-                    <dd>The stream cipher-like version of the NEWS cipher. It generates a non-repeating key equal in
-                        length
-                        to the plaintext, avoiding cyclic reuse, similar to a one-time pad but deterministic.</dd>
-
-                    <dt><b>Beta implementation</b></dt>
-                    <dd>A blockless diffusion scheme where plaintext is diffused using skew-symmetric matrices. Unlike
-                        block
-                        ciphers, the entire plaintext is transformed globally without partitioning.</dd>
-
-                    <dt><b>Gamma implementation</b></dt>
-                    <dd>The combined version where both plaintext and key undergo diffusion. It extends Alpha and Beta
-                        simultaneously, producing ciphertext with stronger avalanche properties.</dd>
-
-                    <dt><b>NEWS Numbers</b></dt>
-                    <dd>The absolute values of integers that appear in iterates of diffusion matrices (e.g., $M, M^2,
-                        \dots$).
-                        They reveal Pell-type relationships and unique number sets associated with a given matrix
-                        dimension.</dd>
-
-                    <dt><b>Reconstruction vector</b></dt>
-                    <dd>The vector used to substitute a row or column in odd-dimensional skew-symmetric
-                        matrices. Its substitution ensures a determinant of $\pm 1$, restoring invertibility modulo $N$.
-                        The
-                        Reconstruction vector is unique to each NEWS matrices.</dd>
-
-                    <dt><b>Substitution Index</b></dt>
-                    <dd>The position in the output where the Reconstruction sum $x_0$ is inserted to maintain
-                        reversibility
-                        in
-                        odd-length diffusions.</dd>
-
-                    <dt><b>Orbit cycles</b></dt>
-                    <dd>The finite cycles obtained by iterating a diffusion function (e.g., North) on an input. For even
-                        lengths, orbits always return to the original input after a finite number of steps; for odd
-                        lengths,
-                        substitution may be required.</dd>
-
-                    <dt><b>Blockless diffusion</b></dt>
-                    <dd>A diffusion strategy where the entire input sequence is transformed as a whole, without breaking
-                        into
-                        smaller blocks. This design avoids padding and ensures every symbol contributes globally to the
-                        output.
-                    </dd>
-
-                    <dt><b>Multi-modular diffusion</b></dt>
-                    <dd>Applying North diffusion under different moduli (e.g., mod 10, mod 26, mod 1000). This enables
-                        simultaneous secure transformation of mixed-alphabet inputs like alphanumeric or symbolic data.
-                    </dd>
-
-                    <dt><b>Stream cipher-like encryption</b></dt>
-                    <dd>An encryption mode in the NEWS cipher (Alpha) where a non-repeating, non-cyclic key equal in
-                        length
-                        to the plaintext is generated. Unlike the Vernam cipher’s one-time pad, the key may be reused
-                        only for
-                        plaintexts of the same length.</dd>
-
-                    <dt><b>Pell-type relations</b></dt>
-                    <dd>Integer solutions of the form $x^2 - dy^2 = \pm 1$ that arise from entries of diffusion matrix
-                        powers.
-                        They approximate square roots (e.g., $\sqrt{d}$) through convergents.</dd>
-
-                    <dt><b>Avalanche effect</b></dt>
-                    <dd>A cryptographic property where a small change in input (even a single bit) causes widespread
-                        changes
-                        across the output, making patterns untraceable.</dd>
-
-                    <dt><b>Skew-symmetric matrix</b></dt>
-                    <dd>A square matrix $M$ satisfying $M^T = -M$. Even-dimensional skew-symmetric matrices have
-                        determinant
-                        $+1$, while odd-dimensional ones have determinant $0$ unless modified.</dd>
-
-                    <dt><b>Index of coincidence</b></dt>
-                    <dd>A statistical measure of how likely it is that two randomly selected letters from text are the
-                        same.
-                        Values close to $1/26$ (for English) indicate high randomness.</dd>
-
-                    <dt><b>Collision condition</b></dt>
-                    <dd>A relation (specific to each NEWS function) that allows recovery of a replaced variable in
-                        odd-length
-                        diffusion by ensuring consistency of outputs.</dd>
-                </dl>
-            </details>
-        </section>
-
-
     </main>
 
-    <!-- Footer -->
+    <!-- Footer: original site footer structure and contact links retained. -->
     <footer class="site-footer">
         <p><span class="icon">👤</span> <strong>Author:</strong> Abdullahi Isah</p>
-        <p><span class="icon">📁</span> <strong>Project:</strong> TheGoodNEWSProject </p>
+        <p><span class="icon">📁</span> <strong>Project:</strong> The Good NEWS Project</p>
         <p><span class="icon">✉️</span> <strong>Email:</strong>
             <a href="mailto:isahabdullahi50@gmail.com">Email</a> |
-            <a href="https://mail.google.com/mail/?view=cm&to=isahabdullahi50@gmail.com" target="_blank">Gmail</a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;to=isahabdullahi50@gmail.com" target="_blank"
+                rel="noopener noreferrer">Gmail</a>
         </p>
         <p><span class="icon">📞</span> <strong>Phone:</strong>
             <a href="tel:+2348032742729">Call</a>
         </p>
-        <p><span class="icon">🕒</span> <em>Last Updated: October 2025</em></p>
+        <p><span class="icon">🕒</span> <em>Last Updated: 24 December 2026</em></p>
         <div>
-            <p><span class="icon">©</span> 2023, TheGoodNEWSProject. All rights reserved.</p>
+            <p><span class="icon">©</span> 2026, The Good NEWS Project.</p>
         </div>
     </footer>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const hb = document.getElementById("hamburger");
-            const nav = document.getElementById("nav-menu");
-
-            hb.addEventListener("click", function () {
-                nav.classList.toggle("active");
-                const expanded = nav.classList.contains("active");
-                hb.setAttribute("aria-expanded", expanded ? "true" : "false");
-            });
-        });
-    </script>
 </body>
 
 </html>

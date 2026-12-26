@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Diffusion | EastOdd Algorithm</title>
+  <title> Diffusion | InverseSouth Algorithm</title>
 
   <!-- Font & Icons -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" />
@@ -41,10 +41,10 @@
     <div class="dropdown">
       <button class="dropbtn">HLDE Solution Solver <i class="fa fa-caret-down"></i></button>
       <div class="dropdown-content">
-        <a href="../solution/north_solution.html">North Solution</a>
-        <a href="../solution/south_solution.html">South Solution</a>
-        <a href="../solution/east_solution.html">East Solution</a>
-        <a href="../solution/west_solution.html">West Solution</a>
+        <a href="../NEWS_solution/north_solution.html">North Solution</a>
+        <a href="../NEWS_solution/east_solution.html">East Solution</a>
+        <a href="../NEWS_solution/west_solution.html">West Solution</a>
+        <a href="../NEWS_solution/south_solution.html">South Solution</a>
       </div>
     </div>
 
@@ -52,13 +52,13 @@
       <button class="dropbtn active-parent">HLDE Diffusion Solver <i class="fa fa-caret-down"></i></button>
       <div class="dropdown-content">
         <a href="north_diffusion.html">North diffusion</a>,
-        <a href="south_diffusion.html" target="_blank">South diffusion</a>,
+        <a href="inverse_north_diffusion.html">InverseNorth diffusion</a>,
         <a href="east_diffusion.html">East diffusion</a>,
+        <a href="inverse_east_diffusion.html">InverseEast diffusion</a>,
         <a href="west_diffusion.html">West diffusion</a>,
-        <a href="northOdd_diffusion.html" target="_blank">NorthOdd diffusion</a>,
-        <a href="southOdd_diffusion.html">SouthOdd diffusion</a>,
-        <a class="active" href="eastOdd_diffusion.html">EastOdd diffusion</a>,
-        <a href="westOdd_diffusion.html">WestOdd diffusion</a>
+        <a href="inverse_west_diffusion.html">InverseWest diffusion</a>,
+        <a href="south_diffusion.html">South diffusion</a>,
+        <a class="active" href="inverse_south_diffusion.html">InverseSouth diffusion</a>
       </div>
     </div>
 
@@ -66,26 +66,27 @@
       <button class="dropbtn">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
       <div class="dropdown-content">
         <a href="../NEWS_iterated_function/north_iterated_function.html">North function</a>
-        <a href="../NEWS_iterated_function/south_iterated_function.html">South function</a>
         <a href="../NEWS_iterated_function/east_iterated_function.html">East function</a>
         <a href="../NEWS_iterated_function/west_iterated_function.html">West function</a>
+        <a href="../NEWS_iterated_function/south_iterated_function.html">South function</a>
       </div>
     </div>
 
     <div>
-      <a href="http://palestineguard.w3spaces.com">NEWS Cipher</a>
+      <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank" rel="noopener noreferrer">NEWS
+        Cipher <i class="fa fa-external-link"></i></a>
     </div>
   </nav>
 
   <div class="my_title">
-    Diffusion: EastOdd Algorithm
+    Diffusion: InverseSouth Algorithm
   </div>
 
   <main class="main_container_diff">
     <div class="container_txtbx">
       <!-- Left Side (Input + Output) -->
       <div class="left-side diffuser"">
-    <h2 class=" solver-title"">EastOdd Diffusion Solver</h2>
+    <h2 class=" solver-title"">InverseSouth Diffusion Solver</h2>
         <!-- Input Textarea -->
         <section class="box">
           <!-- <label for="input">Input:</label> -->
@@ -110,11 +111,11 @@
             <div class="si">
               <!-- Label indicating the Substitution Index for Letters (PIL)  -->
               <label id="_PLabelL">PIL
-                <input id="_PIndexL" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
+                <input id="_SIndexL" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
               </label>
               <!-- Label indicating the Substitution Index for Digits (PID)  -->
               <label id="_PLabelD">PID
-                <input id="_PIndexD" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
+                <input id="_SIndexD" class="_SubstitutionIndex" type="number" min="0" placeholder="no." />
               </label>
             </div>
             <div id="ips"> <!-- initial: span/class -->
@@ -178,7 +179,7 @@
 
       <!-- Right Side (Iteration) -->
       <div class="right-side diffuser">
-        <h2 class="diffuser-title">EastOdd Diffusion Iteration</h2>
+        <h2 class="diffuser-title">InverseSouth Diffusion Iteration</h2>
         <section class="box">
           <!-- <label for="printText">output2:</label> -->
           <textarea id="printText"
@@ -295,8 +296,8 @@
 
                 <p>
                   The <strong>Orbit Index</strong> is an integer label that identifies the position of an iterate
-                  within the sequence produced by the EastOdd diffusion process.
-                  In matrix terms, it corresponds to the <em>exponent</em> (or power) of the EastOdd matrix.
+                  within the sequence produced by the InverseSouth diffusion process.
+                  In matrix terms, it corresponds to the <em>exponent</em> (or power) of the InverseSouth matrix.
                 </p>
 
                 <ul>
@@ -389,20 +390,20 @@
       <section class="section">
         <details>
           <summary>
-            <h2>EastOdd as Inverse Function</h2>
+            <h2>InverseSouth as Inverse Function</h2>
           </summary>
 
 
           <section class="section">
             <details open>
               <summary>
-                <h3>EastOdd — Inverse (Compact Recurrence Form)</h3>
+                <h3>InverseSouth — Inverse (Compact Recurrence Form)</h3>
               </summary>
 
               <h4>Abstract Explanation</h4>
               <p>
-                The <b>EastOdd</b> function is the true inverse of
-                <a href="north_diffusion.html">North diffusion</a> when the input length $n$ is odd.
+                The <b>InverseSouth</b> function is the true inverse of
+                <a href="south_diffusion.html">South diffusion</a> when the input length $n$ is odd.
                 Since the skew-symmetric North matrix $\mathcal{N}$ has determinant $0$ in odd dimensions,
                 direct inversion is impossible. Instead, North replaces one coordinate $x_k$ with the
                 <b>Reconstruction sum</b> $x_0$ at the chosen Substitution index $j$.
@@ -444,7 +445,7 @@
                 Reconstruction vector
                 $\mathbf{p}=(1,1,\dots,1)$. The resulting matrix $\mathcal{N}'$ is no longer skew-symmetric but has
                 $\det(\mathcal{N}')=\pm1$, guaranteeing invertibility modulo $26$.
-                Thus <b>EastOdd</b> corresponds exactly to using $\mathcal{N}'^{-1}$.
+                Thus <b>InverseSouth</b> corresponds exactly to using $\mathcal{N}'^{-1}$.
               </p>
 
               <h4>Example — HELLO</h4>
@@ -518,7 +519,7 @@
 
               <h4>Summary</h4>
               <ul>
-                <li><b>EastOdd</b> handles the odd-$n$ case by reading $x_0$ at a Substitution index.</li>
+                <li><b>InverseSouth</b> handles the odd-$n$ case by reading $x_0$ at a Substitution index.</li>
                 <li>The missing coordinate is reconstructed via the collision condition.</li>
                 <li>The inverse recurrence then restores the original plaintext letters.</li>
                 <li>Matrix-wise, the inverse of the modified skew-symmetric matrix $\mathcal{N}'$, ensures
@@ -532,7 +533,7 @@
           <section class="section">
             <details>
               <summary>
-                <h3>EastOdd-Inverse (Matrix Form)</h3>
+                <h3>InverseSouth-Inverse (Matrix Form)</h3>
               </summary>
 
               <p><b>Plaintext:</b> HELLO → $A=(7,\,4,\,11,\,11,\,14)^\top$</p>
@@ -669,10 +670,10 @@
       <section class="section">
         <details>
           <summary>
-            <h2>EastOdd as a Diffusion Function</h2>
+            <h2>InverseSouth as a Diffusion Function</h2>
           </summary>
           <p>
-            The <b>EastOdd</b> function can also be applied directly as a
+            The <b>InverseSouth</b> function can also be applied directly as a
             <em>diffusion function</em> when the plaintext length $n$ is odd.
             In this mode, the plaintext is treated as if it were an already diffused vector,
             with one entry interpreted as the Reconstruction sum.
@@ -680,7 +681,7 @@
 
           <h3>Step 1 — Reading the Reconstruction Sum</h3>
           <p>
-            For diffusion using <b>EastOdd</b>, the value of the Reconstruction sum $x_0$
+            For diffusion using <b>InverseSouth</b>, the value of the Reconstruction sum $x_0$
             is <em>not computed</em> from all plaintext letters.
             Instead, the letter located at the chosen Substitution index $j$ is
             <b>directly interpreted as the Reconstruction sum</b>:
@@ -765,7 +766,7 @@
           </p>
 
           <p>
-            Therefore, the EastOdd diffusion output (for this configuration) is:
+            Therefore, the InverseSouth diffusion output (for this configuration) is:
           </p>
           <p class="latexEqnPara">
             $(A_1,A_2,A_3,A_4,A_5) = (4,\,25,\,11,\,24,\,25) \;\;\longleftrightarrow\;\; \textbf{EZLYZ}.$
@@ -802,7 +803,7 @@
     </div>
   </footer>
 
-  <script src="../scripts/classes_NEWS/northernScripts.js"></script>
+  <script src="../scripts/classes_NEWS/southernScripts.js"></script>
   <script src="../scripts/formatter.js"></script>
   <script type="text/javascript">
 
@@ -815,8 +816,8 @@
     let lettersLen;
     let digitsLen;
 
-    let _PIndexL;
-    let _PIndexD;
+    let _SIndexL;
+    let _SIndexD;
 
     let myInterval;
 
@@ -829,28 +830,21 @@
       clearInterval(myInterval);
 
       originalText = document.getElementById("input").value;
-
-      if (originalText === "") {
+      if (!originalText) {
         enterText();
       } else {
 
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        const invSouthDL = new InverseSouth(extractedLetters);
+        const invSouthDD = new InverseSouth(extractedDigits);
 
-          const northReversedDL = new NorthReversed(extractedLetters);
-          const northReversedDD = new NorthReversed(extractedDigits);
+        const formatter = new Formatter(originalText);
 
-          const formatter = new Formatter(originalText);
-
-          document.getElementById("output").value = formatter.format(northReversedDL.getFirstOrbit(_PIndexL), northReversedDD.getFirstOrbit(_PIndexD));
-
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
-        }
+        document.getElementById("output").value = formatter.format(invSouthDL.getFirstOrbit(_SIndexL), invSouthDD.getFirstOrbit(_SIndexD));
       }
-    }
 
+    }
     function getLastOrbit() {
 
       clearInterval(myInterval);
@@ -863,18 +857,13 @@
 
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        const southDL = new South(extractedLetters);
+        const southDD = new South(extractedDigits);
 
-          const northDL = new North(extractedLetters);
-          const northDD = new North(extractedDigits);
+        const formatter = new Formatter(originalText);
 
-          const formatter = new Formatter(originalText);
+        document.getElementById("output").value = formatter.format(southDL.getFirstOrbit(_SIndexL), southDD.getFirstOrbit(_SIndexD));
 
-          document.getElementById("output").value = formatter.format(northDL.getFirstOrbit(_PIndexL), northDD.getFirstOrbit(_PIndexD));
-
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
-        }
       }
     }
 
@@ -890,21 +879,14 @@
 
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        const invSouthDL = new InverseSouth(extractedLetters);
+        const invSouthDD = new InverseSouth(extractedDigits);
+        const formatter = new Formatter(originalText);
 
-          const northReversedDL = new NorthReversed(extractedLetters);
-          const northReversedDD = new NorthReversed(extractedDigits);
+        indexL = document.getElementById("indexL").value;
+        indexD = document.getElementById("indexD").value;
 
-          const formatter = new Formatter(originalText);
-
-          indexL = document.getElementById("indexL").value;
-          indexD = document.getElementById("indexD").value;
-
-          document.getElementById("output").value = formatter.format(northReversedDL.getOrbitAt(indexL, _PIndexL), northReversedDD.getOrbitAt(indexD, _PIndexD));
-
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
-        }
+        document.getElementById("output").value = formatter.format(invSouthDL.getOrbitAt(indexL, _SIndexL), invSouthDD.getOrbitAt(indexD, _SIndexD));
       }
     }
 
@@ -914,69 +896,55 @@
 
       clearInterval(myInterval);
 
+      outputText = document.getElementById("output").value;
+      originalText = outputText;
       if (originalText === "") {
         enterText();
       } else {
 
-        outputText = document.getElementById("output").value;
-        originalText = outputText;
-
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        southDL = new South(extractedLetters);
+        southDD = new South(extractedDigits);
 
-          const northDL = new North(extractedLetters);
-          const northDD = new North(extractedDigits);
+        const formatter = new Formatter(outputText);
 
-          const formatter = new Formatter(outputText);
-
-          document.getElementById("output").value = formatter.format(northDL.getFirstOrbit(_PIndexL), northDD.getFirstOrbit(_PIndexD));
-
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
-        }
+        document.getElementById("output").value = formatter.format(southDL.getFirstOrbit(_SIndexL), southDD.getFirstOrbit(_SIndexD));
       }
     }
-
     let btn2 = document.getElementById("btn2");
 
     btn2.onclick = function () {
 
       clearInterval(myInterval);
 
+      outputText = document.getElementById("output").value;
+      originalText = outputText;
+
       if (originalText === "") {
         enterText();
       } else {
 
-        outputText = document.getElementById("output").value;
-        originalText = outputText;
-
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        nextInverseSouthDL = new InverseSouth(extractedLetters);
+        nextInverseSouthDD = new InverseSouth(extractedDigits);
 
-          nextNorthReversedDL = new NorthReversed(extractedLetters);
-          nextNorthReversedDD = new NorthReversed(extractedDigits);
+        const formatter = new Formatter(originalText);
 
-          const formatter = new Formatter(originalText);
-
-          document.getElementById("output").value = formatter.format(nextNorthReversedDL.getFirstOrbit(_PIndexL), nextNorthReversedDD.getFirstOrbit(_PIndexD));
-
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
-        }
+        document.getElementById("output").value = formatter.format(nextInverseSouthDL.getFirstOrbit(_SIndexL), nextInverseSouthDD.getFirstOrbit(_SIndexD));
       }
     }
 
     const btn_play = document.getElementById("btn_play");
-
+    let count = 0;
     btn_play.onclick = function () {
-
-      originalText = document.getElementById("output").value;
-
-      if (originalText === "") {
-        enterText();
-      } else if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+      count++;
+      if (count > 1) {
+        clearInterval(myInterval);
+        count = 0;
+      } else {
+        originalText = document.getElementById("output").value;
 
         interval = document.getElementById("interval").value;
 
@@ -984,15 +952,14 @@
 
           prepareVariables_Len_Visibility();
 
-          document.getElementById("output").value = playOrbits(originalText);
-          originalText = playOrbits(originalText);
+          if ((extractedLetters !== "") || (extractedDigits !== "")) {
 
+            document.getElementById("output").value = playOrbits(originalText);
+            originalText = playOrbits(originalText);
+          }
         }, interval);
-
-      } else {
-        alert("This function only operates on odd length of letters and or digits.");
       }
-    }
+    }// btn_play
 
     const btn_stop = document.getElementById("btn_stop");
 
@@ -1001,6 +968,7 @@
       clearInterval(myInterval);
     }
 
+    // CONTINUE
     function printOrbitsInRange() {
 
       originalText = document.getElementById("input").value;
@@ -1011,30 +979,23 @@
 
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        const formatter = new Formatter(originalText);
 
-          const formatter = new Formatter(originalText);
+        let rangeL = document.getElementById("rangeL").value;
+        let rangeD = document.getElementById("rangeD").value;
 
-          let rangeL = document.getElementById("rangeL").value;
-          let rangeD = document.getElementById("rangeD").value;
+        document.getElementById("printText").value = "";
 
-          document.getElementById("printText").value = "";
+        if (extractedLetters !== "") {
 
-          if (extractedLetters !== "") {
+          invSouthDL = new InverseSouth(extractedLetters);
+          invSouthDL.printOrbitsInRange(rangeL, _SIndexL);
+        }
 
-            northReversedDL = new NorthReversed(extractedLetters);
-            northReversedDL.setMessage(originalText);
-            northReversedDL.printOrbitsInRange(rangeL, _PIndexL);
-          }
+        if (extractedDigits !== "") {
 
-          if (extractedDigits !== "") {
-
-            northReversedDD = new NorthReversed(extractedDigits);
-            northReversedDD.setMessage(originalText);
-            northReversedDD.printOrbitsInRange(rangeD, _PIndexD);
-          }
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
+          invSouthDD = new InverseSouth(extractedDigits);
+          invSouthDD.printOrbitsInRange(rangeD, _SIndexD);
         }
       }
     }
@@ -1049,46 +1010,39 @@
 
         prepareVariables_Len_Visibility();
 
-        if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+        const formatter = new Formatter(originalText);
 
-          const formatter = new Formatter(originalText);
+        rangeL = document.getElementById("rangeL").value;
 
-          rangeL = document.getElementById("rangeL").value;
-          rangeD = document.getElementById("rangeD").value;
+        rangeD = document.getElementById("rangeD").value;
 
-          document.getElementById("printText").value = "";
+        document.getElementById("printText").value = "";
 
-          if (extractedLetters !== "") {
+        if (extractedLetters !== "") {
 
-            northReversedDL = new NorthReversed(extractedLetters);
-            northReversedDL.setMessage(originalText);
-            northReversedDL.printAllOrbits(_PIndexL);
-          }
+          invSouthDL = new InverseSouth(extractedLetters);
+          invSouthDL.printAllOrbits(_SIndexL);
+        }
+        if (extractedDigits !== "") {
 
-          if (extractedDigits !== "") {
-
-            northReversedDD = new NorthReversed(extractedDigits);
-            northReversedDD.setMessage(originalText);
-            northReversedDD.printAllOrbits(_PIndexD);
-          }
-        } else {
-          alert("This function only operates on odd length of letters and or digits.");
+          invSouthDD = new InverseSouth(extractedDigits);
+          invSouthDD.printAllOrbits(_SIndexD);
         }
       }
+
     }
 
     function printCollisions() {
-      alert("This function is collision-free");
+      alert("Collision is not defined for InverseSouth");
     }
-
     function playOrbits(originalText) {
 
-      const northReversedDL = new NorthReversed(extractedLetters);
-      const northReversedDD = new NorthReversed(extractedDigits);
+      const invSouthDL = new InverseSouth(extractedLetters);
+      const invSouthDD = new InverseSouth(extractedDigits);
 
       const formatter = new Formatter(originalText);
 
-      return formatter.format(northReversedDL.getFirstOrbit(_PIndexL), northReversedDD.getFirstOrbit(_PIndexD));
+      return formatter.format(invSouthDL.getFirstOrbit(_SIndexL), invSouthDD.getFirstOrbit(_SIndexD));
 
     }
 
@@ -1098,13 +1052,10 @@
       document.getElementById("indexD").value = 2;
       document.getElementById("rangeL").value = 2;
       document.getElementById("rangeD").value = 2;
-      if (lettersLen % 2 === 1) {
-        document.getElementById("_PIndexL").value = 0;
-      }
 
-      document.getElementById("_PIndexL").value = 0;
+      document.getElementById("_SIndexL").value = 0;
 
-      document.getElementById("_PIndexD").value = 0;
+      document.getElementById("_SIndexD").value = 0;
 
       // labels
       document.getElementById("_PLabelL").style.display = "none";
@@ -1116,6 +1067,15 @@
 
     }
 
+    // Interval change
+    const intervalChange = document.getElementById("interval");
+
+    intervalChange.addEventListener("change", function () {
+      clearInterval(myInterval);
+      originalText = document.getElementById("output").value;
+      interval = document.getElementById("interval").value;
+      playOrbits(originalText);
+    });
 
     // --- Cache all elements so we don’t keep writing document.getElementById ---
     const inputEl = document.getElementById("input");
@@ -1165,7 +1125,15 @@
         ltrsLenEl.style.color = "green";
         dgtsLenEl.style.color = "green";
         syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/COPY_north_diffusion.html">North</a>';
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/south_diffusion.html">South</a>';
+
+        // --- CASE 2: Both even (non-zero) ---
+      } else if (lettersLen > 0 && lettersLen % 2 === 0 && digitsLen > 0 && digitsLen % 2 === 0) {
+        // Both lengths are even and not zero → synchronized → GREEN
+        ltrsLenEl.style.color = "green";
+        dgtsLenEl.style.color = "green";
+        syncEl.style.color = "green";
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/south_diffusion.html">South</a>';
 
         // --- CASE 3: One odd, one even ---
       } else if (
@@ -1176,13 +1144,20 @@
         ltrsLenEl.style.color = "red";
         dgtsLenEl.style.color = "red";
         syncEl.style.color = "red";
-        syncEl.textContent = "Inverse Not SYNCHRONIZED: Ensure Letters and Digits are both odd";
+        syncEl.textContent = "Inverse Not SYNCHRONIZED: add a letter or digit";
+
+        // --- CASE 4: Handle letters/digits separately ---
       } else {
         // ---- Letters ----
         if (lettersLen % 2 === 1) {
-          // Odd number of letters → EastOdd
+          // Odd number of letters → InverseNorth
           ltrsLenEl.style.color = "green";
-          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="../NEWS_diffusion/east_diffusion.html">East</a>';
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="../NEWS_diffusion/south_diffusion.html">South</a>';
+          ltrsInvEl.style.color = "green";
+        } else if (lettersLen % 2 === 0 && lettersLen !== 0) {
+          // Even number of letters (not zero) → South
+          ltrsLenEl.style.color = "green";
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="syncInvLink" href="../NEWS_diffusion/south_diffusion.html">South</a>';
           ltrsInvEl.style.color = "green";
         } else {
           // No letters
@@ -1191,9 +1166,14 @@
 
         // ---- Digits ----
         if (digitsLen % 2 === 1) {
-          // Odd number of digits → EastOdd
+          // Odd number of digits → InverseNorth
           dgtsLenEl.style.color = "green";
-          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="../NEWS_diffusion/COPY_north_diffusion.html">North</a>';
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="../NEWS_diffusion/south_diffusion.html">South</a>';
+          dgtsInvEl.style.color = "green";
+        } else if (digitsLen % 2 === 0 && digitsLen !== 0) {
+          // Even number of digits (not zero) → South
+          dgtsLenEl.style.color = "green";
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="syncInvLink" href="../NEWS_diffusion/south_diffusion.html">South</a>';
           dgtsInvEl.style.color = "green";
         } else {
           // No digits
@@ -1204,11 +1184,11 @@
       // --- Show/hide labels ---
       indexLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
       rangeLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
-      _PLabelL.style.display = lettersLen % 2 === 1 ? "inline-block" : "none";
+      _PLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
 
       indexLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
       rangeLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
-      _PLabelD.style.display = digitsLen % 2 === 1 ? "inline-block" : "none";
+      _PLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
 
       // --- Stop any existing interval (cleanup) ---
       if (typeof myInterval !== "undefined") {
@@ -1226,19 +1206,19 @@
       lettersLen = extractedLetters.length;
       digitsLen = extractedDigits.length;
 
-      document.getElementById("_PIndexL").max = lettersLen - 1;
-      _PIndexL = document.getElementById("_PIndexL").value;
+      document.getElementById("_SIndexL").max = lettersLen - 1;
+      _SIndexL = document.getElementById("_SIndexL").value;
 
       let rangeL = document.getElementById("rangeL").value;
       let indexL = document.getElementById("indexL").value;
 
-      document.getElementById("_PIndexD").max = digitsLen - 1;
-      _PIndexD = document.getElementById("_PIndexD").value;
+      document.getElementById("_SIndexD").max = digitsLen - 1;
+      _SIndexD = document.getElementById("_SIndexD").value;
 
       let rangeD = document.getElementById("rangeD").value;
       let indexD = document.getElementById("indexD").value;
-    }
 
+    }
     function resetTextAreaInput() {
 
       clearInterval(myInterval);
@@ -1246,8 +1226,8 @@
       document.getElementById("input").value = "";
       document.getElementById("output").value = "";
 
-      document.getElementById("_PIndexL").value = 0;
-      document.getElementById("_PIndexD").value = 0;
+      document.getElementById("_SIndexL").value = 0;
+      document.getElementById("_SIndexD").value = 0;
       document.getElementById("indexL").value = 2;
       document.getElementById("indexD").value = 2;
 
@@ -1263,7 +1243,6 @@
 
       document.getElementById("ltrsInverse").textContent = "";
       document.getElementById("dgtsInverse").textContent = "";
-
 
     }
 
@@ -1284,7 +1263,7 @@
 
       for (let i = 0; i < text.length; i++) {
 
-        if (this.isLetter(text.charAt(i))) {
+        if (isLetter(text.charAt(i))) {
           extractedLetters = extractedLetters + text.charAt(i);
         } else {
           continue;
@@ -1297,7 +1276,7 @@
     function isLetter(myChar) {
       myChar = myChar.toUpperCase();
       let result = false;
-      if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
+      if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
 
         result = true;
       }
@@ -1309,7 +1288,7 @@
 
       for (let i = 0; i < text.length; i++) {
 
-        if (this.isDigit(text.charAt(i))) {
+        if (isDigit(text.charAt(i))) {
           extractedDigits = extractedDigits + text.charAt(i);
         } else {
           continue;
@@ -1329,7 +1308,8 @@
     }
 
     function enterText() {
-      alert("Enter some text in the plain text box");
+      alert("Enter some text into the plain text box");
+      return;
     }
 
   </script>

@@ -222,17 +222,16 @@ class EastHLDE {
 
 
 // CLASS CLASS CLASS CLASS CLASS
-class EastReversed {
+class InverseEast {
 
     setMessage(message) {
         this.originalText = message;
     }
 
     constructor(text) {
-        this.originalText = text;
         this.text = text.toUpperCase();
 
-        this.initText;
+        this.initText = this.text;
 
         this.modulo;
         this.strtIndex;
@@ -253,41 +252,73 @@ class EastReversed {
         }
 
         let text1Sum = 0, text2Sum = 0;
-        let textTsum = 0;
+
+        let msgLen = this.initText.length;
+        let oddCheck = msgLen % 2;
 
         let mySign = 1;
 
-        if (_RIndex % 2 == 0) {
-            mySign = -1;
+        if (oddCheck == 1) {
+            if (_RIndex % 2 == 0) {
+                mySign = -1;
+            } else {
+                mySign = 1;
+            }
         }
         let aski = 0;
-        for (let i = 0; i < this.initText.length; i++) {
+        if (oddCheck == 1) {
 
-            if (i != _RIndex) {
+            for (let i = 0; i < this.initText.length; i++) {
+
+                if (i != _RIndex) {
+                    aski = this.initText.charCodeAt(i) - this.strtIndex;
+                    if (i % 2 == 0) {
+                        text1Sum = ((text1Sum + (mySign) * aski) % this.modulo + this.modulo) % this.modulo;
+                    } else {
+                        text2Sum = ((text2Sum - (mySign) * aski) % this.modulo + this.modulo) % this.modulo;
+                    }
+                    /*if*/
+                } else {
+                    continue;
+                } // else for if
+
+            }// for loop
+
+        } else { //  check
+            for (let i = 0; i < this.initText.length; i++) {
+
                 aski = this.initText.charCodeAt(i) - this.strtIndex;
                 if (i % 2 == 0) {
                     text1Sum = ((text1Sum + (mySign) * aski) % this.modulo + this.modulo) % this.modulo;
                 } else {
                     text2Sum = ((text2Sum - (mySign) * aski) % this.modulo + this.modulo) % this.modulo;
                 }
-                /*if*/
-            } else {
-                continue;
-            } // else for if
+            }// for loop
 
-        }// for loop
+        } // else even check
 
-        textTsum = (text1Sum + text2Sum) % this.modulo;
+        let reconstructionSum;
+        let discardedVal;
+        if (oddCheck == 1) {
+            discardedVal = (text1Sum + text2Sum) % this.modulo;
+        } else {
+            reconstructionSum = (text1Sum + text2Sum) % this.modulo;
+        }
 
-        let discardedChar = String.fromCharCode(textTsum + this.strtIndex);
+        let discardedCharAski = String.fromCharCode(discardedVal + this.strtIndex);
+
 
         let dChar = this.initText.split("");
-        dChar[_RIndex] = discardedChar;
+        if (oddCheck == 1) {
+            reconstructionSum = this.initText.charCodeAt(_RIndex) - this.strtIndex;
+            dChar[_RIndex] = discardedCharAski;
+        }
+
         let myStr = dChar.join("");
         //clear array
         dChar.splice(0, dChar.length);
-        // South diffusion function definition
-        let a1 = 0, x1 = this.initText.charCodeAt(_RIndex) - this.strtIndex;
+        // InverseEast diffusion function definition
+        let a1 = 0, x1 = reconstructionSum;
         let a2 = 0, x2 = 0;
 
         // diffusion function
@@ -377,10 +408,11 @@ class EastReversed {
     isLetter(myChar) {
         myChar = myChar.toUpperCase();
         let result = false;
-        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
 
+        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
             result = true;
         }
+
         return result;
     }
 

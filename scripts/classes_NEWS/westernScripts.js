@@ -252,7 +252,7 @@ class WestHLDE {
 
 
 // CLASS CLASS CLASS CLASS CLASS
-class WestReversed {
+class InverseWest {
 
     setMessage(message) {
         this.originalText = message;
@@ -282,28 +282,54 @@ class WestReversed {
 
         }
 
+        let msgLen = this.initText.length;
+        let oddCheck = msgLen % 2;
+
         let textNsum = 0;
         let aski = 0;
-        for (let i = 0; i < this.initText.length; i++) {
-            if (i != _RIndex) {
+
+        if (oddCheck == 1) {
+            for (let i = 0; i < this.initText.length; i++) {
+                if (i != _RIndex) {
+                    aski = this.initText.charCodeAt(i) - this.strtIndex;
+                    textNsum = ((textNsum - aski) % this.modulo + this.modulo) % this.modulo;
+                } else {
+                    continue;
+                } // else 
+
+            } // for loop
+        } else {
+            for (let i = 0; i < this.initText.length; i++) {
                 aski = this.initText.charCodeAt(i) - this.strtIndex;
                 textNsum = ((textNsum - aski) % this.modulo + this.modulo) % this.modulo;
-            } else {
-                continue;
-            } // else 
+            }  // for loop
+        }
 
-        } // for loop
 
-        let discardedChar = String.fromCharCode(textNsum + this.strtIndex);
+        let reconstructionSum;
+        let discardedVal;
+
+        if (oddCheck == 1) {
+            discardedVal = (textNsum) % this.modulo;
+        } else {
+            reconstructionSum = (textNsum) % this.modulo;
+        }
+
+        let discardedCharAski = String.fromCharCode(discardedVal + this.strtIndex);
 
         let dChar = this.initText.split("");
-        dChar[_RIndex] = discardedChar;
+
+        if (oddCheck == 1) {
+            reconstructionSum = this.initText.charCodeAt(_RIndex) - this.strtIndex;
+            dChar[_RIndex] = discardedCharAski;
+        }
+
         // here the original diffused text is recovered
         let myStr = dChar.join("");
         //clear array
         dChar.splice(0, dChar.length);
-        // South diffusion function definition
-        let a1 = 0, x1 = this.initText.charCodeAt(_RIndex) - this.strtIndex;
+        // InverseWest diffusion function definition
+        let a1 = 0, x1 = reconstructionSum;
         let a2 = 0, x2 = 0;
         // diffusion function
         for (let j = 0; j < myStr.length; j++) {
@@ -393,10 +419,11 @@ class WestReversed {
     isLetter(myChar) {
         myChar = myChar.toUpperCase();
         let result = false;
-        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
 
+        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
             result = true;
         }
+
         return result;
     }
 
@@ -642,10 +669,11 @@ class West {
     isLetter(myChar) {
         myChar = myChar.toUpperCase();
         let result = false;
-        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
 
+        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
             result = true;
         }
+
         return result;
     }
 

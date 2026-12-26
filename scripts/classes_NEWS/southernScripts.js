@@ -252,7 +252,7 @@ class SouthHLDE {
 }
 
 
-class SouthReversed {
+class InverseSouth {
 
     setMessage(message) {
         this.originalText = message;
@@ -262,7 +262,7 @@ class SouthReversed {
 
         this.text = text.toUpperCase();
 
-        this.initText;
+        this.initText = this.text;
 
         this.modulo;
         this.strtIndex;
@@ -282,28 +282,53 @@ class SouthReversed {
 
         }
 
+        let msgLen = this.initText.length;
+        let oddCheck = msgLen % 2;
+
         let textNsum = 0;
         let aski = 0;
-        for (let i = 0; i < this.initText.length; i++) {
-            if (i != _RIndex) {
+
+        if (oddCheck == 1) {
+            for (let i = 0; i < this.initText.length; i++) {
+                if (i != _RIndex) {
+                    aski = this.initText.charCodeAt(i) - this.strtIndex;
+                    textNsum = ((textNsum - aski) % this.modulo + this.modulo) % this.modulo;
+                } else {
+                    continue;
+                } // else 
+
+            } // for loop
+        } else {
+            for (let i = 0; i < this.initText.length; i++) {
                 aski = this.initText.charCodeAt(i) - this.strtIndex;
-                textNsum = ((textNsum - aski) % this.modulo + this.modulo) % this.modulo;
-            } else {
-                continue;
-            } // else 
+                textNsum = ((textNsum + aski) % this.modulo + this.modulo) % this.modulo;
+            } // for loop
+        } // else
 
-        } // for loop
+        let reconstructionSum;
+        let discardedVal;
 
-        let discardedChar = String.fromCharCode(textNsum + this.strtIndex);
+        if (oddCheck == 1) {
+            discardedVal = (textNsum) % this.modulo;
+        } else {
+            reconstructionSum = (textNsum) % this.modulo;
+        }
+
+        let discardedCharAski = String.fromCharCode(discardedVal + this.strtIndex);
 
         let dChar = this.initText.split("");
-        dChar[_RIndex] = discardedChar;
+
+        if (oddCheck == 1) {
+            reconstructionSum = this.initText.charCodeAt(_RIndex) - this.strtIndex;
+            dChar[_RIndex] = discardedCharAski;
+        }
+
         let myStr = dChar.join("");
         //clear array
         dChar.splice(0, dChar.length);
 
-        // South diffusion function definition
-        let a1 = 0, x1 = this.initText.charCodeAt(_RIndex) - this.strtIndex;
+        // InverseSouth diffusion function definition
+        let a1 = 0, x1 = reconstructionSum;
         let a2 = 0, x2 = 0;
 
         // diffusion function
@@ -392,10 +417,11 @@ class SouthReversed {
     isLetter(myChar) {
         myChar = myChar.toUpperCase();
         let result = false;
-        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
 
+        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
             result = true;
         }
+
         return result;
     }
 
@@ -677,10 +703,11 @@ class South {
     isLetter(myChar) {
         myChar = myChar.toUpperCase();
         let result = false;
-        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
 
+        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
             result = true;
         }
+
         return result;
     }
 

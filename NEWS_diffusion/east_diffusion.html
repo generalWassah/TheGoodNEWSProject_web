@@ -41,10 +41,10 @@
     <div class="dropdown">
       <button class="dropbtn">HLDE Solution Solver <i class="fa fa-caret-down"></i></button>
       <div class="dropdown-content">
-        <a href="../solution/north_solution.html">North Solution</a>
-        <a href="../solution/south_solution.html">South Solution</a>
-        <a href="../solution/east_solution.html">East Solution</a>
-        <a href="../solution/west_solution.html">West Solution</a>
+        <a href="../NEWS_solution/north_solution.html">North Solution</a>
+        <a href="../NEWS_solution/east_solution.html">East Solution</a>
+        <a href="../NEWS_solution/west_solution.html">West Solution</a>
+        <a href="../NEWS_solution/south_solution.html">South Solution</a>
       </div>
     </div>
 
@@ -52,13 +52,13 @@
       <button class="dropbtn active-parent">HLDE Diffusion Solver <i class="fa fa-caret-down"></i></button>
       <div class="dropdown-content">
         <a href="north_diffusion.html">North diffusion</a>,
-        <a href="south_diffusion.html" target="_blank">South diffusion</a>,
+        <a href="inverse_north_diffusion.html">InverseNorth diffusion</a>,
         <a class="active" href="east_diffusion.html">East diffusion</a>,
+        <a href="inverse_east_diffusion.html">InverseEast diffusion</a>,
         <a href="west_diffusion.html">West diffusion</a>,
-        <a href="northOdd_diffusion.html" target="_blank">NorthOdd diffusion</a>,
-        <a href="southOdd_diffusion.html">SouthOdd diffusion</a>,
-        <a href="eastOdd_diffusion.html">EastOdd diffusion</a>,
-        <a href="westOdd_diffusion.html">WestOdd diffusion</a>
+        <a href="inverse_west_diffusion.html">InverseWest diffusion</a>
+        <a href="south_diffusion.html">South diffusion</a>,
+        <a href="inverse_south_diffusion.html">InverseSouth diffusion</a>
       </div>
     </div>
 
@@ -66,14 +66,16 @@
       <button class="dropbtn">HLDE Iterated Function <i class="fa fa-caret-down"></i></button>
       <div class="dropdown-content">
         <a href="../NEWS_iterated_function/north_iterated_function.html">North function</a>
-        <a href="../NEWS_iterated_function/south_iterated_function.html">South function</a>
         <a href="../NEWS_iterated_function/east_iterated_function.html">East function</a>
         <a href="../NEWS_iterated_function/west_iterated_function.html">West function</a>
+        <a href="../NEWS_iterated_function/south_iterated_function.html">South function</a>
+
       </div>
     </div>
 
     <div>
-      <a href="http://palestineguards.w3spaces.com">NEWS Cipher</a>
+      <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank" rel="noopener noreferrer">NEWS
+        Cipher <i class="fa fa-external-link"></i></a>
     </div>
   </nav>
 
@@ -440,12 +442,14 @@
           </summary>
           <p>
             The diffusion algorithms (<a href="north_diffusion.html">North</a>, <a href="#">East</a>,
-            <a href="west_diffusion.html"">West</a>, <a href=" south_diffusion.html"">South</a>, <a
-              href="northOdd_diffusion.html"">NorthOdd</a>, <a href=" eastOdd_diffusion.html"">EastOdd</a>,
-            <a href="westOdd_diffusion.html"">WestOdd</a>, <a href=" southOdd_diffusion.html"">SouthOdd</a>) form the
+            <a href="west_diffusion.html">West</a>, <a href="south_diffusion.html">South</a>, <a
+              href="inverse_north_diffusion.html">InverseNorth</a>, <a href="
+              inverse_east_diffusion.html">InverseEast</a>,
+            <a href="inverse_west_diffusion.html">InverseWest</a>, <a href="
+              inverse_south_diffusion.html">InverseSouth</a>) form the
             <b>NEWS family</b> of transformations.
             They were designed for diffusing plaintext in cryptographic contexts,
-            and currently power the <a href="https://palestineguards.w3spaces.com" target="_blank">NEWS Cipher</a>.
+            and currently power the <a href=" https://palestineguards.w3spaces.com" target="_blank">NEWS Cipher</a>.
             By equalizing the statistical frequency of plaintext characters, these algorithms increase
             resistance to frequency analysis and other forms of cryptanalysis.
           </p>
@@ -474,7 +478,7 @@
             $x_0 = \sum^n_{k=1} A_k$ for North, $x_0 = - \sum^n_{k=1} A_k$ for East,
             $x_0 = \sum^n_{k=1} (-1)^{k+1} A_k$ for West and $x_0 = \sum^n_{k=1} (-1)^k A_k$ for South
             to maintain reversibility. The specialized variants
-            (NorthOdd, EastOdd, WestOdd, SouthOdd) handle only odd-length inputs and
+            (InverseNorth, InverseEast, InverseWest, InverseSouth) handle only odd-length inputs and
             ensure correct inversion while preserving diffusion strength. Each iteration
             of NEWS produces a distinct transformation matrix $M$, and repeated iterations
             correspond to matrix exponentiation $M^i$, further enhancing mixing. Although
@@ -1017,7 +1021,7 @@
             </li>
             <li><b>Odd input with substitution:</b> the inverse of <strong>East</strong>
               (with <i>Substitution Index</i> substituted) is
-              <a href="eastOdd_diffusion.html">EastOdd</a>, and vice-versa.
+              <a href="inverse_east_diffusion.html">InverseEast</a>, and vice-versa.
               To undiffuse correctly, users must ensure the same values of <label><strong>SIL</strong>
                 <input class="input_info" placeholder="no." readonly />
               </label>, <label><strong>SID</strong>
@@ -1660,7 +1664,7 @@
 
               <p>
                 The output at each step (group) can be independently verified using the
-                <a href="../solution/east_solution.html" target="_blank"><b>East Solution Solver</b></a>.
+                <a href="../NEWS_solution/east_solution.html" target="_blank"><b>East Solution Solver</b></a>.
               </p>
             </details>
           </section>
@@ -1915,21 +1919,18 @@
 
         prepareVariables_Len_Visibility();
 
-        const westDL = new West(extractedLetters);
-        const westDD = new West(extractedDigits);
-
-        const eastReversedDL = new EastReversed(extractedLetters);
-        const eastReversedDD = new EastReversed(extractedDigits);
+        const inverseEastDL = new InverseEast(extractedLetters);
+        const inverseEastDD = new InverseEast(extractedDigits);
 
         const formatter = new Formatter(originalText);
 
         if ((lettersLen % 2 == 1) || (digitsLen % 2 == 1)) {
 
-          document.getElementById("output").value = formatter.format(eastReversedDL.getFirstOrbit(_SIndexL), eastReversedDD.getFirstOrbit(_SIndexD));
+          document.getElementById("output").value = formatter.format(inverseEastDL.getFirstOrbit(_SIndexL), inverseEastDD.getFirstOrbit(_SIndexD));
 
         } else if ((lettersLen % 2 == 0) || (digitsLen % 2 == 0)) {
 
-          document.getElementById("output").value = formatter.format(westDL.getFirstOrbit(_SIndexL), westDD.getFirstOrbit(_SIndexD));
+          document.getElementById("output").value = formatter.format(inverseEastDL.getFirstOrbit(_SIndexL), inverseEastDD.getFirstOrbit(_SIndexD));
 
         }
       }
@@ -1973,21 +1974,21 @@
 
         prepareVariables_Len_Visibility();
 
-        westDL = new West(extractedLetters);
-        westDD = new West(extractedDigits);
+        inverseEastDL = new InverseEast(extractedLetters);
+        inverseEastDD = new InverseEast(extractedDigits);
 
-        eastReversedDL = new EastReversed(extractedLetters);
-        eastReversedDD = new EastReversed(extractedDigits);
+        inverseEastDL = new InverseEast(extractedLetters);
+        inverseEastDD = new InverseEast(extractedDigits);
 
         const formatter = new Formatter(outputText);
 
         if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
 
-          document.getElementById("output").value = formatter.format(eastReversedDL.getFirstOrbit(_SIndexL), eastReversedDD.getFirstOrbit(_SIndexD));
+          document.getElementById("output").value = formatter.format(inverseEastDL.getFirstOrbit(_SIndexL), inverseEastDD.getFirstOrbit(_SIndexD));
 
         } else if (lettersLen % 2 == 0 || digitsLen % 2 == 0) {
 
-          document.getElementById("output").value = formatter.format(westDL.getFirstOrbit(_SIndexL), westDD.getFirstOrbit(_SIndexD));
+          document.getElementById("output").value = formatter.format(inverseEastDL.getFirstOrbit(_SIndexL), inverseEastDD.getFirstOrbit(_SIndexD));
 
         }
       }
@@ -2249,7 +2250,7 @@
         ltrsLenEl.style.color = "green";
         dgtsLenEl.style.color = "green";
         syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="eastOdd_diffusion.html">EastOdd</a>';
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="inverse_east_diffusion.html">InverseEast</a>';
 
         // --- CASE 2: Both even (non-zero) ---
       } else if (lettersLen > 0 && lettersLen % 2 === 0 && digitsLen > 0 && digitsLen % 2 === 0) {
@@ -2257,7 +2258,7 @@
         ltrsLenEl.style.color = "green";
         dgtsLenEl.style.color = "green";
         syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="west_diffusion.html">West</a>';
+        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="west_diffusion.html">InverseEast</a>';
 
         // --- CASE 3: One odd, one even ---
       } else if (
@@ -2274,14 +2275,14 @@
       } else {
         // ---- Letters ----
         if (lettersLen % 2 === 1) {
-          // Odd number of letters → EastOdd
+          // Odd number of letters → InverseEast
           ltrsLenEl.style.color = "green";
-          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="eastOdd_diffusion.html">EastOdd</a>';
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="inverse_east_diffusion.html">InverseEast</a>';
           ltrsInvEl.style.color = "green";
         } else if (lettersLen % 2 === 0 && lettersLen !== 0) {
-          // Even number of letters (not zero) → West
+          // Even number of letters (not zero) → InverseEast
           ltrsLenEl.style.color = "green";
-          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="syncInvLink" href="west_diffusion.html">West</a>';
+          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="syncInvLink" href="west_diffusion.html">InverseEast</a>';
           ltrsInvEl.style.color = "green";
         } else {
           // No letters
@@ -2290,14 +2291,14 @@
 
         // ---- Digits ----
         if (digitsLen % 2 === 1) {
-          // Odd number of digits → EastOdd
+          // Odd number of digits → InverseEast
           dgtsLenEl.style.color = "green";
-          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="eastOdd_diffusion.html">EastOdd</a>';
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="inverse_east_diffusion.html">InverseEast</a>';
           dgtsInvEl.style.color = "green";
         } else if (digitsLen % 2 === 0 && digitsLen !== 0) {
-          // Even number of digits (not zero) → West
+          // Even number of digits (not zero) → InverseEast
           dgtsLenEl.style.color = "green";
-          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="syncInvLink" href="west_diffusion.html">West</a>';
+          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="syncInvLink" href="west_diffusion.html">InverseEast</a>';
           dgtsInvEl.style.color = "green";
         } else {
           // No digits
@@ -2401,7 +2402,7 @@
     function isLetter(myChar) {
       myChar = myChar.toUpperCase();
       let result = false;
-      if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
+      if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 90) {
 
         result = true;
       }
