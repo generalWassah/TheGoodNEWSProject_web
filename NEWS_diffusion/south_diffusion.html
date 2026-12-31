@@ -97,9 +97,9 @@
             <div id="dgtsLen"></div>
           </div>
           <div class="txtLen_txtInverse">
-            <div id="ltrsInverse"></div>
-            <div id="sync"></div>
-            <div id="dgtsInverse"></div>
+
+            <div id="inverseDisp"></div>
+
           </div>
         </section>
 
@@ -282,8 +282,7 @@
                 <p>
                   If <strong>SIL</strong> or <strong>SID</strong> is left blank or set to a negative number, no
                   substitution is performed.
-                  In this case, the orbits do not usually converge back to the original input but still converge to a
-                  fixed point.
+                  In this case, the orbits do not usually converge back to the original input but still converges.
                   <strong>SIL</strong> and <strong>SID</strong> are hidden by default with a default value of 0.
                 </p>
               </details>
@@ -346,7 +345,7 @@
                   For odd input lengths, the transformation is normally iterated <em>without substitution</em>.
                   However, if reversibility is required, the <strong>Substitution Index</strong> (SIL for letters, SID
                   for
-                  digits) is applied to substitute the Reconstruction sum $x_0$ at a chosen coordinate.
+                  digits) is applied to substitute the Reconstruction sum $z_0$ at a chosen coordinate.
                 </p>
                 <p class="latexEqnPara">
                   $X_{\text{sub}}^{(r)} = F_{\text{sub}}^{\,r}(A), \qquad r=1,2,3,\dots$
@@ -436,27 +435,34 @@
           <summary>
             <h2>The NEWS Family</h2>
           </summary>
+
           <p>
-            The diffusion algorithms (<a href="north_diffusion.html">North</a>, <a href="east_diffusion.html">East</a>,
-            <a href="west_diffusion.html">West</a>, <a href=" #">South</a>, <a
-              href="inverse_north_diffusion.html"">InverseNorth</a>, <a href="
-              inverse_east_diffusion.html">InverseEast</a>,
-            <a href="inverse_west_diffusion.html">InverseWest</a>, <a
-              href="inverse_south_diffusion.html">InverseSouth</a>) form the
-            <b>NEWS family</b> of transformations.
-            They were designed for diffusing plaintext in cryptographic contexts,
-            and currently power the <a href=" https://palestineguards.w3spaces.com" target="_blank">NEWS Cipher</a>.
-            By equalizing the statistical frequency of plaintext characters, these algorithms increase
-            resistance to frequency analysis and other forms of cryptanalysis.
+            The diffusion transformations (
+            <a href="north_diffusion.html">North</a>,
+            <a href="east_diffusion.html">East</a>,
+            <a href="west_diffusion.html">West</a>,
+            <a href="south_diffusion.html">South</a>,
+            <a href="inverse_north_diffusion.html">InverseNorth</a>,
+            <a href="inverse_east_diffusion.html">InverseEast</a>,
+            <a href="inverse_west_diffusion.html">InverseWest</a>,
+            <a href="inverse_south_diffusion.html">InverseSouth</a>
+            ) form the <b>NEWS family</b> of transformations.
+            They are mathematically structured transformations developed for
+            applications involving modular diffusion and reversible data
+            transformations. These functions provide the mathematical foundation
+            for the <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank"
+              rel="noopener noreferrer">NEWS Cipher</a>.
           </p>
+
           <p>
-            The idea of diffusion was introduced by <b>Claude Shannon</b>, the father of information theory.
-            In Shannon’s sense, diffusion ensures that the influence of a single plaintext character
-            is spread over many ciphertext symbols.
-            This prevents direct correspondence between input and output distributions,
-            which is critical for concealing language patterns.
-            Our version of diffusion is mathematically grounded, relying on structured transformations
-            that guarantee reversibility under modular arithmetic.
+            The concept of diffusion was introduced by
+            <b>Claude Shannon</b> in his foundational work on communication theory
+            and cryptography. In cryptography, diffusion aims to spread the
+            influence of individual plaintext elements across multiple
+            ciphertext elements, reducing direct statistical relationships
+            between the two. The NEWS framework explores this principle through
+            structured transformations whose reversibility can be established
+            under the appropriate modular arithmetic conditions.
           </p>
         </details>
       </section>
@@ -464,24 +470,40 @@
       <section class="section">
         <details>
           <summary>
-            <h2>Strength of NEWS Diffusion Algorithm</h2>
+            <h2>Mathematical Properties and Computational Efficiency of NEWS Diffusion</h2>
           </summary>
+
           <p>
-            The NEWS diffusion algorithms (North, East, West, South) operate on both
-            even and odd-length inputs, spreading each input across all outputs to
-            produce a strong avalanche effect. For odd lengths, a substitution is
-            applied by replacing one output index $x_k$ with the <em>Reconstruction sum</em>
-            $x_0 = \sum^n_{k=1} A_k$ for North, $x_0 = - \sum^n_{k=1} A_k$ for East,
-            $x_0 = \sum^n_{k=1} (-1)^{k+1} A_k$ for West and $x_0 = \sum^n_{k=1} (-1)^k A_k$ for South
-            to maintain reversibility. The specialized variants
-            (InverseNorth, InverseEast, InverseWest, InverseSouth) handle only odd-length inputs and
-            ensure correct inversion while preserving diffusion strength. Each iteration
-            of NEWS produces a distinct transformation matrix $M$, and repeated iterations
-            correspond to matrix exponentiation $M^i$, further enhancing mixing. Although
-            the number of iterations is finite, it can be very large. Efficiency is
-            achieved by reducing the complexity from $O(n^2)$ matrix-based operations to
-            compact $O(n)$ procedures, while flattening letter or symbol frequencies to
-            resist statistical analysis.
+            The NEWS diffusion functions (North, East, West and South)
+            are defined for both even- and odd-dimensional inputs.
+            Their mathematical constructions support reversible transformations
+            under appropriate modular arithmetic conditions. For odd dimensions,
+            specialized constructions use a reconstruction sum to address the
+            singularity of the basic skew-symmetric matrix forms. The reconstruction
+            sums are defined using the corresponding coefficients:
+            $z_0 = \sum_{k=1}^{n} A_k$ for North,
+            $z_0 = -\sum_{k=1}^{n} A_k$ for East,
+            $z_0 = \sum_{k=1}^{n}(-1)^{k+1}A_k$ for West, and
+            $z_0 = \sum_{k=1}^{n}(-1)^k A_k$ for South.
+          </p>
+
+          <p>
+            The dedicated inverse transformations (InverseNorth, InverseEast,
+            InverseWest and InverseSouth) support the recovery of inputs for both
+            even and odd dimensions. In even dimensions, the South transformation
+            is mathematically equivalent to the inverse of North, while the
+            dedicated inverse operation is named InverseNorth.
+          </p>
+
+          <p>
+            Repeated application of a NEWS transformation corresponds to iteration
+            of its associated matrix transformation. In the matrix representation,
+            this can be expressed through matrix powers $M^i$. The compact
+            recurrence form provides an alternative implementation with
+            $O(n)$ computational complexity per iteration, compared with
+            $O(n^2)$ for conventional matrix-vector multiplication using a
+            dense matrix. These representations provide different computational
+            approaches to studying and applying NEWS transformations.
           </p>
         </details>
       </section>
@@ -489,43 +511,49 @@
       <section class="section">
         <details>
           <summary>
-            <h2>South: Matrix and Recursive Formula</h2>
+            <h2>South: Compact Recurrence and Matrix Forms</h2>
           </summary>
+
           <p>
             For an input vector
-            $A = (A_{1}, A_{2}, \dots, A_{n})$ over the integers,
-            the <b>South diffusion</b> is defined modulo $N$ (with $N \geq 2$) as:
+            $A = (A_1, A_2, \dots, A_n)$ over the integers,
+            the <b>South diffusion</b> is defined modulo $m$, where $m \geq 2$,
+            using the following compact recurrence:
           </p>
 
           <p class="latexEqnPara">
             $A_0 = 0,$
-            $x_{0} = \sum_{k=1}^{n} (-1)^{k} A_{k} = -A_{1} + A_{2} - A_{3} + A_{4} - \cdots + (-1)^{n} A_{n},$ <br>
-            $x_{k} \equiv -A_{k} - x_{k-1} + A_{k-1} \pmod{N},$ <br>
+            <br>
+            $z_{0} = \sum_{k=1}^{n} (-1)^{k+1} A_{k} = A_{1} - A_{2} + A_{3} - A_{4} + \cdots + (-1)^{n+1} A_{n},$ <br>
+            $z_{k} \equiv -A_{k} + z_{k-1} - A_{k-1} \pmod{m},$ <br>
             $k = 1, 2, \dots, n$
           </p>
 
           <p>
-            This compact recursive definition generates all diffused outputs.
-            It ensures strong interdependence between consecutive elements,
-            producing avalanche-like behavior consistent with Shannon’s principle of diffusion.
+            This compact recurrence generates the South diffusion outputs
+            through successive computations. Each output depends on the
+            corresponding input coefficient and the preceding recurrence
+            values. The recurrence provides an $O(n)$ computational approach
+            for generating the output vector.
           </p>
 
           <p class="latexEqnPara">
-            In matrix form, the <strong>South diffusion</strong> transformation is expressed as
+            In matrix form, the <strong>South diffusion</strong> transformation
+            can be represented as
             \[
             \begin{bmatrix}
-            x_1 \\[4pt]
-            x_2 \\[4pt]
+            z_1 \\[4pt]
+            z_2 \\[4pt]
             \vdots \\[4pt]
-            x_n
+            z_n
             \end{bmatrix}
             \equiv
             \begin{bmatrix}
             0 & -1 & 1 & \cdots & (-1)^{\,n+1} \\
             1 & 0 & -1 & \cdots & (-1)^{\,n} \\
-            -1 & 1 & 0 & \cdots & (-1)^{\,n-1} \\
+            -1 & 1 & 0 & \cdots & (-1)^{\,n+1} \\
             \vdots & \vdots & \vdots & \ddots & \vdots \\
-            (-1)^{\,n+1} & (-1)^{\,n} & (-1)^{\,n-1} & \cdots & 0
+            (-1)^{\,n+1} & (-1)^{\,n} & (-1)^{\,n+1} & \cdots & 0
             \end{bmatrix}
             \begin{bmatrix}
             A_1 \\[4pt]
@@ -533,36 +561,42 @@
             \vdots \\[4pt]
             A_n
             \end{bmatrix}
-            \pmod{N}.
+            \pmod{m}.
             \]
-            Each row follows an alternating sign pattern with $0$ on the diagonal,
-            negative entries immediately above the diagonal, and signs alternating outward,
-            forming a skew-symmetric matrix.
+            The matrix has zero entries along its main diagonal, while
+            its off-diagonal entries follow an alternating sign pattern.
+            Specifically, the $(i,j)$-th entry is
+            $(-1)^{i+j}$ for $i\ne j$. Consequently, the matrix is
+            skew-symmetric, since its transpose is the negative of the
+            original matrix.
           </p>
 
           <p>
-            For even $n$, the determinant of this matrix is always $1$, hence it is invertible modulo $N$.
-            For odd $n$, the determinant is always $0$, so the transformation is non-invertible unless substitution via
-            the
-            <strong><i>Substitution Index</i></strong> is applied, which yields a determinant of $\pm 1$ depending on
-            the
-            row or column substituted.
+            For even $n$, the determinant of the basic South matrix is
+            $1$, making it invertible modulo every $m \geq 2$.
+            For odd $n$, its determinant is $0$, so the basic matrix
+            is singular. An appropriate reconstruction substitution is
+            therefore used to obtain an invertible matrix with determinant
+            $\pm 1$.
           </p>
 
           <p>
-            To make the matrix for odd $n$ invertible with determinant $\pm 1$, we can substitute any single row or
-            column with the <strong><i>South Reconstruction vector</i></strong> $[\, 1,\,-1,\,1,\,\dots,\,-1,\,1 \,],
-            \quad n
-            \ \text{odd}$.
-
+            For odd dimensions, the <strong><i>South Reconstruction vector</i></strong>
+            is
+            $[\, 1,\,-1,\,1,\,\dots,\,-1,\,1 \,],\quad n\ \text{odd}$.
+            It can be used in a row or column substitution to construct
+            an invertible matrix. Row substitution corresponds directly to
+            the reconstruction-sum substitution in the compact recurrence,
+            while column substitution provides an alternative matrix construction.
           </p>
 
           <p>
-            A key advantage of the recursive form is that it imposes <b>no restriction on $n$</b>.
-            This makes it possible to diffuse an entire input without splitting it into blocks.
-            Moreover, while a matrix-based approach would require $O(n^{2})$ operations and be constrained by system
-            limits on matrix size,
-            the recursive definition runs in $O(n)$ time and can efficiently handle arbitrarily long inputs.
+            The compact recurrence imposes no theoretical upper bound on
+            the dimension $n$. Its $O(n)$ computational complexity per
+            iteration offers an alternative to dense matrix-vector
+            multiplication, which requires $O(n^2)$ operations.
+            Practical input sizes, however, remain subject to available
+            computational resources.
           </p>
         </details>
       </section>
@@ -570,21 +604,37 @@
       <section class="section">
         <details>
           <summary>
-            <h2>Universality of the South Diffusion Algorithm</h2>
+            <h2>Modular Generality of the South Diffusion Algorithm</h2>
           </summary>
+
           <p>
-            Thanks to its modular formulation, the South algorithm is <b>universal</b>:
-            it extends naturally beyond English letters and digits to other alphabets, languages, and symbol sets,
-            provided the alphabet can be mapped into integers modulo $N$.
+            The modular formulation of the South algorithm allows it to
+            operate on integer vectors under different moduli $m$, where
+            $m \geq 2$. This provides a mathematical basis for applying
+            the transformation to different alphabets, languages, and
+            symbol sets, provided their elements can be mapped to integers
+            within the selected modular system. Practical support for a
+            particular alphabet or symbol set also depends on its encoding
+            and decoding scheme.
           </p>
 
           <p class="latexEqnPara">
-            The guarantee of universality comes from the determinant condition:
+            The invertibility condition is determined by the determinant
+            of the transformation matrix $M$:
             \[
-            \gcd(\det(M), N) = \gcd(\pm 1, N) = 1, \qquad N \geq 2,
+            \gcd(\det(M),m)=\gcd(\pm 1,m)=1,
+            \qquad m \geq 2.
             \]
-            which ensures that whenever the determinant is $\pm 1$, the transformation matrix $M$ is invertible modulo
-            $N$.
+            Therefore, when $\det(M)=\pm1$, the matrix is invertible
+            modulo every integer modulus $m \geq 2$.
+          </p>
+
+          <p>
+            This determinant property establishes the mathematical
+            reversibility of the corresponding South matrix transformation
+            across these modular systems. It does not, by itself, establish
+            cryptographic security or guarantee compatibility with every
+            data representation.
           </p>
         </details>
       </section>
@@ -594,54 +644,77 @@
           <summary>
             <h2>Format-Preserving Diffusion</h2>
           </summary>
+
           <p>
-            Traditional diffusion layers in block ciphers (e.g., AES’s MixColumns)
-            operate over binary fields and expand ciphertext into formats unsuitable
-            for legacy databases or constrained applications. By contrast,
-            <strong>Format-Preserving Diffusion</strong> ensures that the output
-            remains in the same domain as the input (letters, digits, or mixed
-            alphanumeric), allowing direct integration into systems that require
-            fixed formats.
+            Format-preserving diffusion refers to transformations that
+            maintain the value domain of their inputs. Unlike conventional
+            diffusion layers such as AES MixColumns, which operate on
+            binary data representations, the NEWS framework can operate
+            directly on integer representations of letters, digits, and
+            other symbol sets under a selected modulus. This provides a
+            mathematical basis for exploring diffusion in applications
+            where maintaining a particular input domain is desirable.
           </p>
 
-          <h3>South Function as a Diffusion Primitive</h3>
+          <h3>South Function as a Diffusion Transformation</h3>
           <p>
-            The <strong>South</strong> function achieves lightweight format-preserving
-            diffusion through its recursive definition:
+            The <strong>South</strong> function provides a compact recurrence
+            for transforming an input vector while keeping its output values
+            within the selected modular domain:
           </p>
+
           <p class="latexEqnPara">
             $A_0 = 0,$
-            $x_{0} = \sum_{k=1}^{n} (-1)^{k} A_{k} = -A_{1} + A_{2} - A_{3} + A_{4} - \cdots + (-1)^{n} A_{n},$ <br>
-            $x_{k} \equiv -A_{k} - x_{k-1} + A_{k-1} \pmod{N},$ <br>
+            <br>
+            $z_{0} = \sum_{k=1}^{n} (-1)^{k+1} A_{k} = A_{1} - A_{2} + A_{3} - A_{4} + \cdots + (-1)^{n+1} A_{n},$ <br>
+            $z_{k} \equiv -A_{k} + z_{k-1} - A_{k-1} \pmod{m},$ <br>
             $k = 1, 2, \dots, n$
           </p>
+
           <p>
-            In matrix form, the transformation corresponds to a skew-symmetric matrix
-            with determinant ±1. This property guarantees <em>reversibility</em> under
-            modular arithmetic, making the South function suitable for format-preserving
-            settings. After diffusion, one output variable may be replaced by the
-            Reconstruction sum $x_{0}$ to maintain the original length, without breaking invertibility.
+            In matrix form, the basic South transformation is represented
+            by a skew-symmetric matrix. Its determinant is $1$ for even
+            dimensions and $0$ for odd dimensions. For odd dimensions,
+            an appropriate reconstruction substitution produces an
+            invertible matrix with determinant $\pm 1$. These determinant
+            properties establish modular reversibility for the corresponding
+            constructions.
           </p>
 
-          <h3>Why It Is Format-Preserving</h3>
+          <h3>Why It Can Preserve a Modular Domain</h3>
           <ul>
-            <li><strong>Compact and recursive:</strong> No large state storage needed;
-              efficient in constrained environments.</li>
-            <li><strong>Domain closure:</strong> All operations are modular, keeping
-              output values within the same alphabet or numeric set as the input.</li>
-            <li><strong>Invertibility:</strong> Determinant ±1 ensures the diffusion
-              can always be reversed, satisfying the requirements of FPE.</li>
-            <li><strong>Collision control:</strong> For odd input lengths, substitution
-              with the Reconstruction sum preserves both reversibility and format.</li>
+            <li>
+              <strong>Compact recurrence:</strong>
+              The recurrence provides an $O(n)$ computational approach
+              per iteration without requiring explicit storage of a transformation matrix.
+            </li>
+            <li>
+              <strong>Modular domain:</strong>
+              The outputs are represented modulo $m$, keeping their values
+              within the selected residue system.
+            </li>
+            <li>
+              <strong>Reversibility:</strong>
+              Appropriate NEWS constructions support recovery of the
+              original input under the corresponding modular conditions.
+            </li>
+            <li>
+              <strong>Flexible input dimensions:</strong>
+              The mathematical formulation supports different vector
+              dimensions, subject to available computational resources.
+            </li>
           </ul>
 
-          <h3>Application</h3>
+          <h3>Potential Applications</h3>
           <p>
-            Using the South function as a format-preserving diffusion layer allows
-            sensitive data (credit card numbers, identifiers, plaintext messages)
-            to be transformed without breaking field constraints. This makes it a
-            natural companion to higher-level format-preserving encryption schemes,
-            providing lightweight and mathematically grounded diffusion.
+            The South function can be investigated as a diffusion component
+            in systems that work with structured data, including numeric
+            identifiers, alphabetic strings, and alphanumeric representations.
+            However, preserving a modular value domain does not automatically
+            preserve every external data-format constraint, such as check
+            digits or reserved values. Similarly, modular reversibility alone
+            does not establish the security requirements of a complete
+            format-preserving encryption scheme.
           </p>
         </details>
       </section>
@@ -653,34 +726,39 @@
           </summary>
 
           <p>
-            In this implementation, <strong>South diffusion</strong> operates on English letters (A–Z or a–z)
-            and digits (0–9), with outputs taken modulo $N$,
-            where $N = 26$ for letters, $N = 10$ for digits,
-            and in general $N \geq 2$.
+            In this implementation, <strong>South diffusion</strong> operates
+            on English letters (A–Z or a–z) and digits (0–9), with outputs
+            computed modulo $m$. The modulus is $m = 26$ for letters and
+            $m = 10$ for digits. More generally, the mathematical formulation
+            supports any integer modulus $m \geq 2$.
           </p>
 
           <p>
-            Iterating <strong>South diffusion</strong> produces a sequence of <b>orbits</b>.
-            The first application yields the <b>first orbit</b>, and each subsequent application produces
-            the next orbit in the sequence.
+            Repeated application of <strong>South diffusion</strong> produces
+            a sequence of <b>orbits</b>. The first application produces the
+            first orbit, while each subsequent application produces the
+            next orbit in the sequence.
           </p>
 
           <p>
-            For even-length inputs, orbits always converge back to the original input after finitely many steps.
-            For odd-length inputs, a substitution is required: the <strong><i>Reconstruction sum</i></strong> $x_{0}$ is
-            placed into
-            one output position, called the <strong><i>Substitution Index</i></strong>.
-            If no substitution is provided, orbits typically converge to a fixed point rather than the original input,
-            except in rare special cases.
+            When an invertible South transformation is used, the finite
+            modular state space ensures that the resulting orbit is periodic
+            and eventually returns to the original input. This applies to
+            both even- and odd-length inputs, provided the appropriate
+            reversible construction is used. For odd dimensions, the
+            <strong><i>Reconstruction sum</i></strong> $z_0$ is incorporated
+            through the specified substitution construction, with its output
+            position identified by the <strong><i>Substitution Index</i></strong>.
           </p>
 
           <p>
-            Execution speed depends on both input size and the requested orbit index/range.
-            <b>Important:</b> use <span class="buttons"><button class="button" type="button">Print all
+            Execution speed depends on both the input size and the requested
+            orbit index or range. <b>Important:</b> use
+            <span class="buttons"><button class="button" type="button">Print all
                 orbits</button></span>
-            only for short inputs, since orbit counts can easily grow into the millions.
+            only for short inputs, since the number of orbits can become
+            very large.
           </p>
-
           <hr />
 
           <h3>Example 1 — Even length: ATTACKATDAWN</h3>
@@ -702,8 +780,6 @@
               <li><strong>ATTACKATDAWN</strong></li>
             </ol>
           </div>
-
-          <hr />
 
           <hr />
 
@@ -880,7 +956,6 @@
               <li><strong>SHOOT</strong></li>
             </ol>
           </div>
-
           <hr />
 
           <h3>Example — Odd length without substitution: SHOOT</h3>
@@ -1012,40 +1087,61 @@
           <summary>
             <h2>Inverse Transformations</h2>
           </summary>
+
           <p>
-            The NEWS algorithms exhibit the following inversion rules:
+            The NEWS algorithms have corresponding inverse transformations
+            that allow the recovery of the original input when the forward
+            transformation is invertible.
           </p>
+
           <ul>
-            <li><b>Even input length:</b> the inverse of <strong>South</strong> is equivalent to
-              <a href="../diffusion/north_diffusion.html">North</a>, and vice-versa.
+            <li>
+              <b>Even input length:</b> The inverse of
+              <strong>South</strong> is mathematically equivalent to
+              <a href="../diffusion/north_diffusion.html">North</a>,
+              and vice versa. The dedicated inverse operation is named
+              <a href="../diffusion/inverse_south_diffusion.html">InverseSouth</a>.
             </li>
-            <li><b>Odd input with substitution:</b> the inverse of <strong>South</strong>
-              (with <i>Substitution Index</i> substituted) is
-              <a href="../diffusion/inverse_south_diffusion.html">InverseSouth</a>, and vice-versa.
-              To undiffuse correctly, users must ensure the same values of <label><strong>SIL</strong>
-                <input class="input_info" placeholder="no." readonly />
-              </label>, <label><strong>SID</strong>
-                <input class="input_info" placeholder="no." readonly />
-              </label>, <label><strong>OIL</strong>
-                <input class="input_info" placeholder="no." readonly />
-              </label>, and <label><strong>OID</strong>
-                <input class="input_info" placeholder="no." readonly />
-              </label> are used as in the diffusion step.
+
+            <li>
+              <b>Odd input length with substitution:</b> The appropriate
+              reconstruction substitution modifies the basic skew-symmetric
+              matrix construction, producing a matrix with determinant
+              $+1$ or $-1$. This makes the transformation invertible
+              modulo $m \geq 2$. The corresponding dedicated inverse
+              operation is
+              <a href="../diffusion/inverse_south_diffusion.html">InverseSouth</a>.
             </li>
-            <li><b>Odd input without substitution:</b> no inverse exists, since
-              $\det(\text{skew-symmetric matrix}) = 0$ when $n$ is odd.</li>
+
+            <li>
+              <b>Odd input length without substitution:</b> The basic
+              skew-symmetric matrix has determinant zero. Consequently,
+              the transformation is singular and does not guarantee
+              unique recovery of the original input.
+            </li>
           </ul>
 
-          <p><b>Note:</b> For correct undiffusion, ensure that the inputs for both letters and digits are either <i>both
-              even</i> or <i>both odd</i>.
-            If one is even and the other odd, two separate inverses must be applied since even and odd inputs follow
-            different inverse rules.
-            If an input is odd (letters or digits) then the <label><strong>SIL</strong>
+          <p>
+            <b>Note:</b> For correct undiffusion, the relevant settings
+            used during the forward transformation must be retained.
+            These include the
+            <label><strong>SIL</strong>
               <input class="input_info" placeholder="no." readonly />
-            </label> or <label><strong>SID</strong>
+            </label>,
+            <label><strong>SID</strong>
               <input class="input_info" placeholder="no." readonly />
-            </label> index appears; otherwise, it is hidden for even length inputs.
-            To synchronize, users may add an extra letter or digit so that both inputs are either odd or even.</p>
+            </label>,
+            <label><strong>OIL</strong>
+              <input class="input_info" placeholder="no." readonly />
+            </label>,
+            and
+            <label><strong>OID</strong>
+              <input class="input_info" placeholder="no." readonly />
+            </label>
+            settings, wherever applicable. Letter and digit inputs can
+            be inverted independently, irrespective of whether their
+            lengths have matching parity.
+          </p>
         </details>
       </section>
 
@@ -1056,71 +1152,206 @@
           </summary>
 
           <p>
-            For odd-length inputs, the <strong>South function</strong> has no inverse matrix.
-            Instead, infinitely many HLDEs produce identical South solutions.
-            These equivalent equations form the <strong>South Collision Set</strong>.
+            For odd-dimensional inputs, the basic <strong>South function</strong>
+            without reconstruction substitution is represented by a singular
+            skew-symmetric matrix. Consequently, its output does not uniquely
+            determine the original input coefficients. This non-uniqueness gives
+            rise to a family of coefficient vectors that produce the same output.
+            These vectors constitute the <strong>South collision set</strong>.
           </p>
 
           <h3>General Form</h3>
+
+          <p>
+            The South collision set can be generalised using a uniform
+            coefficient shift. For an input coefficient $A_k$, its
+            shifted value is defined as:
+          </p>
+
           <p class="latexEqnPara">
             \[
-            (A_1 + t)x_1 + (A_2 + t)x_2 + (A_3 + t)x_3 + \cdots + (A_n + t)x_n = 0,
+            \boxed{A_k^{(t)}=A_k+t}
             \]
+
             \[
-            \quad t \in \mathbb{Z}, \; n \; \text{odd}.
+            k=1,2,\ldots,n,\qquad t\in\mathbb{Z},\qquad n\text{ odd}
             \]
           </p>
+
           <p>
-            For every integer $t$, the South function produces the same solution set because all multiples of $t$
-            cancel.
-            Under modular arithmetic $\bmod N$, the collision set has exactly $N$ distinct members.
+            Consequently, the general collision set is represented by:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \begin{aligned}
+            &(A_1+t)z_1+(A_2+t)z_2\\
+            &+(A_3+t)z_3+(A_4+t)z_4\\
+            &+\cdots+(A_n+t)z_n=0.
+            \end{aligned}
+            \]
+          </p>
+
+          <p>
+            <strong>In simpler terms:</strong> Starting with an input vector,
+            add the same value $t$ to every coefficient. Each resulting
+            vector belongs to the same South collision set because the
+            South output remains unchanged.
+          </p>
+
+          <p>
+            Under modular arithmetic modulo $m$, varying $t$ through the
+            $m$ possible residue values produces exactly $m$ distinct
+            coefficient vectors in the collision set.
+          </p>
+
+          <h3>Derivation of the Collision Condition</h3>
+
+          <p>
+            Starting from the general collision equation:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \sum_{k=1}^{n}(A_k+t)z_k=0
+            \]
+          </p>
+
+          <p>
+            Expanding and collecting the terms gives:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \sum_{k=1}^{n}A_kz_k
+            +t\sum_{k=1}^{n}z_k=0
+            \]
+          </p>
+
+          <p>
+            Since the original input satisfies its HLDE, the first sum is
+            zero. For the shifted equation to remain satisfied for every
+            integer $t$, the coefficient of $t$ must also be zero.
+            Therefore, the general South collision condition is:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \boxed{
+            \sum_{k=1}^{n}z_k=0
+            }
+            \]
+          </p>
+
+          <p>
+            Equivalently, its expanded form is:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            z_1+z_2+z_3+\cdots+z_n=0
+            \]
+            n is odd
+          </p>
+
+          <p>
+            <strong>In simpler terms:</strong> The South collision condition
+            requires the sum of all output values to equal zero. Whenever
+            this relationship holds, the uniform coefficient shifts
+            preserve the same South output.
           </p>
 
           <h3>South Matrix (General)</h3>
+
           <p>
-            The South matrix is skew-symmetric: it has $0$ on the diagonal, alternating $-1, +1, -1, \dots$ on the upper
-            diagonals,
-            and the negatives of these values on the lower diagonals.
-            For odd $n$, this structure forces a linear dependence among the outputs.
+            The basic South matrix has $0$ on the diagonal, alternating
+            values of $-1$ and $1$ above the diagonal, beginning with
+            $-1$, and the corresponding opposite values below the diagonal:
           </p>
+
           <p class="latexEqnPara">
             \[
-            \mathbf{x} =
+            \mathbf{z} =
             \begin{bmatrix}
-            0 & -1 & 1 & -1 & \cdots & (-1)^{n} \\
-            1 & 0 & -1 & 1 & \cdots & (-1)^{n-1} \\
-            -1 & 1 & 0 & -1 & \cdots & (-1)^{n-2} \\
-            \vdots & \vdots & \vdots & \ddots & \ddots & \vdots \\
-            (-1)^{n-2} & (-1)^{n-3} & (-1)^{n-4} & \cdots & 0 & -1 \\
-            (-1)^{n-1} & (-1)^{n-2} & (-1)^{n-3} & \cdots & 1 & 0
-            \end{bmatrix}
+            0 & -1 & 1 & -1 & \cdots & 1 & -1 \\
+            1 & 0 & -1 & 1 & \cdots & -1 & 1 \\
+            -1 & 1 & 0 & -1 & \cdots & 1 & -1 \\
+            \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+            1 & -1 & 1 & \cdots & 0 & -1 & 1 \\
+            -1 & 1 & -1 & \cdots & 1 & 0 & -1 \\
+            1 & -1 & 1 & \cdots & -1 & 1 & 0
+            \end{bmatrix}_{n\times n}
             \begin{bmatrix}
-            A_1 + t \\[1mm]
-            A_2 + t \\[1mm]
-            A_3 + t \\[1mm]
+            A_1+t \\[1mm]
+            A_2+t \\[1mm]
+            A_3+t \\[1mm]
             \vdots \\[1mm]
-            A_{n-1} + t \\[1mm]
-            A_n + t
+            A_{n-1}+t \\[1mm]
+            A_n+t
+            \end{bmatrix}_{n\times 1}
+            \]
+          </p>
+
+          <p>
+            The uniform vector introduced by the coefficient shifts is:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \mathbf{v}=
+            \begin{bmatrix}
+            1\\1\\1\\1\\\vdots\\1
             \end{bmatrix}
             \]
           </p>
+
           <p>
-            Expanding shows that the terms in $t$ vanish, and the resulting $x_1, x_2, \dots, x_n$ always satisfy a
-            fixed linear relation.
-            This relation is the built-in <b>collision condition</b>.
+            For odd $n$, the basic South matrix satisfies:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S\mathbf{v}=\mathbf{0}
+            \]
+          </p>
+
+          <p>
+            Therefore, adding $t\mathbf{v}$ to the input coefficient vector
+            does not change the matrix output:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            S(\mathbf{A}+t\mathbf{v})
+            =S\mathbf{A}+tS\mathbf{v}
+            =S\mathbf{A}
+            \]
+          </p>
+
+          <p>
+            This establishes the matrix basis of the South collision property.
           </p>
 
           <h3>Example with n = 3</h3>
+
           <p class="latexEqnPara">
+            Collision set:
             \[
-            (A_1 + t)x_1 + (A_2 + t)x_2 + (A_3 + t)x_3 = 0.
+            (A_1+t)z_1+(A_2+t)z_2+(A_3+t)z_3=0
+            \]
+
+            Collision condition:
+            \[
+            z_1+z_2+z_3=0
             \]
           </p>
+
           <p><b>Matrix:</b></p>
+
           <p class="latexEqnPara">
             \[
             \begin{bmatrix}
-            x_1 \\ x_2 \\ x_3
+            z_1 \\ z_2 \\ z_3
             \end{bmatrix}
             =
             \begin{bmatrix}
@@ -1129,33 +1360,40 @@
             -1 & 1 & 0
             \end{bmatrix}
             \begin{bmatrix}
-            A_1 + t \\ A_2 + t \\ A_3 + t
+            A_1+t \\ A_2+t \\ A_3+t
             \end{bmatrix}
             =
             \begin{bmatrix}
-            -A_2 + A_3 \\
-            A_1 - A_3 \\
-            -A_1 + A_2
+            -A_2+A_3 \\
+            A_1-A_3 \\
+            -A_1+A_2
             \end{bmatrix}
             \]
           </p>
-          <p>
-            Expanding the corresponding equation, one finds
-            \[ x_1 + x_2 + x_3 = 0, \]
-            which is the collision condition for $n=3$.
-          </p>
 
           <h3>Example with n = 5</h3>
+
           <p class="latexEqnPara">
+            Collision set:
             \[
-            (A_1 + t)x_1 + (A_2 + t)x_2 + (A_3 + t)x_3 + (A_4 + t)x_4 + (A_5 + t)x_5 = 0.
+            \begin{aligned}
+            &(A_1+t)z_1+(A_2+t)z_2+(A_3+t)z_3\\
+            &\quad +(A_4+t)z_4+(A_5+t)z_5=0
+            \end{aligned}
+            \]
+
+            Collision condition:
+            \[
+            z_1+z_2+z_3+z_4+z_5=0
             \]
           </p>
+
           <p><b>Matrix:</b></p>
+
           <p class="latexEqnPara">
             \[
             \begin{bmatrix}
-            x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5
+            z_1 \\ z_2 \\ z_3 \\ z_4 \\ z_5
             \end{bmatrix}
             =
             \begin{bmatrix}
@@ -1166,29 +1404,36 @@
             -1 & 1 & -1 & 1 & 0
             \end{bmatrix}
             \begin{bmatrix}
-            A_1 + t \\ A_2 + t \\ A_3 + t \\ A_4 + t \\ A_5 + t
+            A_1+t \\ A_2+t \\ A_3+t \\ A_4+t \\ A_5+t
             \end{bmatrix}
             =
             \begin{bmatrix}
-            -A_2 + A_3 - A_4 + A_5 \\
-            A_1 - A_3 + A_4 - A_5 \\
-            -A_1 + A_2 - A_4 + A_5 \\
-            A_1 - A_2 + A_3 - A_5 \\
-            -A_1 + A_2 - A_3 + A_4
+            -A_2+A_3-A_4+A_5 \\
+            A_1-A_3+A_4-A_5 \\
+            -A_1+A_2-A_4+A_5 \\
+            A_1-A_2+A_3-A_5 \\
+            -A_1+A_2-A_3+A_4
             \end{bmatrix}
             \]
           </p>
+          <h3>Illustration: RETREAT (n = 7, mod 26)</h3>
+
           <p>
-            Expanding the corresponding equation, one finds
-            \[ x_1 + x_2 + x_3 + x_4 + x_5 = 0, \]
-            which is the collision condition for $n=5$.
+            Consider the input word <strong>RETREAT</strong>, represented using
+            the English alphabet with $A=0,\ B=1,\ldots,Z=25$. Its coefficient
+            vector is
           </p>
 
-          <h3>Example — Plaintext RETREAT (n=7, mod 26)</h3>
+          <p class="latexEqnPara">
+            \[
+            (17,4,19,17,4,0,19).
+            \]
+          </p>
+
           <p>
-            Using the South function with odd length $n=7$, the plaintext
-            <strong>RETREAT</strong> produces 26 distinct collisions modulo 26.
-            Each collision is paired with its <strong>Reconstruction sum</strong> $x_0$:
+            For the South collision set, the same parameter $t$ is added to
+            every coefficient modulo $26$. Therefore, the collision vectors
+            are:
           </p>
 
           <ul class="collisionSet"
@@ -1221,24 +1466,20 @@
             <li>ERGERNG — 25</li>
           </ul>
 
+          <h3>Modular Generality</h3>
+
           <p>
-            Each entry corresponds to one element of the collision set, obtained by
-            varying $t=0,1,\dots,25$.
-            All satisfy the South collision condition and differ only by modular shifts.
-            The Reconstruction sum $x_0$ uniquely identifies the member of the set.
+            The South collision set is not restricted to the English alphabet
+            or modulus $26$. For any positive modulus $m$, the parameter
+            $t$ can take the values
+            $0,1,\ldots,m-1$. Since the same shift is applied to every
+            coefficient, these values generate exactly $m$ distinct
+            coefficient vectors modulo $m$.
           </p>
 
-          <h3>Format-Preserving Property</h3>
           <p>
-            The South collision principle is not limited to letters.
-            It applies to any finite alphabet size $N \geq 2$,
-            ensuring that inputs and outputs always remain in the same format.
-            This makes South diffusion a <strong>format-preserving transformation</strong>.
-          </p>
-
-          <h3>Example — Digits with N=10 (plaintext 11235)</h3>
-          <p>
-            With digits (base 10), the plaintext <strong>11235</strong> ($n=5$) produces 10 distinct collisions:
+            For example, consider the digit sequence <strong>11235</strong>
+            modulo $10$. Its South collision set is:
           </p>
 
           <ul class="collisionSet"
@@ -1256,8 +1497,22 @@
           </ul>
 
           <p>
-            Each entry is one element of the collision set under modulo $10$.
-            As with alphabetic inputs, the Reconstruction sum $x_0$ uniquely indexes the set members.
+            Hence, the South collision set contains exactly $10$ distinct
+            coefficient vectors modulo $10$, all satisfying the same
+            collision condition when paired with the corresponding output
+            vector.
+          </p>
+
+          <p>
+            The reconstruction sum $z_0$, defined as
+
+          <p class="latexEqnPara">
+            \[
+            z_0=\sum_{k=1}^{n} (-1)^{k+1} A_k,
+            \]
+          </p>
+          provides additional information that can distinguish the original
+          coefficient vector from the other members of its collision set.
           </p>
 
         </details>
@@ -1266,219 +1521,374 @@
       <section class="section">
         <details>
           <summary>
-            <h2>Iterated South Matrices and NEWS Numbers (up to $S^4$)</h2>
+            <h2>Iterated South Matrices and NEWS Numbers (up to the Fourth Power)</h2>
           </summary>
 
-          <h3>Even case — $n=4$</h3>
+          <p>
+            An interesting feature of the South matrix representation is the behaviour
+            of its entries under repeated matrix multiplication. The initial South
+            matrices are constructed using relatively small integer entries, usually
+            drawn from the set {-1, 0, 1}. However, successive matrix powers can
+            produce entries with larger magnitudes and a wider range of integer values.
+          </p>
+
+          <p>
+            This section examines that behaviour through three examples: an even
+            dimensional South matrix with n = 4, an odd dimensional basic South matrix
+            with n = 5, and an odd dimensional South matrix with a reconstruction
+            vector substitution. For each example, the matrix and its successive
+            powers up to the fourth power are presented.
+          </p>
+
+          <p>
+            In this discussion, <strong>NEWS Numbers</strong> refers to the distinct
+            absolute values of the integer entries observed across the matrix and its
+            successive powers. The values listed are limited to the powers examined
+            here, up to S<sup>4</sup>.
+          </p>
+
+          <h3>1. Even-Dimensional South Matrix (n = 4)</h3>
+
+          <p>
+            Consider the following basic South matrix:
+          </p>
+
           <p class="latexEqnPara">
             \[
             S =
             \begin{bmatrix}
-            0 & -1 & 1 & -1 \\
-            1 & 0 & -1 & 1 \\
-            -1 & 1 & 0 & -1 \\
+            0 & -1 & 1 & -1\\
+            1 & 0 & -1 & 1\\
+            -1 & 1 & 0 & -1\\
             1 & -1 & 1 & 0
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{0,1\}$
+          </p>
+
+          <p>
+            Its successive powers are:
           </p>
 
           <p class="latexEqnPara">
             \[
             S^2 =
             \begin{bmatrix}
-            -3 & 2 & 0 & -2 \\
-            2 & -3 & 2 & 0 \\
-            0 & 2 & -3 & 2 \\
+            -3 & 2 & 0 & -2\\
+            2 & -3 & 2 & 0\\
+            0 & 2 & -3 & 2\\
             -2 & 0 & 2 & -3
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{0,2,3\}$
           </p>
 
           <p class="latexEqnPara">
             \[
             S^3 =
             \begin{bmatrix}
-            0 & 5 & -7 & 5 \\
-            -5 & 0 & 5 & -7 \\
-            7 & -5 & 0 & 5 \\
+            0 & 5 & -7 & 5\\
+            -5 & 0 & 5 & -7\\
+            7 & -5 & 0 & 5\\
             -5 & 7 & -5 & 0
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{0,5,7\}$
           </p>
 
           <p class="latexEqnPara">
             \[
             S^4 =
             \begin{bmatrix}
-            17 & -12 & 0 & 12 \\
-            -12 & 17 & -12 & 0 \\
-            0 & -12 & 17 & -12 \\
+            17 & -12 & 0 & 12\\
+            -12 & 17 & -12 & 0\\
+            0 & -12 & 17 & -12\\
             12 & 0 & -12 & 17
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{0,12,17\}$
           </p>
 
-          <p><b>NEWS Numbers (even $n=4$):</b> $\{0,1,2,3,5,7,12,17\}$</p>
+          <p>
+            The distinct absolute values observed at each power are:
+          </p>
 
-          <hr />
+          <ul>
+            <li>$S$: {0, 1}</li>
+            <li>$S^2$: {0, 2, 3}</li>
+            <li>$S^3$: {0, 5, 7}</li>
+            <li>$S^4$: {0, 12, 17}</li>
+          </ul>
 
-          <h3>Odd case — $n=5$ (no substitution)</h3>
+          <p>
+            Therefore, the NEWS Numbers observed across these powers are:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \boxed{\{0,1,2,3,5,7,12,17\}}
+            \]
+          </p>
+
+          <p>
+            A notable numerical relationship can also be observed among some of
+            these values. The pairs (3, 2), (7, 5), and (17, 12) satisfy the
+            Pell-type equation:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            p^2 - 2q^2 = \pm 1
+            \]
+          </p>
+
+          <p>
+            This is an interesting numerical observation arising from the displayed
+            powers. It is not presented as a general property of all South matrices.
+          </p>
+
+          <h3>2. Odd-Dimensional Basic South Matrix (n = 5)</h3>
+
+          <p>
+            Next, consider the basic South matrix in five dimensions, without any
+            reconstruction vector substitution:
+          </p>
+
           <p class="latexEqnPara">
             \[
             S =
             \begin{bmatrix}
-            0 & -1 & 1 & -1 & 1 \\
-            1 & 0 & -1 & 1 & -1 \\
-            -1 & 1 & 0 & -1 & 1 \\
-            1 & -1 & 1 & 0 & -1 \\
+            0 & -1 & 1 & -1 & 1\\
+            1 & 0 & -1 & 1 & -1\\
+            -1 & 1 & 0 & -1 & 1\\
+            1 & -1 & 1 & 0 & -1\\
             -1 & 1 & -1 & 1 & 0
             \end{bmatrix}
-            \qquad (\det S = 0)
             \]
-            <br />
-            Absolute values of entries: $\{0,1\}$
+          </p>
+
+          <p>
+            Its successive powers are:
           </p>
 
           <p class="latexEqnPara">
             \[
             S^2 =
             \begin{bmatrix}
-            -4 & 3 & -1 & -1 & 3 \\
-            3 & -4 & 3 & -1 & -1 \\
-            -1 & 3 & -4 & 3 & -1 \\
-            -1 & -1 & 3 & -4 & 3 \\
+            -4 & 3 & -1 & -1 & 3\\
+            3 & -4 & 3 & -1 & -1\\
+            -1 & 3 & -4 & 3 & -1\\
+            -1 & -1 & 3 & -4 & 3\\
             3 & -1 & -1 & 3 & -4
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{1,3,4\}$
           </p>
 
           <p class="latexEqnPara">
             \[
             S^3 =
             \begin{bmatrix}
-            0 & 7 & -11 & 11 & -7 \\
-            -7 & 0 & 7 & -11 & 11 \\
-            11 & -7 & 0 & 7 & -11 \\
-            -11 & 11 & -7 & 0 & 7 \\
+            0 & 7 & -11 & 11 & -7\\
+            -7 & 0 & 7 & -11 & 11\\
+            11 & -7 & 0 & 7 & -11\\
+            -11 & 11 & -7 & 0 & 7\\
             7 & -11 & 11 & -7 & 0
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{0,7,11\}$
           </p>
 
           <p class="latexEqnPara">
             \[
             S^4 =
             \begin{bmatrix}
-            36 & -29 & 11 & 11 & -29 \\
-            -29 & 36 & -29 & 11 & 11 \\
-            11 & -29 & 36 & -29 & 11 \\
-            11 & 11 & -29 & 36 & -29 \\
+            36 & -29 & 11 & 11 & -29\\
+            -29 & 36 & -29 & 11 & 11\\
+            11 & -29 & 36 & -29 & 11\\
+            11 & 11 & -29 & 36 & -29\\
             -29 & 11 & 11 & -29 & 36
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{11,29,36\}$
           </p>
 
-          <p><b>NEWS Numbers (odd $n=5$, without substitution):</b> $\{0,1,3,4,7,11,29,36\}$</p>
+          <p>
+            The distinct absolute values observed at each power are:
+          </p>
 
-          <hr />
+          <ul>
+            <li>$S$: {0, 1}</li>
+            <li>$S^2$: {1, 3, 4}</li>
+            <li>$S^3$: {0, 7, 11}</li>
+            <li>$S^4$: {11, 29, 36}</li>
+          </ul>
 
-          <h3>Odd case — $n=5$ (with Reconstruction substitution of first row $[1,-1,1,-1,1]$)</h3>
+          <p>
+            Therefore, the NEWS Numbers observed across these powers are:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \boxed{\{0,1,3,4,7,11,29,36\}}
+            \]
+          </p>
+
+          <p>
+            The basic odd-dimensional South matrix has determinant zero. Consequently,
+            although its successive powers can be computed, this unmodified matrix
+            does not provide an invertible matrix transformation.
+          </p>
+
+          <h3>3. Odd-Dimensional South Matrix with Reconstruction Vector Substitution (n = 5)</h3>
+
+          <p>
+            The third example considers the odd-dimensional South matrix after a
+            reconstruction vector is introduced through row substitution. The
+            reconstruction vector used in this example is:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \mathbf{r} = [1,-1,1,-1,1]
+            \]
+          </p>
+
+          <p>
+            Replacing the first row with this vector gives:
+          </p>
+
           <p class="latexEqnPara">
             \[
             S_{\text{sub}} =
             \begin{bmatrix}
-            1 & -1 & 1 & -1 & 1 \\
-            1 & 0 & -1 & 1 & -1 \\
-            -1 & 1 & 0 & -1 & 1 \\
-            1 & -1 & 1 & 0 & -1 \\
+            1 & -1 & 1 & -1 & 1\\
+            1 & 0 & -1 & 1 & -1\\
+            -1 & 1 & 0 & -1 & 1\\
+            1 & -1 & 1 & 0 & -1\\
             -1 & 1 & -1 & 1 & 0
             \end{bmatrix}
-            \qquad (\det S_{\text{sub}} = \pm 1)
             \]
-            <br />
-            Absolute values of entries: $\{0,1\}$
+          </p>
+
+          <p>
+            The determinant of this substituted matrix is $\pm 1$, making it
+            invertible. Its successive powers are:
           </p>
 
           <p class="latexEqnPara">
             \[
             S_{\text{sub}}^2 =
             \begin{bmatrix}
-            -3 & 2 & 0 & -2 & 4 \\
-            4 & -4 & 3 & -1 & -1 \\
-            -2 & 3 & -4 & 3 & -1 \\
-            0 & -1 & 3 & -4 & 3 \\
+            -3 & 2 & 0 & -2 & 4\\
+            4 & -4 & 3 & -1 & -1\\
+            -2 & 3 & -4 & 3 & -1\\
+            0 & -1 & 3 & -4 & 3\\
             2 & -1 & -1 & 3 & -4
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{0,1,2,3,4\}$
           </p>
 
           <p class="latexEqnPara">
             \[
             S_{\text{sub}}^3 =
             \begin{bmatrix}
-            -7 & 9 & -11 & 9 & -3 \\
-            -3 & -1 & 8 & -12 & 12 \\
-            9 & -6 & -1 & 8 & -12 \\
-            -11 & 10 & -6 & -1 & 8 \\
+            -7 & 9 & -11 & 9 & -3\\
+            -3 & -1 & 8 & -12 & 12\\
+            9 & -6 & -1 & 8 & -12\\
+            -11 & 10 & -6 & -1 & 8\\
             9 & -10 & 10 & -6 & -1
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{1,3,6,7,8,9,10,11,12\}$
           </p>
 
           <p class="latexEqnPara">
             \[
             S_{\text{sub}}^4 =
             \begin{bmatrix}
-            25 & -16 & -4 & 24 & -36 \\
-            -36 & 35 & -26 & 6 & 18 \\
-            24 & -30 & 35 & -26 & 6 \\
-            -4 & 14 & -30 & 35 & -26 \\
+            25 & -16 & -4 & 24 & -36\\
+            -36 & 35 & -26 & 6 & 18\\
+            24 & -30 & 35 & -26 & 6\\
+            -4 & 14 & -30 & 35 & -26\\
             -16 & 6 & 14 & -30 & 35
             \end{bmatrix}
             \]
-            <br />
-            Absolute values of entries: $\{4,6,14,16,18,24,25,26,30,35,36\}$
           </p>
 
-          <p><b>NEWS Numbers (odd $n=5$, with substitution):</b>
-            $\{0,1,2,3,4,5,6,7,8,9,10,11,12,14,16,18,24,25,26,30,35,36\}$</p>
+          <p>
+            The distinct absolute values observed at each power are:
+          </p>
 
-          <p><b>Remarks:</b></p>
           <ul>
-            <li>Even $n$ (example $n=4$) gives invertible skew-symmetric South matrices with $\det=\pm1$, producing
-              Pell-type approximants to $\sqrt{2}$ from the NEWS number pairs (e.g. $(3,2),(5,3),(17,12)$). </li>
-            <li>Odd $n$ without substitution has $\det(S)=0$ (no inverse). The <strong><i>Reconstruction
-                  vector</i></strong>
-              $[1,-1,1,\dots, -1, 1]$ can replace a row/column to give $\det=\pm1$, restoring invertibility. </li>
-            <li>NEWS Numbers arise as absolute values across iterates $S, S^2, S^3, \dots$. With substitution,
-              richer sequences appear (e.g. including $6,10,12,14,18,26,30,35$). </li>
+            <li>$S_{\text{sub}}$: {0, 1}</li>
+            <li>$S_{\text{sub}}^2$: {0, 1, 2, 3, 4}</li>
+            <li>$S_{\text{sub}}^3$: {1, 3, 6, 7, 8, 9, 10, 11, 12}</li>
+            <li>$S_{\text{sub}}^4$: {4, 6, 14, 16, 18, 24, 25, 26, 30, 35, 36}</li>
           </ul>
-        </details>
-      </section>
 
-      <section class="section">
-        <details>
-          <summary>
-            <h2>Strength of South Algorithm</h2>
-          </summary>
+          <p>
+            Therefore, the NEWS Numbers observed across these powers are:
+          </p>
+
+          <p class="latexEqnPara">
+            \[
+            \boxed{
+            \begin{aligned}
+            \{&0,1,2,3,4,6,7,8,9,10,11,12,\\
+            &14,16,18,24,25,26,30,35,36\}
+            \end{aligned}
+            }
+            \]
+          </p>
+
+          <h3>4. Observations on the Evolution of Matrix Entries</h3>
+
+          <p>
+            The three examples reveal two related but distinct behaviours under
+            repeated matrix multiplication.
+          </p>
+
+          <p>
+            <strong>Growth and variation of entries:</strong> The initial matrices
+            are constructed from small integer values, but their successive powers
+            produce increasingly varied entries with larger absolute magnitudes.
+            This demonstrates that a matrix with simple initial entries can generate
+            a much wider range of integer values through iteration.
+          </p>
+
+          <p>
+            <strong>Disappearance of zero entries:</strong> A further observation
+            arises from the odd-dimensional substituted South matrix. Its initial
+            matrix contains zero entries, and its second power still contains zero
+            entries. However, the third power contains no zero entries, and the
+            fourth power also remains free of zero entries.
+          </p>
+
+          <p>
+            In this particular example, the progression can be summarised as:
+          </p>
+
+          <ul>
+            <li>$S_{\text{sub}}$: zero entries are present.</li>
+            <li>$S_{\text{sub}}^2$: zero entries are still present.</li>
+            <li>$S_{\text{sub}}^3$: no zero entries are present.</li>
+            <li>$S_{\text{sub}}^4$: no zero entries are present.</li>
+          </ul>
+
+          <p>
+            This suggests that repeated multiplication can change not only the
+            magnitudes of matrix entries but also the distribution of zero and
+            non-zero entries. In the substituted example, the zero entries disappear
+            by the third power.
+          </p>
+
+          <p>
+            These observations are based on the matrices and powers examined here.
+            Whether zero entries always disappear after a predictable number of
+            iterations, particularly for other odd dimensions and reconstruction
+            substitutions, remains a question for further mathematical investigation.
+          </p>
+
+          <p>
+            Overall, the examples illustrate how the South matrix representation
+            evolves under iteration. The initial matrix may have a simple structure,
+            but its powers can exhibit substantially different numerical
+            characteristics. This behaviour provides a useful basis for further
+            investigation of the algebraic properties of iterated South matrices.
+          </p>
         </details>
       </section>
 
@@ -1487,28 +1897,52 @@
           <summary>
             <h2>Applications of South Diffusion</h2>
           </summary>
-          <p>Below are some applications of South diffusion</p>
+
+          <p>
+            South diffusion has applications in modular transformations, sequence
+            processing, key expansion and mathematical research. Some of these
+            applications are explored through the NEWS Cipher and the broader
+            NEWS framework.
+          </p>
 
           <section class="section">
             <details open>
               <summary>
                 <h3>Format-Preserving Encryption (FPE): NEWS Cipher</h3>
               </summary>
+
               <p>
-                South diffusion provides strong avalanche while preserving the input alphabet,
-                making it suitable for <strong>Format-Preserving Encryption (FPE)</strong>.
-                In the <a href="https://palestineguards.w3spaces.com"><strong>NEWS Cipher</strong></a>,
-                ciphertext retains the same character set and length as plaintext
-                while destroying frequency patterns.
+                South diffusion provides a mathematical basis for format-preserving
+                transformations by operating within a selected modular domain.
+                In the
+                <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank">
+                  <strong>NEWS Cipher</strong>
+                </a>,
+                alphabetic and numerical inputs can be transformed within their
+                respective modular domains, such as mod 26 for English letters
+                and mod 10 for digits.
               </p>
+
               <p>
-                This property comes from <strong>Format-Preserving Diffusion (FPD)</strong>,
-                where South diffusion spreads input influence without changing its format.
-                FPD ensures that each transformation remains within the same domain
-                (letters stay letters, digits stay digits), and it is this mechanism that
-                allows secure <strong>FPE</strong> to be achieved.
-                Thus, FPE and FPD are fundamentally intertwined: FPD provides the diffusion layer
-                that makes format-preserving encryption possible.
+                This allows the transformation to preserve the input's character
+                set and length, provided the encryption process operates within
+                the corresponding domain. For example, alphabetic characters
+                remain alphabetic, while numerical digits remain numerical.
+              </p>
+
+              <p>
+                The determinant property of suitable NEWS matrices provides
+                mathematical reversibility under the selected modulus.
+                In particular, when a NEWS matrix has determinant
+                <strong>+1 or -1</strong>, its transformation is invertible
+                modulo every positive modulus.
+              </p>
+
+              <p>
+                These properties make NEWS a potential foundation for
+                format-preserving encryption constructions. However, preserving
+                the input format and ensuring mathematical reversibility do not,
+                by themselves, establish the security of a complete FPE scheme.
               </p>
             </details>
           </section>
@@ -1518,21 +1952,33 @@
               <summary>
                 <h3>Stream Cipher-Like Encryption</h3>
               </summary>
+
               <p>
-                The <b>Alpha implementation</b> of the
-                <a href="https://palestineguards.w3spaces.com"><b>NEWS Cipher</b></a>
-                generates a <i>non-periodic Expanded key</i> from a short seed, expanding it
-                deterministically to match the exact length of the plaintext.
-                This ensures that the key is only reused when encrypting plaintexts of <em>equal length</em>,
-                avoiding the cyclic repetition characteristic of classical polyalphabetic ciphers.
+                The <strong>Alpha implementation</strong> of the
+                <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank">
+                  <strong>NEWS Cipher</strong>
+                </a>
+                uses NEWS-based key expansion to produce a
+                <em>non-repeating Expanded key</em> from a shorter Vigenère
+                key seed. The expansion is performed deterministically to
+                produce a key sequence matching the required plaintext length.
               </p>
+
               <p>
-                This approach is <i>stream cipher-like</i>: encryption proceeds symbol by symbol,
-                much like the <b>Vernam cipher</b>.
-                However, unlike the <b>one-time pad</b> (where the key is truly random, as long as the message,
-                and never reused), the Expanded key is generated algorithmically from a shorter seed.
-                This makes Alpha practical for real systems, while still resisting the weaknesses
-                of cyclic-key ciphers.
+                This approach is <em>stream cipher-like</em> because the
+                resulting key sequence can be applied symbol by symbol,
+                rather than relying on a fixed-length repeating key.
+                It differs from the traditional Vernam cipher and the
+                one-time pad, where the key is independently generated,
+                truly random, at least as long as the message, and never reused.
+              </p>
+
+              <p>
+                In the NEWS approach, the Expanded key is generated
+                algorithmically from a shorter secret. This provides an
+                alternative to direct cyclic Vigenère key repetition,
+                although the security of the resulting construction requires
+                separate cryptographic evaluation.
               </p>
             </details>
           </section>
@@ -1542,126 +1988,40 @@
               <summary>
                 <h3>Blockless Diffusion</h3>
               </summary>
-              <p>
-                Unlike traditional block-based designs, South diffusion applies to entire sequences at once.
-                This <i>blockless diffusion</i> avoids padding overhead and ensures that every symbol in the input
-                influences every output position.
-              </p>
-              <p>
-                The <a href="https://palestineguards.w3spaces.com"><b>NEWS Cipher</b></a> implements this blockless
-                approach
-                specifically in its <b>Beta</b> and <b>Gamma</b> variants.
-                These designs leverage South and the other NEWS functions to achieve full-sequence diffusion without the
-                limitations of block partitioning.
-                Because diffusion is applied globally rather than locally, inputs evolve into
-                <strong>orbit cycles</strong> under iteration, a property that would be lost in block-based designs.
-              </p>
-            </details>
-          </section>
-
-          <section class="section">
-            <details open>
-              <summary>
-                <h3>Multi-Modular Diffusion</h3>
-              </summary>
-              <p>
-                South diffusion generalizes naturally across different modular bases
-                (e.g., mod 26 for letters, mod 10 for digits).
-                This enables <strong>multi-modular diffusion</strong>, where the same plaintext
-                can be securely transformed under multiple moduli, adapting to mixed-alphabet
-                systems such as alphanumeric codes or symbolic strings.
-              </p>
-
-              <p>Example: for the plaintext</p>
-              <p class="latexEqnPara">000000000000000000000001</p>
-
-              <p>Diffusion under different modular groups produces:</p>
-
-              <style>
-                .io-grid {
-                  display: grid;
-                  grid-template-columns: 80px auto;
-                  font-family: monospace;
-                  gap: 0.5em 1em;
-                  margin: 0.5em 0 1.5em 0;
-                  background: #f8f9fa;
-                  padding: 0.8em;
-                  border-radius: 8px;
-                  border: 1px solid #ddd;
-                }
-
-                .io-grid div {
-                  white-space: pre;
-                }
-
-                .group-label {
-                  font-weight: bold;
-                  margin-top: 1em;
-                }
-              </style>
-
-              <div class="group-label">1. Group (mod 10, n = 24)</div>
-              <div class="io-grid">
-                <div>input:</div>
-                <div>0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1</div>
-                <div>output:</div>
-                <div>1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0</div>
-              </div>
-
-              <div class="group-label">2. Group (mod 100, n = 12)</div>
-              <div class="io-grid">
-                <div>input:</div>
-                <div>11,11,11,11,11,11,11,11,11,11,11,10</div>
-                <div>output:</div>
-                <div>20,98,76,54,32,10,88,66,44,22,00,79</div>
-              </div>
-
-              <div class="group-label">3. Group (mod 1000, n = 8)</div>
-              <div class="io-grid">
-                <div>input:</div>
-                <div>209,876,543,210,886,644,220,079</div>
-                <div>output:</div>
-                <div>458,373,954,201,105,575,711,412</div>
-              </div>
-
-              <div class="group-label">4. Group (mod 10000, n = 6)</div>
-              <div class="io-grid">
-                <div>input:</div>
-                <div>4583,7395,4201,1055,7571,1412</div>
-                <div>output:</div>
-                <div>1634,9656,8060,2804,4178,5195</div>
-              </div>
-
-              <div class="group-label">5. Group (mod 1000000, n = 4)</div>
-              <div class="io-grid">
-                <div>input:</div>
-                <div>163496,568060,280441,785195</div>
-                <div>output:</div>
-                <div>633696,902140,053639,988003</div>
-              </div>
-
-              <div class="group-label">6. Group (mod 1000000000000, n = 2)</div>
-              <div class="io-grid">
-                <div>input:</div>
-                <div>633696902140,053639988003</div>
-                <div>output:</div>
-                <div>053639988003,366303097860</div>
-              </div>
 
               <p>
-                Remarkably, the original plaintext had only a single non-zero digit,
-                yet diffusion spreads its effect across <em>all positions</em> in every group.
-                This demonstrates the <strong>avalanche effect</strong>: even the smallest change in input
-                influences the entire output.
-                Only factors of 24 that yield an even $n$ are used here to avoid Substitution Index substitution,
-                though substitution can also be applied if desired.
-                Furthermore, <strong>each modular group can itself be iterated</strong>, producing orbit cycles
-                within that modulus and extending the diffusion process even further.
+                Unlike conventional block-based designs, NEWS diffusion can
+                operate on an entire input sequence as one transformation,
+                rather than dividing the sequence into independent fixed-size
+                blocks. This approach is described as
+                <strong>blockless diffusion</strong>.
               </p>
 
               <p>
-                The output at each step (group) can be independently verified using the
-                <a href="../NEWS_solution/south_solution.html" target="_blank"><b>South Solution Solver</b></a>.
+                The
+                <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank">
+                  <strong>NEWS Cipher</strong>
+                </a>
+                implements this approach in its <strong>Beta</strong> and
+                <strong>Gamma</strong> variants. These variants apply NEWS
+                functions to the complete plaintext sequence, without
+                conventional block partitioning for the diffusion operation.
+              </p>
+
+              <p>
+                The absence of conventional block partitioning avoids the
+                need to introduce padding merely to complete fixed-size
+                diffusion blocks. The transformation dimension is instead
+                determined by the length of the sequence being processed.
+              </p>
+
+              <p>
+                Depending on the selected NEWS function and transformation
+                configuration, input values can influence multiple output
+                positions across the sequence. Furthermore, when an
+                invertible NEWS transformation is repeatedly applied over
+                a finite modular domain, the resulting states form
+                periodic orbits.
               </p>
             </details>
           </section>
@@ -1669,67 +2029,36 @@
           <section class="section">
             <details open>
               <summary>
-                <h3>Generation of Non-Periodic Keys: South Expanded key</h3>
+                <h3>South Key Expansion</h3>
               </summary>
-              <p>
-                In the <a href="https://palestineguards.w3spaces.com"><strong>NEWS Cipher</strong></a>,
-                a dedicated <a href="https://palestineguards.w3spaces.com/#key-generator">key generator</a> applies the
-                South function (or other NEWS functions) to expand a short secret (Vigenère key)
-                into a long, non-periodic pseudorandom key called the <em>Expanded key</em> which matches the plaintext
-                length.
-                This key resists repetition, avoids classical periodic weaknesses,
-                and ensures strong diffusion across the entire ciphertext.
-              </p>
-            </details>
-          </section>
 
-          <section class="section">
-            <details>
-              <summary>
-                <h3>Pseudorandom String Generation</h3>
-              </summary>
               <p>
-                Iterating South diffusion produces highly mixed, non-repeating strings.
-                Such sequences act as pseudorandom outputs useful in stream ciphers, key expansion,
-                random tokens, or one-time pads.
+                In the
+                <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank">
+                  <strong>NEWS Cipher</strong>
+                </a>,
+                a dedicated
+                <a href="https://github.com/generalWassah/news-cipher-alphabets" target="_blank">
+                  key expansion implementation
+                </a>
+                uses the South function, or other NEWS functions, to expand
+                a short secret such as a Vigenère key into a longer
+                <em>Expanded key</em>.
               </p>
-            </details>
-          </section>
 
-          <section class="section">
-            <details>
-              <summary>
-                <h3>Hash Function Components</h3>
-              </summary>
               <p>
-                South diffusion spreads local changes across all positions, achieving strong avalanche.
-                Embedded in compression or hashing functions, it ensures robustness against differential
-                and statistical attacks.
+                The expansion is deterministic and can produce an Expanded
+                key matching the required target length. This makes the
+                approach applicable to different plaintext lengths without
+                requiring the original Vigenère key to be repeated directly
+                throughout the plaintext.
               </p>
-            </details>
-          </section>
 
-          <section class="section">
-            <details>
-              <summary>
-                <h3>Error Detection & Integrity Checking</h3>
-              </summary>
               <p>
-                A single-bit error or modification in the diffused text disrupts the avalanche balance,
-                preventing correct plaintext recovery.
-                This makes South diffusion inherently sensitive to tampering and suitable for integrity checking.
-              </p>
-              <p>
-                In the <a href="https://palestineguards.w3spaces.com"><b>NEWS Cipher</b></a>, both the
-                <b>Beta</b> and <b>Gamma</b> implementations are <i>blockless by design</i>.
-                As a result, even the smallest alteration in the ciphertext propagates globally.
-                The plaintext cannot be correctly recovered if any error or modification is introduced,
-                ensuring that unauthorized changes never go unnoticed.
-              </p>
-              <p>
-                Importantly, this integrity protection comes <i>for free</i> from the
-                <strong>avalanche effect</strong> — it is a built-in property of the diffusion process,
-                not an added feature.
+                Since NEWS functions are not restricted to a predetermined
+                vector dimension, the expansion process can accommodate
+                different target lengths, subject to the computational
+                and implementation limits of the system.
               </p>
             </details>
           </section>
@@ -1739,14 +2068,449 @@
               <summary>
                 <h3>Mathematical Research</h3>
               </summary>
+
               <p>
-                South diffusion links directly to homogeneous linear Diophantine equations
-                and modular dynamics.
-                Iteration of the South matrix produces sequences connected to Pell-type relations,
-                square-root approximations, and Lucas-type numbers.
-                Moreover, powers of the South matrix generate fixed families of matrices
-                with guaranteed determinant $\pm 1$, opening further avenues in algebraic
-                and number-theoretic research.
+                South diffusion links directly to homogeneous linear
+                Diophantine equations and modular transformations.
+                Its mathematical foundation provides a connection between
+                integer matrix operations, modular arithmetic and
+                reversible transformations.
+              </p>
+
+              <p>
+                Repeated matrix multiplication also produces interesting
+                numerical patterns. As observed in iterated NEWS matrices,
+                initially simple integer entries can evolve into larger
+                and more varied values. Certain examples exhibit
+                Pell-type numerical relationships and connections
+                worth investigating further.
+              </p>
+
+              <p>
+                Furthermore, suitable NEWS matrices have determinant
+                +1 or -1, making their integer powers invertible and
+                preserving this determinant property under iteration.
+                These characteristics provide opportunities for further
+                research into matrix sequences, number theory,
+                homogeneous linear Diophantine equations and
+                modular dynamics.
+              </p>
+            </details>
+          </section>
+
+        </details>
+      </section>
+
+
+      <section class="section">
+        <details>
+          <summary>
+            <h2>Multi-Modular Diffusion</h2>
+          </summary>
+
+          <p>
+            Multi-Modular Diffusion is an approach in which successive
+            NEWS transformations are applied under different modular
+            configurations and vector dimensions. Rather than processing
+            each modular group independently, the output of one stage
+            becomes the input to the next stage.
+          </p>
+
+          <p>
+            The mathematical foundation of this approach lies in the
+            determinant property of suitable NEWS matrices. A suitable
+            NEWS matrix whose determinant is +1 or -1 is invertible
+            modulo every positive modulus. Although the matrix form
+            establishes this mathematical property, the NEWS
+            implementation employs the compact recurrence form to
+            perform the corresponding transformations.
+          </p>
+
+          <p>
+            This implementation avoids the computational expense of
+            explicitly constructing and multiplying dense matrices.
+            Instead, the compact recurrence computes the corresponding
+            structured transformation directly and more efficiently,
+            while retaining the mathematical properties established
+            by its equivalent matrix representation.
+          </p>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Mathematical Foundation</h3>
+              </summary>
+
+              <p>
+                Consider a sequence of NEWS transformations represented
+                mathematically by:
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                Z_1=S_1Z_0\pmod{m_1}
+                \]
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                Z_2=S_2Z_1\pmod{m_2}
+                \]
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                Z_3=S_3Z_2\pmod{m_3}
+                \]
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                \vdots
+                \]
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                Z_r=S_rZ_{r-1}\pmod{m_r}
+                \]
+              </p>
+
+              <p>
+                The equations above describe the mathematical
+                representation of the successive transformations.
+                In the actual NEWS implementation, each transformation
+                is evaluated using its corresponding compact recurrence
+                rather than explicit matrix construction and
+                multiplication.
+              </p>
+
+              <p>
+                Here:
+              </p>
+
+              <ul>
+                <li>
+                  $Z_0$ represents the initial input vector.
+                </li>
+                <li>
+                  $Z_i$ represents the output vector at stage $i$.
+                </li>
+                <li>
+                  $S_i$ represents the South matrix mathematically
+                  associated with the transformation at stage $i$.
+                </li>
+                <li>
+                  $n_i$ represents the dimension of $S_i$, which can
+                  differ from the dimensions used at other stages.
+                </li>
+                <li>
+                  $m_i$ represents the modulus used at stage $i$.
+                </li>
+              </ul>
+
+              <p>
+                Each South transformation operates on a vector whose
+                dimension matches its corresponding matrix dimension.
+                Therefore, when successive stages use different
+                dimensions, the preceding output must first be
+                re-expressed into the component grouping required
+                by the next stage.
+              </p>
+
+              <p>
+                The determinant property provides the mathematical
+                foundation for the reversibility of each transformation.
+                If:
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                \det(S_i)=\pm1,
+                \]
+              </p>
+
+              <p>
+                then:
+              </p>
+
+              <p class="latexEqnPara">
+                \[
+                \gcd(\det(S_i),m_i)=1.
+                \]
+              </p>
+
+              <p>
+                Consequently, $S_i$ is invertible modulo $m_i$.
+                This means that each transformation can be reversed
+                under its corresponding modular configuration.
+              </p>
+
+              <p>
+                Since the output of each stage becomes the input to
+                the next, the complete sequence can be reversed by
+                applying the inverse transformations in the opposite
+                order, provided that the re-expression operations
+                between stages also preserve all information and
+                are reversible.
+              </p>
+
+              <p>
+                The compact recurrence form is particularly useful
+                for this process because it evaluates the structured
+                NEWS transformation without requiring explicit
+                construction or multiplication of its corresponding
+                dense matrix. For a transformation of dimension $n$,
+                the recurrence can be evaluated in $O(n)$ operations.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details open>
+              <summary>
+                <h3>Sequential Multi-Modular Diffusion Example</h3>
+              </summary>
+
+              <p>
+                The following example illustrates successive South
+                diffusion transformations under different modular
+                configurations and vector dimensions.
+              </p>
+
+              <p>
+                The initial plaintext is a 24-digit numerical sequence
+                containing only one non-zero digit:
+              </p>
+
+              <p class="latexEqnPara">
+                000000000000000000000001
+              </p>
+
+              <p>
+                The sequence is first processed using a 24-dimensional
+                South transformation under mod 10. The resulting output
+                is then re-expressed into groups of two digits and used
+                as the input to the next stage. This process continues
+                through the subsequent modular configurations.
+              </p>
+
+              <style>
+                .io-grid {
+                  display: grid;
+                  grid-template-columns: 90px minmax(0, 1fr);
+                  font-family: monospace;
+                  gap: 0.5em 1em;
+                  margin: 0.5em 0 1.5em 0;
+                  background: #f8f9fa;
+                  padding: 0.8em;
+                  border-radius: 8px;
+                  border: 1px solid #ddd;
+                  overflow-wrap: anywhere;
+                }
+
+                .io-grid div {
+                  white-space: pre-wrap;
+                  overflow-wrap: anywhere;
+                }
+
+                .group-label {
+                  font-weight: bold;
+                  margin-top: 1.5em;
+                }
+
+                .stage-note {
+                  margin: 0.4em 0 0.8em 0;
+                  font-size: 0.95em;
+                }
+              </style>
+
+              <div class="group-label">
+                Stage 1: South Diffusion (mod 10, n = 24)
+              </div>
+
+              <p class="stage-note">
+                Initial plaintext is the input to the first transformation.
+              </p>
+
+              <div class="io-grid">
+                <div>Input:</div>
+                <div>0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1</div>
+                <div>Output:</div>
+                <div>9,1,9,1,9,1,9,1,9,1,9,1,9,1,9,1,9,1,9,1,9,1,9,0</div>
+              </div>
+
+              <div class="group-label">
+                Stage 2: South Diffusion (mod 100, n = 12)
+              </div>
+
+              <p class="stage-note">
+                The output of Stage 1 is re-expressed as twelve
+                two-digit components and becomes the input to Stage 2.
+              </p>
+
+              <div class="io-grid">
+                <div>Input:</div>
+                <div>91,91,91,91,91,91,91,91,91,91,91,90</div>
+                <div>Output:</div>
+                <div>10,90,10,90,10,90,10,90,10,90,10,91</div>
+              </div>
+
+              <div class="group-label">
+                Stage 3: South Diffusion (mod 1000, n = 8)
+              </div>
+
+              <p class="stage-note">
+                The output of Stage 2 is concatenated and re-expressed
+                as eight three-digit components for Stage 3.
+              </p>
+
+              <div class="io-grid">
+                <div>Input:</div>
+                <div>109,010,901,090,109,010,901,091</div>
+                <div>Output:</div>
+                <div>710,389,720,091,890,209,900,910</div>
+              </div>
+
+              <div class="group-label">
+                Stage 4: South Diffusion (mod 10000, n = 6)
+              </div>
+
+              <p class="stage-note">
+                The output of Stage 3 becomes the input to Stage 4
+                after re-expression into six four-digit components.
+              </p>
+
+              <div class="io-grid">
+                <div>Input:</div>
+                <div>7103,8972,0091,8902,0990,0910</div>
+                <div>Output:</div>
+                <div>2297,5834,3047,8142,9770,0310</div>
+              </div>
+
+              <div class="group-label">
+                Stage 5: South Diffusion (mod 1000000, n = 4)
+              </div>
+
+              <p class="stage-note">
+                The output of Stage 4 becomes the input to Stage 5
+                after re-expression into four six-digit components.
+              </p>
+
+              <div class="io-grid">
+                <div>Input:</div>
+                <div>229758,343047,814297,700310</div>
+                <div>Output:</div>
+                <div>770940,115771,412979,701008</div>
+              </div>
+
+              <div class="group-label">
+                Stage 6: South Diffusion (mod 1000000000000, n = 2)
+              </div>
+
+              <p class="stage-note">
+                The output of Stage 5 becomes the input to the final
+                transformation after re-expression into two
+                twelve-digit components.
+              </p>
+
+              <div class="io-grid">
+                <div>Input:</div>
+                <div>770940115771,412979701008</div>
+                <div>Output:</div>
+                <div>587020298992,770940115771</div>
+              </div>
+
+              <p>
+                The example demonstrates how a single numerical
+                representation can pass through successive NEWS
+                transformations while the modular base and vector
+                dimension change at each stage.
+              </p>
+
+              <p>
+                An important feature of this arrangement is that the
+                stages are not independent. Each stage operates on
+                the result of the preceding transformation. The
+                successive re-expression of the output establishes
+                the connection between the different modular
+                configurations.
+              </p>
+
+              <p>
+                The example uses even vector dimensions throughout:
+                24, 12, 8, 6, 4 and 2. Therefore, the basic
+                even-dimensional South matrix construction is used
+                without requiring odd-dimensional reconstruction
+                vector substitution.
+              </p>
+
+              <p>
+                Each stage can be independently verified using the
+                <a href="../NEWS_solution/south_solution.html" target="_blank">
+                  <strong>South Solution Solver</strong>
+                </a>.
+              </p>
+            </details>
+          </section>
+
+          <section class="section">
+            <details>
+              <summary>
+                <h3>Significance of Multi-Modular Diffusion</h3>
+              </summary>
+
+              <p>
+                Multi-Modular Diffusion demonstrates how the NEWS
+                framework can move across different modular bases
+                and vector dimensions within a single sequential
+                transformation process.
+              </p>
+
+              <p>
+                Its mathematical foundation is the determinant
+                property of suitable NEWS matrices, which guarantees
+                modular invertibility for each selected positive
+                modulus. This provides the possibility of reversing
+                each transformation and, where the intermediate
+                representation changes are also reversible,
+                reconstructing the original input from the final output.
+              </p>
+
+              <p>
+                The approach combines three important features:
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Modular flexibility:</strong>
+                  successive transformations can operate under
+                  different modular bases.
+                </li>
+                <li>
+                  <strong>Dimensional flexibility:</strong>
+                  different stages can use NEWS matrices of
+                  distinct dimensions.
+                </li>
+                <li>
+                  <strong>Computational efficiency:</strong>
+                  the compact recurrence form performs the
+                  transformations without requiring explicit
+                  construction and multiplication of matrices.
+                </li>
+                <li>
+                  <strong>Sequential reversibility:</strong>
+                  each transformation can be reversed in the
+                  opposite order, provided that the complete
+                  representation process preserves information.
+                </li>
+              </ul>
+
+              <p>
+                These properties establish Multi-Modular Diffusion
+                as a distinct application of the NEWS mathematical
+                framework, extending beyond the use of a single
+                modular configuration.
               </p>
             </details>
           </section>
@@ -1759,83 +2523,320 @@
           <summary>
             <h2>Definition of Terms</h2>
           </summary>
+
           <dl>
-            <dt><b>South diffusion</b></dt>
-            <dd>A diffusion algorithm in the NEWS Cipher, defined by a recursive relation or equivalent
-              skew-symmetric matrix. It ensures each output depends on nearly all input elements, achieving Shannon’s
-              diffusion property.</dd>
+            <dt><b>NEWS framework</b></dt>
+            <dd>
+              A mathematical framework derived from homogeneous linear Diophantine
+              equations (HLDEs), comprising four related transformations: North,
+              East, West, and South. The framework has both compact recurrence and
+              matrix representations and supports modular transformations in
+              different dimensions.
+            </dd>
 
             <dt><b>NEWS functions</b></dt>
-            <dd>The four diffusion transformations of the NEWS Cipher: South, East, West, and South. Each has a
-              compact recursive definition and specific collision conditions for odd-length inputs.</dd>
+            <dd>
+              The four transformations of the NEWS framework: North, East, West,
+              and South. Each function has a compact recurrence definition and a
+              corresponding matrix representation. Their algebraic properties,
+              including invertibility and collision behaviour, depend on the
+              particular function and matrix construction.
+            </dd>
 
-            <dt><b>NEWS Cipher</b></dt>
-            <dd>A cipher designed as an enhancement of the Vigenère cipher. It has three main implementations (Alpha,
-              Beta, Gamma) combining stream-like key expansion with blockless global diffusion based on skew-symmetric
-              matrices.</dd>
+            <dt><b>North diffusion</b></dt>
+            <dd>
+              A transformation derived from a homogeneous linear Diophantine
+              equation and represented by a compact recurrence or an equivalent
+              North matrix. It operates on an input sequence to produce an output
+              sequence, with its modular reversibility determined by the
+              properties of the corresponding transformation.
+            </dd>
 
-            <dt><b>Alpha implementation</b></dt>
-            <dd>The stream cipher-like version of the NEWS Cipher. It generates a non-periodic key equal in length
-              to the plaintext, avoiding cyclic reuse, similar to a one-time pad but deterministic.</dd>
+            <dt><b>East diffusion</b></dt>
+            <dd>
+              The NEWS transformation related to North through a change of
+              orientation and sign. It has its own compact recurrence and matrix
+              representation and participates in the inverse relationships
+              among the NEWS functions.
+            </dd>
 
-            <dt><b>Beta implementation</b></dt>
-            <dd>A blockless diffusion scheme where plaintext is diffused using skew-symmetric matrices. Unlike block
-              ciphers, the entire plaintext is transformed globally without partitioning.</dd>
+            <dt><b>West diffusion</b></dt>
+            <dd>
+              One of the four NEWS transformations, defined through its own
+              recurrence and structured matrix. Its matrix construction has
+              specific symmetry and inverse relationships with other NEWS
+              matrices.
+            </dd>
 
-            <dt><b>Gamma implementation</b></dt>
-            <dd>The combined version where both plaintext and key undergo diffusion. It extends Alpha and Beta
-              simultaneously, producing ciphertext with stronger avalanche properties.</dd>
+            <dt><b>South diffusion</b></dt>
+            <dd>
+              One of the four NEWS transformations. In even dimensions, the
+              South matrix is mathematically equivalent to the inverse of the
+              corresponding North matrix. The relationship is part of the
+              algebraic structure of the NEWS functions.
+            </dd>
 
-            <dt><b>NEWS Numbers</b></dt>
-            <dd>The absolute values of integers that appear in iterates of diffusion matrices (e.g., $M, M^2, \dots$).
-              They reveal Pell-type relationships and unique number sets associated with a given matrix dimension.</dd>
+            <dt><b>Compact recurrence form</b></dt>
+            <dd>
+              The representation of a NEWS transformation through a sequence
+              of recurrence relations. It provides an alternative to explicitly
+              constructing and multiplying the corresponding matrix and can
+              reduce the computational work per iteration.
+            </dd>
+
+            <dt><b>Matrix form</b></dt>
+            <dd>
+              The representation of a NEWS transformation using a structured
+              square matrix. Applying the transformation corresponds to matrix
+              multiplication, while repeated application can be represented
+              through successive matrix powers.
+            </dd>
+
+            <dt><b>Homogeneous Linear Diophantine Equation (HLDE)</b></dt>
+            <dd>
+              A linear equation in integer variables whose right-hand side is
+              zero. A general form is
+              $A_1z_1+A_2z_2+\cdots+A_nz_n=0$, where the coefficients and
+              unknowns are integers. HLDEs provide the mathematical foundation
+              from which the NEWS functions are derived.
+            </dd>
+
+            <dt><b>Reconstruction sum</b></dt>
+            <dd>
+              The initial term $z_0$ in a NEWS compact recurrence, defined
+              from the input coefficients. For the North function, for example,
+              $z_0=\sum_{k=1}^{n}(-)^{k+1} A_k$. It is used in the recurrence to
+              generate the output components.
+            </dd>
 
             <dt><b>Reconstruction vector</b></dt>
-            <dd>The vector $[1,-1,1,-1,\dots,1]$ used to substitute a row or column in odd-dimensional skew-symmetric
-              matrices. Its substitution ensures a determinant of $\pm 1$, restoring invertibility modulo $N$.</dd>
+            <dd>
+              A vector used in constructing suitable odd-dimensional NEWS
+              matrices through row substitution or column substitution. The
+              vector depends on the NEWS function and the particular
+              construction. Appropriate substitutions can produce matrices
+              with determinant $+1$ or $-1$, thereby restoring
+              invertibility.
+            </dd>
 
             <dt><b>Substitution Index</b></dt>
-            <dd>The position in the output where the Reconstruction sum $x_0$ is inserted to maintain reversibility in
-              odd-length diffusions.</dd>
+            <dd>
+              The designated position associated with the reconstruction sum
+              in an odd-dimensional NEWS transformation. It identifies where
+              the reconstruction value is incorporated into the output
+              arrangement when the corresponding substitution construction
+              is used.
+            </dd>
 
-            <dt><b>Orbit cycles</b></dt>
-            <dd>The finite cycles obtained by iterating a diffusion function (e.g., South) on an input. For even
-              lengths, orbits always return to the original input after a finite number of steps; for odd lengths,
-              substitution may be required.</dd>
+            <dt><b>Modular transformation</b></dt>
+            <dd>
+              A transformation whose input and output values are interpreted
+              within a specified modulus. For a positive modulus $m$, the
+              resulting values belong to the residue classes modulo $m$.
+              NEWS functions can be configured to operate under different
+              modular bases.
+            </dd>
+
+            <dt><b>Modular reversibility</b></dt>
+            <dd>
+              The ability to recover an original input uniquely from its
+              transformed output under a specified modulus. For an integer
+              matrix, determinant $+1$ or $-1$ guarantees an integer
+              inverse and consequently an invertible transformation modulo
+              every positive modulus.
+            </dd>
+
+            <dt><b>Alpha implementation</b></dt>
+            <dd>
+              A NEWS Cipher implementation that uses NEWS functions for
+              deterministic key expansion. A Vigenère key serves as the
+              initial seed, from which an expanded key is generated to match
+              the required plaintext length. Alpha performs key expansion
+              without applying the Beta plaintext diffusion operation.
+            </dd>
+
+            <dt><b>Beta implementation</b></dt>
+            <dd>
+              A NEWS Cipher implementation that applies NEWS diffusion to
+              the entire plaintext sequence rather than dividing it into
+              conventional fixed-size blocks. It uses a repeating Vigenère
+              key alongside the plaintext diffusion process.
+            </dd>
+
+            <dt><b>Gamma implementation</b></dt>
+            <dd>
+              The combined NEWS Cipher implementation that incorporates
+              the key expansion approach of Alpha and the plaintext
+              diffusion approach of Beta.
+            </dd>
+
+            <dt><b>NEWS Cipher</b></dt>
+            <dd>
+              An encryption design that extends the classical Vigenère
+              approach through three implementations: Alpha, Beta, and
+              Gamma. It incorporates NEWS-based key expansion and plaintext
+              diffusion, with transformations operating within their
+              respective modular domains.
+            </dd>
+
+            <dt><b>Key expansion</b></dt>
+            <dd>
+              The deterministic generation of a longer key sequence from
+              an initial secret or seed. In the NEWS Cipher, NEWS functions
+              are used to expand a Vigenère key to a required target length.
+            </dd>
+
+            <dt><b>Expanded key</b></dt>
+            <dd>
+              The longer key sequence generated from an initial Vigenère
+              key through NEWS-based key expansion. Its length is determined
+              by the required encryption operation. It is algorithmically
+              generated and should not be treated as equivalent to a
+              uniformly random one-time pad.
+            </dd>
 
             <dt><b>Blockless diffusion</b></dt>
-            <dd>A diffusion strategy where the entire input sequence is transformed as a whole, without breaking into
-              smaller blocks. This design avoids padding and ensures every symbol contributes globally to the output.
+            <dd>
+              A diffusion approach in which the complete input sequence is
+              transformed as a whole rather than partitioned into
+              conventional fixed-size blocks. In the NEWS Cipher, this
+              describes the plaintext diffusion approach used by Beta
+              and Gamma.
             </dd>
 
             <dt><b>Multi-modular diffusion</b></dt>
-            <dd>Applying South diffusion under different moduli (e.g., mod 10, mod 26, mod 1000). This enables
-              simultaneous secure transformation of mixed-alphabet inputs like alphanumeric or symbolic data.</dd>
+            <dd>
+              The application of NEWS transformations under different
+              modular bases and component group sizes. It allows numerical
+              sequences to be re-expressed and transformed using different
+              modular configurations, including configurations suitable
+              for mixed-alphabet and numerical data.
+            </dd>
 
-            <dt><b>Stream cipher-like encryption</b></dt>
-            <dd>An encryption mode in the NEWS Cipher (Alpha) where a non-periodic, non-cyclic key equal in length
-              to the plaintext is generated. Unlike the Vernam cipher’s one-time pad, the key may be reused only for
-              plaintexts of the same length.</dd>
+            <dt><b>Orbit cycle</b></dt>
+            <dd>
+              A repeating sequence of states produced by repeatedly
+              applying a transformation over a finite domain. For a
+              deterministic transformation, an orbit eventually enters
+              a cycle. If the transformation is bijective, every state
+              belongs to a cycle and eventually returns to its starting
+              state.
+            </dd>
 
-            <dt><b>Pell-type relations</b></dt>
-            <dd>Integer solutions of the form $x^2 - dy^2 = \pm 1$ that arise from entries of diffusion matrix powers.
-              They approximate square roots (e.g., $\sqrt{d}$) through convergents.</dd>
+            <dt><b>NEWS Numbers</b></dt>
+            <dd>
+              The distinct absolute values of integer entries appearing
+              in a NEWS matrix and its successive powers. These values
+              provide a basis for examining numerical patterns and
+              relationships arising from matrix iteration. Particular
+              examples may exhibit Pell-type or other number-theoretic
+              relationships.
+            </dd>
 
-            <dt><b>Avalanche effect</b></dt>
-            <dd>A cryptographic property where a small change in input (even a single bit) causes widespread changes
-              across the output, making patterns untraceable.</dd>
-
-            <dt><b>Skew-symmetric matrix</b></dt>
-            <dd>A square matrix $M$ satisfying $M^T = -M$. Even-dimensional skew-symmetric matrices have determinant
-              $+1$, while odd-dimensional ones have determinant $0$ unless modified.</dd>
-
-            <dt><b>Index of coincidence</b></dt>
-            <dd>A statistical measure of how likely it is that two randomly selected letters from text are the same.
-              Values close to $1/26$ (for English) indicate high randomness.</dd>
+            <dt><b>Iterated matrix</b></dt>
+            <dd>
+              A matrix obtained by repeatedly multiplying a square matrix
+              by itself. For a matrix $M$, its successive powers are
+              $M^2,M^3,\ldots,M^k$. In the NEWS framework, matrix
+              iteration provides a way to investigate the evolution of
+              matrix entries and their algebraic properties.
+            </dd>
 
             <dt><b>Collision condition</b></dt>
-            <dd>A relation (specific to each NEWS function) that allows recovery of a replaced variable in odd-length
-              diffusion by ensuring consistency of outputs.</dd>
+            <dd>
+              A mathematical condition describing when different input
+              coefficient vectors can produce the same output under a
+              transformation. In the NEWS framework, particular
+              collision conditions arise in certain odd-dimensional
+              constructions and help explain the need for suitable
+              reconstruction substitutions.
+            </dd>
+
+            <dt><b>Pell-type relation</b></dt>
+            <dd>
+              A Diophantine equation of the form
+              $x^2-dy^2=\pm1$, where $d$ is a positive integer that
+              is not a perfect square. Integer solutions are related
+              to rational approximations of $\sqrt d$. Some numerical
+              values arising from particular NEWS matrix powers may
+              exhibit such relationships.
+            </dd>
+
+            <dt><b>Skew-symmetric matrix</b></dt>
+            <dd>
+              A square matrix $M$ satisfying $M^T=-M$, where
+              $M^T$ denotes its transpose. Every odd-dimensional
+              skew-symmetric matrix has determinant zero. An
+              even-dimensional skew-symmetric matrix may be invertible,
+              but its determinant is not necessarily $+1$.
+            </dd>
+
+            <dt><b>Row substitution</b></dt>
+            <dd>
+              The replacement of a designated row in a matrix with a
+              reconstruction vector. In suitable odd-dimensional NEWS
+              constructions, this operation can produce an invertible
+              matrix with determinant $+1$ or $-1$.
+            </dd>
+
+            <dt><b>Column substitution</b></dt>
+            <dd>
+              The replacement of a designated column in a matrix with a
+              reconstruction vector. It is an alternative construction
+              used in suitable NEWS matrices to obtain the required
+              invertibility.
+            </dd>
+
+            <dt><b>Avalanche effect</b></dt>
+            <dd>
+              A cryptographic design property in which a small change
+              in an input produces substantial changes in the output.
+              It is commonly evaluated by measuring output differences
+              resulting from controlled input changes. It should be
+              established through analysis and testing rather than
+              assumed from the presence of diffusion alone.
+            </dd>
+
+            <dt><b>Index of coincidence</b></dt>
+            <dd>
+              A statistical measure of the likelihood that two
+              randomly selected characters from a text are identical.
+              It is used in classical cryptanalysis to examine
+              character-frequency distributions. For uniformly
+              distributed English alphabet characters, the expected
+              value is approximately $1/26$.
+            </dd>
+
+            <dt><b>Format-preserving transformation</b></dt>
+            <dd>
+              A transformation that retains the structure of an input
+              representation, such as its length and permitted
+              character set. For example, a transformation operating
+              over the alphabet modulo 26 can produce alphabetic
+              output of the same length. Format preservation alone
+              does not establish the security requirements of a
+              formal format-preserving encryption scheme.
+            </dd>
+
+            <dt><b>Stream cipher-like encryption</b></dt>
+            <dd>
+              An encryption approach in which a key sequence is
+              generated to correspond to the length of the plaintext
+              and applied during encryption. The Alpha implementation
+              has this characteristic through deterministic NEWS-based
+              key expansion. This resemblance does not, by itself,
+              establish the security properties of a conventional
+              stream cipher or one-time pad.
+            </dd>
+
+            <dt><b>Inverse NEWS function</b></dt>
+            <dd>
+              The operation that reverses a particular NEWS
+              transformation and recovers its original input. Its
+              existence is determined by the invertibility of the
+              corresponding transformation under the selected
+              modular configuration.
+            </dd>
           </dl>
         </details>
       </section>
@@ -2212,7 +3213,7 @@
     const dgtsLenEl = document.getElementById("dgtsLen");
     const ltrsInvEl = document.getElementById("ltrsInverse");
     const dgtsInvEl = document.getElementById("dgtsInverse");
-    const syncEl = document.getElementById("sync");
+    const inverseDispEl = document.getElementById("inverseDisp");
 
     // Labels
     const indexLabelL = document.getElementById("indexLabelL");
@@ -2240,81 +3241,39 @@
       dgtsLenEl.textContent = "digits length: " + digitsLen;
 
       // Reset some things before applying rules
-      syncEl.textContent = "";
-      syncEl.style.color = "";
-      ltrsInvEl.textContent = "";
-      dgtsInvEl.textContent = "";
+      inverseDispEl.textContent = "";
+      inverseDispEl.style.color = "";
 
-      // --- CASE 1: Both odd ---
-      if (lettersLen % 2 === 1 && digitsLen % 2 === 1) {
-        // Both lengths are odd → fully synchronized → GREEN
+      // ---- Letters ----
+      if (lettersLen > 0) {
         ltrsLenEl.style.color = "green";
-        dgtsLenEl.style.color = "green";
-        syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/inverse_south_diffusion.html">InverseSouth</a>';
-
-        // --- CASE 2: Both even (non-zero) ---
-      } else if (lettersLen > 0 && lettersLen % 2 === 0 && digitsLen > 0 && digitsLen % 2 === 0) {
-        // Both lengths are even and not zero → synchronized → GREEN
-        ltrsLenEl.style.color = "green";
-        dgtsLenEl.style.color = "green";
-        syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/north_diffusion.html">InverseSouth</a>';
-
-        // --- CASE 3: One odd, one even ---
-      } else if (
-        (lettersLen % 2 === 1 && digitsLen % 2 === 0 && digitsLen !== 0) ||
-        (lettersLen % 2 === 0 && lettersLen !== 0 && digitsLen % 2 === 1)
-      ) {
-        // Mismatch → NOT synchronized → RED warning
-        ltrsLenEl.style.color = "red";
-        dgtsLenEl.style.color = "red";
-        syncEl.style.color = "red";
-        syncEl.textContent = "Inverse Not SYNCHRONIZED: add a letter or digit";
-
-        // --- CASE 4: Handle letters/digits separately ---
+        inverseDispEl.innerHTML = 'Inverse: <a class="onlyOdd" href="../NEWS_diffusion/inverse_south_diffusion.html">InverseSouth</a>';
+        inverseDispEl.style.color = "green";
       } else {
-        // ---- Letters ----
-        if (lettersLen % 2 === 1) {
-          // Odd number of letters → InverseInverseSouth
-          ltrsLenEl.style.color = "green";
-          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="onlyOdd" href="../NEWS_diffusion/inverse_south_diffusion.html">InverseSouth</a>';
-          ltrsInvEl.style.color = "green";
-        } else if (lettersLen % 2 === 0 && lettersLen !== 0) {
-          // Even number of letters (not zero) → South
-          ltrsLenEl.style.color = "green";
-          ltrsInvEl.innerHTML = 'Letters Inverse: <a class="syncInvLink" href="../NEWS_diffusion/north_diffusion.html">InverseSouth</a>';
-          ltrsInvEl.style.color = "green";
-        } else {
-          // No letters
-          ltrsLenEl.style.color = "";
-        }
+        // No letters
+        inverseDispEl.style.color = "";
+        ltrsLenEl.style.color = "";
+      }
 
-        // ---- Digits ----
-        if (digitsLen % 2 === 1) {
-          // Odd number of digits → InverseNorth
-          dgtsLenEl.style.color = "green";
-          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="onlyOdd" href="../NEWS_diffusion/inverse_south_diffusion.html">InverseSouth</a>';
-          dgtsInvEl.style.color = "green";
-        } else if (digitsLen % 2 === 0 && digitsLen !== 0) {
-          // Even number of digits (not zero) → South
-          dgtsLenEl.style.color = "green";
-          dgtsInvEl.innerHTML = 'Digits Inverse: <a class="syncInvLink" href="../NEWS_diffusion/north_diffusion.html">InverseSouth</a>';
-          dgtsInvEl.style.color = "green";
-        } else {
-          // No digits
-          dgtsLenEl.style.color = "";
-        }
+      // ---- Digits ----
+      if (digitsLen > 0) {
+        dgtsLenEl.style.color = "green";
+        inverseDispEl.innerHTML = 'Inverse: <a class="onlyOdd" href="../NEWS_diffusion/inverse_south_diffusion.html">InverseSouth</a>';
+        inverseDispEl.style.color = "green";
+      } else {
+        // No digits
+        inverseDispEl.style.color = "";
+        dgtsLenEl.style.color = "";
       }
 
       // --- Show/hide labels ---
       indexLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
       rangeLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
-      _PLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
+      _PLabelL.style.display = (lettersLen > 0 && lettersLen % 2 === 1) ? "inline-block" : "none";
 
       indexLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
       rangeLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
-      _PLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
+      _PLabelD.style.display = (digitsLen > 0 && digitsLen % 2 === 1) ? "inline-block" : "none";
 
       // --- Stop any existing interval (cleanup) ---
       if (typeof myInterval !== "undefined") {
@@ -2366,7 +3325,7 @@
       document.getElementById("ltrsLen").textContent = "";
       document.getElementById("dgtsLen").textContent = "";
 
-      document.getElementById("sync").textContent = "";
+      document.getElementById("inverseDisp").textContent = "";
 
       document.getElementById("ltrsInverse").textContent = "";
       document.getElementById("dgtsInverse").textContent = "";

@@ -90,7 +90,7 @@
             <h2 class="heading1 solver-title">South Solution Solver</h2>
             <div id="solverEqn" class="latexEqnPara">
                 $$
-                \sum^n_{k=1} A_k x_k = 0
+                \sum^n_{k=1} A_k z_k = 0
                 $$
             </div>
             <input id="input" type="text" class="my_Input" placeholder="Enter the coefficients here..." autofocus>
@@ -138,7 +138,7 @@
                 <p class="my_eqn">$8, 3, -10, 5, 0, 17$</p>
 
                 <h4>Generated Equation:</h4>
-                <p class="my_eqn">$8x_1 + 3x_2 - 10x_3 + 5x_4 + 0x_5 + 17x_6 = 0$</p>
+                <p class="my_eqn">$8z_1 + 3z_2 - 10z_3 + 5z_4 + 0z_5 + 17z_6 = 0$</p>
             </details>
         </section>
 
@@ -161,10 +161,10 @@
                         <h3>Function Definition</h3>
 
                         <div class="eqn_n_soln">
-                            <p>$x_{k} = -A_{k} + x_{k-1} - A_{k-1}$</p>
+                            <p>$z_{k} = -A_{k} - z_{k-1} + A_{k-1}$</p>
                             <p id="k"></p>
                             <p>$A_0 = 0$</p>
-                            <p>$x_0 = $ <span id="x0"></span></p>
+                            <p>$z_0 = $ <span id="z0"></span></p>
                         </div>
 
                         <h3 id="soln2hdn">Step-by-Step Calculation</h3>
@@ -205,10 +205,10 @@
                     An HLDE is a linear Diophantine equation with zero constant term:
                 </p>
                 <p class="my_eqn">
-                    $A_1x_1 + A_2x_2 + \dots + A_nx_n = 0$
+                    $A_1z_1 + A_2z_2 + \dots + A_nz_n = 0$
                 </p>
                 <p>
-                    It always has a trivial solution $x_i = 0$, but non-trivial partial solutions are of interest. The
+                    It always has a trivial solution $z_i = 0$, but non-trivial partial solutions are of interest. The
                     NEWS
                     algorithms—<a href="north_solution.html">North</a>, <a href="east_solution.html">East</a>, <a
                         href="west_solution.html">West</a>,
@@ -234,7 +234,7 @@
             </p>
             <p class="latexEqnPara">
                 \[
-                \begin{bmatrix} x_1 \\ \vdots \\ x_n \end{bmatrix}
+                \begin{bmatrix} z_1 \\ \vdots \\ z_n \end{bmatrix}
                 =
                 S_n
                 \begin{bmatrix} A_1 \\ \vdots \\ A_n \end{bmatrix},
@@ -255,11 +255,11 @@
                 </summary>
                 <p class="latexEqnPara">
                     \[
-                    x_{k} = -A_{k} - x_{k-1} + A_{k-1}, \quad k=1,\dots,n
+                    z_{k} = -A_{k} - z_{k-1} + A_{k-1}, \quad k=1,\dots,n
                     \]
                     \[
                     A_0 = 0, \quad
-                    x_0 = -\big(A_1 - A_2 + A_3 - A_4 + \cdots \pm A_n\big)
+                    z_0 = -\big(A_1 - A_2 + A_3 - A_4 + \cdots \pm A_n\big)
                     \]
                 </p>
             </details>
@@ -270,11 +270,11 @@
                 </summary>
                 <p class="latexEqnPara">
                     \[
-                    A_{k} = -x_{k} - x_(k-1} + A_{k-1}, \quad k=1,\dots,n
+                    A_{k} = -z_{k} - z_(k-1} + A_{k-1}, \quad k=1,\dots,n
                     \]
                     \[
                     A_0 = 0, \quad
-                    x_0 = \big(x_1 + x_2 + x_3 + x_4 + \cdots + x_{n-1} + x_n\big)
+                    z_0 = \big(z_1 + z_2 + z_3 + z_4 + \cdots + z_{n-1} + z_n\big)
                     \]
                 </p>
             </details>
@@ -287,11 +287,11 @@
             </summary>
 
             <h3>Two Variables</h3>
-            <p class="my_eqn">$4x_1 + 9x_2 = 0$</p>
+            <p class="my_eqn">$4z_1 + 9z_2 = 0$</p>
             <p class="latexEqnPara">
                 Matrix form:
                 \[
-                \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+                \begin{bmatrix} z_1 \\ z_2 \end{bmatrix}
                 =
                 \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
                 \begin{bmatrix} 4 \\ 9 \end{bmatrix}
@@ -302,22 +302,22 @@
             <p class="latexEqnPara">
                 Compact form:
                 \[
-                x_0 = -(4 - 9) = 5
+                z_0 = -(4 - 9) = 5
                 \]
                 \[
-                x_1 = -4 - x_0 + 0 = -9
+                z_1 = -4 - z_0 + 0 = -9
                 \]
                 \[
-                x_2 = -9 - x_1 + 4 = 4
+                z_2 = -9 - z_1 + 4 = 4
                 \]
             </p>
 
             <h3>Three Variables</h3>
-            <p class="my_eqn">$5x_1 + 7x_2 + 3x_3 = 0$</p>
+            <p class="my_eqn">$5z_1 + 7z_2 + 3z_3 = 0$</p>
             <p class="latexEqnPara">
                 Matrix form:
                 \[
-                \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+                \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix}
                 =
                 \begin{bmatrix}
                 0 & -1 & +1 \\
@@ -332,25 +332,25 @@
             <p class="latexEqnPara">
                 Compact form:
                 \[
-                x_0 = -(5 - 7 + 3) = -1
+                z_0 = -(5 - 7 + 3) = -1
                 \]
                 \[
-                x_1 = -5 - x_0 + 0 = -4
+                z_1 = -5 - z_0 + 0 = -4
                 \]
                 \[
-                x_2 = -7 - x_1 + 5 = 2
+                z_2 = -7 - z_1 + 5 = 2
                 \]
                 \[
-                x_3 = -3 - x_2 + 7 = 2
+                z_3 = -3 - z_2 + 7 = 2
                 \]
             </p>
 
             <h3>Four Variables</h3>
-            <p class="my_eqn">$8x_1 + 4x_2 + 11x_3 + 6x_4 = 0$</p>
+            <p class="my_eqn">$8z_1 + 4z_2 + 11z_3 + 6z_4 = 0$</p>
             <p class="latexEqnPara">
                 Matrix form:
                 \[
-                \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix}
+                \begin{bmatrix} z_1 \\ z_2 \\ z_3 \\ z_4 \end{bmatrix}
                 =
                 \begin{bmatrix}
                 0 & -1 & +1 & -1 \\
@@ -366,19 +366,19 @@
             <p class="latexEqnPara">
                 Compact form:
                 \[
-                x_0 = -(8 - 4 + 11 - 6) = -9
+                z_0 = -(8 - 4 + 11 - 6) = -9
                 \]
                 \[
-                x_1 = -8 - x_0 + 0 = 1
+                z_1 = -8 - z_0 + 0 = 1
                 \]
                 \[
-                x_2 = -4 - x_1 + 8 = 3
+                z_2 = -4 - z_1 + 8 = 3
                 \]
                 \[
-                x_3 = -11 - x_2 + 4 = -10
+                z_3 = -11 - z_2 + 4 = -10
                 \]
                 \[
-                x_4 = -6 - x_3 + 11 = 15
+                z_4 = -6 - z_3 + 11 = 15
                 \]
             </p>
 
@@ -409,7 +409,7 @@
                     <li><strong>Iterative Application:</strong> Can be applied multiple times to amplify diffusion and
                         enhance
                         resistance against statistical attacks.</li>
-                    <li><strong>Preservation of Reversibility in Odd Cases:</strong> Using the Reconstruction sum $x_0$,
+                    <li><strong>Preservation of Reversibility in Odd Cases:</strong> Using the Reconstruction sum $z_0$,
                         the
                         function
                         remains invertible even when n is odd, maintaining cryptographic usability.</li>
@@ -541,7 +541,7 @@
             const varAlgoArray = firstOrbit.getVarAlgorithm();
             const numAlgoArray = firstOrbit.numAlgoArray;
             const kis = firstOrbit.getKis();
-            const variablesArray = myCoeffArray.map((_, i) => "x_{" + (i + 1) + "}");
+            const variablesArray = myCoeffArray.map((_, i) => "z_{" + (i + 1) + "}");
 
             // Display solution and steps
             _SouthSolution.forEach((val, i) => {
@@ -555,7 +555,7 @@
             });
 
             // Display Diophantine sum
-            document.getElementById("x0").innerHTML = "$" + firstOrbit.x0.join("") + "$";
+            document.getElementById("z0").innerHTML = "$" + firstOrbit.z0.join("") + "$";
 
             // Kth arrangements
             const kArr = ["$k = 1$", "$k = 1,2$", "$k = 1,2,3$", "$k = 1,2,3,4$", "$k = 1,2,3,...,"];
@@ -582,7 +582,7 @@
             return coeffArray
                 .map((num, i) => {
                     let sign = num < 0 ? " - " : (i === 0 ? "" : " + ");
-                    return "$" + sign + Math.abs(num) + "x_{" + (i + 1) + "}" + (i === coeffArray.length - 1 ? " = 0$" : "$");
+                    return "$" + sign + Math.abs(num) + "z_{" + (i + 1) + "}" + (i === coeffArray.length - 1 ? " = 0$" : "$");
                 })
                 .join("");
         }

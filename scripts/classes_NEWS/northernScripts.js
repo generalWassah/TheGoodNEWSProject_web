@@ -8,7 +8,7 @@ class NorthHLDE {
         this.varCoefficientsArray = this.coefficientsArray;
         this.numAlgoArray = new Array();
 
-        this.x0 = new Array();
+        this.z0 = new Array();
         this.len = coefficientsArray.length;
 
         this.myModulo;
@@ -66,7 +66,7 @@ class NorthHLDE {
 
             }// parent if
 
-            this.x0.push(openBrac + plusSign + signAOpen + this.varCoefficientsArray[i] + signAClose + closeBrac + " " + modSymbol + " " + sum2 + sum);
+            this.z0.push(openBrac + plusSign + signAOpen + this.varCoefficientsArray[i] + signAClose + closeBrac + " " + modSymbol + " " + sum2 + sum);
 
         } // for loop
         return _NorthReconstructionSum;
@@ -76,20 +76,20 @@ class NorthHLDE {
     getNorthSolution() {
         // array to store the solution of xi's
         let _NorthSolutionArray = new Array();
-        let a1 = 0, x1 = this.getNorthReconstructionSum();
-        let a2 = 0, x2 = 0;
+        let a1 = 0, z1 = this.getNorthReconstructionSum();
+        let a2 = 0, z2 = 0;
         let val = "";
         // function
         for (let i = 0; i < this.len; i++) {
 
             if (this.myModulo > 1) {
                 a2 = this.varCoefficientsArray[i];
-                x2 = ((-a2 + x1 - a1) % this.myModulo + this.myModulo) % this.myModulo;
-                val = x2.toString().padStart(this.myModulo.toString().length - 1, '0');
+                z2 = ((-a2 + z1 - a1) % this.myModulo + this.myModulo) % this.myModulo;
+                val = z2.toString().padStart(this.myModulo.toString().length - 1, '0');
             } else {
                 a2 = this.varCoefficientsArray[i];
-                x2 = -a2 + x1 - a1;
-                val = x2;
+                z2 = -a2 + z1 - a1;
+                val = z2;
             }
 
             _NorthSolutionArray.push(val);
@@ -98,7 +98,7 @@ class NorthHLDE {
             let signA1Open = "", signA1Close = "";
             let signA2Open = "", signA2Close = "";
 
-            if (x1 < 0) {
+            if (z1 < 0) {
                 signXOpen = "(", signXClose = ")";
             }
 
@@ -120,10 +120,10 @@ class NorthHLDE {
             // create paragraph element with a textContent element
             let p = document.createElement("p");
             p.id = "numpara";
-            p.textContent = "$" + "x_{" + (i + 1) + "} = " + openBrac + "-" + signA2Open + a2 + signA2Close + " + " + signXOpen + x1 + signXClose + "-" + signA1Open + a1 + signA1Close + closeBrac + " " + modSymbol + " = " + val + "$";
+            p.textContent = "$" + "z_{" + (i + 1) + "} = " + openBrac + "-" + signA2Open + a2 + signA2Close + " + " + signXOpen + z1 + signXClose + "-" + signA1Open + a1 + signA1Close + closeBrac + " " + modSymbol + " = " + val + "$";
             this.numAlgoArray.push(p);
             a1 = a2;
-            x1 = x2;
+            z1 = z2;
         } // for loop
         return _NorthSolutionArray;
     } // getNorthSolution()
@@ -208,7 +208,7 @@ class NorthHLDE {
         for (let i = 0; i < this.len; i++) {
             // create paragraph element and a textContent
             let pformula = document.createElement("p");
-            pformula.textContent = "$x_{" + (i + 1) + "} = " + openBrac + "- A_{" + (i + 1) + "} + x_{" + i + "} - A_{" + i + "} " + closeBrac + " " + modSymbol + "$";
+            pformula.textContent = "$z_{" + (i + 1) + "} = " + openBrac + "- A_{" + (i + 1) + "} + z_{" + i + "} - A_{" + i + "} " + closeBrac + " " + modSymbol + "$";
             varAlgoArray.push(pformula);
         } // for loop
         return varAlgoArray;
@@ -246,7 +246,7 @@ class InverseNorth {
         this.strtIndex;
     }
 
-    getNorthOddDiffusion(_RIndex) {
+    getNorthInverseDiffusion(_RIndex) {
 
         if (this.isLetter(this.initText.charAt(0))) {
 
@@ -326,16 +326,16 @@ class InverseNorth {
         //clear array
         dChar.splice(0, dChar.length);
         // InverseNorth diffusion function definition
-        let a1 = 0, x1 = reconstructionSum;
-        let a2 = 0, x2 = 0;
+        let a1 = 0, z1 = reconstructionSum;
+        let a2 = 0, z2 = 0;
         //let myStr = dChar.join("");
         // diffusion function
         for (let j = 0; j < myStr.length; j++) {
-            x2 = myStr.charCodeAt(j) - this.strtIndex;
-            a2 = ((-x2 + x1 - a1) % this.modulo + this.modulo) % this.modulo;
+            z2 = myStr.charCodeAt(j) - this.strtIndex;
+            a2 = ((-z2 + z1 - a1) % this.modulo + this.modulo) % this.modulo;
             dChar.push(String.fromCharCode(a2 + this.strtIndex));
             a1 = a2;
-            x1 = x2;
+            z1 = z2;
         } // for loop for diffusion function
 
         return dChar.join("");
@@ -344,7 +344,7 @@ class InverseNorth {
     // get the first orbit of the iterated sequence
     getFirstOrbit(_RIndex) {
         this.initText = this.text;
-        return this.getNorthOddDiffusion(_RIndex);
+        return this.getNorthInverseDiffusion(_RIndex);
     }// first orbit
 
     // get orbit at specified index
@@ -352,7 +352,7 @@ class InverseNorth {
         this.initText = this.text;
         let i = 1;
         while (true) {
-            let orbitAt = this.getNorthOddDiffusion(_RIndex);
+            let orbitAt = this.getNorthInverseDiffusion(_RIndex);
             if (i == noOfIters || orbitAt === this.text) {
                 return orbitAt;
             }
@@ -367,7 +367,7 @@ class InverseNorth {
         let orbitsInRange = "";
         let i = 1;
         while (range > 0) {
-            orbitsInRange = this.getNorthOddDiffusion(_RIndex);
+            orbitsInRange = this.getNorthInverseDiffusion(_RIndex);
             document.getElementById("printText").value += i++ + ". " + orbitsInRange + String.fromCharCode(10);
             this.initText = orbitsInRange;
             range--;
@@ -380,13 +380,13 @@ class InverseNorth {
     // print all of the orbits 
     printAllOrbits(_RIndex) {
         this.initText = this.text;
-        let firstOrbit = this.getNorthOddDiffusion(_RIndex);
+        let firstOrbit = this.getNorthInverseDiffusion(_RIndex);
         let firstOrbitOdd = firstOrbit;
         document.getElementById("printText").value += 1 + ". " + firstOrbit + String.fromCharCode(10);
         this.initText = firstOrbit;
         let t = 2;
         while (true) {
-            let orbitGen = this.getNorthOddDiffusion(_RIndex);
+            let orbitGen = this.getNorthInverseDiffusion(_RIndex);
             if (firstOrbit == orbitGen) {
                 break;
             } else if (firstOrbitOdd == orbitGen) {
@@ -494,15 +494,15 @@ class North {
         }
 
         let textPsum = this.getNorthSum();
-        let a1 = 0, x1 = textPsum;
-        let a2, x2;
+        let a1 = 0, z1 = textPsum;
+        let a2, z2;
         let dChar = new Array();
         // diffusion function
         for (let j = 0; j < this.initText.length; j++) {
             let a2 = this.initText.charCodeAt(j) - this.strtIndex;
-            let x2 = ((-a2 + x1 - a1) % this.modulo + this.modulo) % this.modulo;
-            dChar.push(String.fromCharCode(x2 + this.strtIndex));
-            x1 = x2;
+            let z2 = ((-a2 + z1 - a1) % this.modulo + this.modulo) % this.modulo;
+            dChar.push(String.fromCharCode(z2 + this.strtIndex));
+            z1 = z2;
             a1 = a2;
         } // for loop for diffusion function
 
@@ -613,16 +613,16 @@ class North {
 
             // initializing the number of collision which equals the modulo
             while (sz < this.modulo) {
-                let a1 = 0, x1 = sz;
-                let a2 = 0, x2 = 0;
+                let a1 = 0, z1 = sz;
+                let a2 = 0, z2 = 0;
 
                 // method to compute collisions
                 for (let j = 0; j < firstOrbit.length; j++) {
-                    x2 = firstOrbit.charCodeAt(j) - this.strtIndex;
-                    a2 = ((-x2 + x1 - a1) % this.modulo + this.modulo) % this.modulo;
+                    z2 = firstOrbit.charCodeAt(j) - this.strtIndex;
+                    a2 = ((-z2 + z1 - a1) % this.modulo + this.modulo) % this.modulo;
                     textChars.push(String.fromCharCode(a2 + this.strtIndex));
                     a1 = a2;
-                    x1 = x2;
+                    z1 = z2;
                 } //  loop
 
                 collisions.push(textChars.join(""));

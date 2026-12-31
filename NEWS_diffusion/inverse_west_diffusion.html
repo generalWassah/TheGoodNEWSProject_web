@@ -97,9 +97,9 @@
             <div id="dgtsLen"></div>
           </div>
           <div class="txtLen_txtInverse">
-            <div id="ltrsInverse"></div>
-            <div id="sync"></div>
-            <div id="dgtsInverse"></div>
+
+            <div id="inverseDisp"></div>
+
           </div>
         </section>
 
@@ -281,8 +281,7 @@
                 <p>
                   If <strong>SIL</strong> or <strong>SID</strong> is left blank or set to a negative number, no
                   substitution is performed.
-                  In this case, the orbits do not usually converge back to the original input but still converge to a
-                  fixed point.
+                  In this case, the orbits do not usually converge back to the original input but still converges.
                   <strong>SIL</strong> and <strong>SID</strong> are hidden by default with a default value of 0.
                 </p>
               </details>
@@ -405,8 +404,8 @@
                 The <b>InverseWest</b> function is the true inverse of
                 <a href="west_diffusion.html">West diffusion</a> when the input length $n$ is odd.
                 Since the skew-symmetric West matrix $\mathcal{N}$ has determinant $0$ in odd dimensions,
-                direct inversion is impossible. Instead, North replaces one coordinate $x_k$ with the
-                <b>Reconstruction sum</b> $x_0$ at the chosen Substitution index $j$.
+                direct inversion is impossible. Instead, North replaces one coordinate $z_k$ with the
+                <b>Reconstruction sum</b> $z_0$ at the chosen Substitution index $j$.
               </p>
 
               <p>
@@ -414,9 +413,9 @@
               </p>
               <ul>
                 <li>The Reconstruction sum
-                  <p class="latexEqnPara">$x_0 = A_1 + A_2 + \cdots + A_n \pmod{26}$</p>
+                  <p class="latexEqnPara">$z_0 = A_1 + A_2 + \cdots + A_n \pmod{26}$</p>
                 </li>
-                <li>The Substitution index $j$ (which coordinate was replaced by $x_0$)</li>
+                <li>The Substitution index $j$ (which coordinate was replaced by $z_0$)</li>
                 <li>The West collision condition</li>
               </ul>
 
@@ -424,24 +423,24 @@
                 The collision condition for odd $n$ is:
               </p>
               <p class="latexEqnPara">
-                $x_1 - x_2 + x_3 - x_4 + \cdots + (-1)^{n+1}x_n \equiv 0 \pmod{26}.$
+                $z_1 - z_2 + z_3 - z_4 + \cdots + (-1)^{n+1}z_n \equiv 0 \pmod{26}.$
               </p>
               <p>
-                Using this, the hidden $x_k$ can be recovered.
+                Using this, the hidden $z_k$ can be recovered.
                 Afterward, the standard inverse recurrence is applied:
               </p>
               <p class="latexEqnPara">
-                $A_k \equiv -x_k + x_{k-1} - A_{k-1} \pmod{26}, \qquad A_0 = 0,$
+                $A_k \equiv -z_k + z_{k-1} - A_{k-1} \pmod{26}, \qquad A_0 = 0,$
               </p>
               <p>
-                with $x_0$ placed at the Substitution index and the missing $x_k$ supplied by the collision condition.
+                with $z_0$ placed at the Substitution index and the missing $z_k$ supplied by the collision condition.
               </p>
 
               <h4>Matrix Perspective</h4>
               <p>
                 In matrix form, odd-dimensional West diffusion corresponds to multiplying by a singular skew-symmetric
                 matrix $\mathcal{N}$.
-                Replacing $x_k$ with $x_0$ is equivalent to substituting the $k$-th row of $\mathcal{N}$ with the
+                Replacing $z_k$ with $z_0$ is equivalent to substituting the $k$-th row of $\mathcal{N}$ with the
                 Reconstruction vector
                 $\mathbf{p}=(1,1,\dots,1)$. The resulting matrix $\mathcal{N}'$ is no longer skew-symmetric but has
                 $\det(\mathcal{N}')=\pm1$, guaranteeing invertibility modulo $26$.
@@ -462,52 +461,52 @@
                 Compute Reconstruction sum:
               </p>
               <p class="latexEqnPara">
-                $x_0 = A_1+A_2+A_3+A_4+A_5 = 7+4+11+11+14 = 47 \equiv 21 \pmod{26} \;\;(V).$
+                $z_0 = A_1+A_2+A_3+A_4+A_5 = 7+4+11+11+14 = 47 \equiv 21 \pmod{26} \;\;(V).$
               </p>
 
               <p>
                 North diffusion outputs:
               </p>
               <p class="latexEqnPara">
-                $(x_1,x_2,x_3,x_4,x_5) = (14,\,3,\,14,\,18,\,19) \;\;\longleftrightarrow\;\; \text{ODOST}.$
+                $(z_1,z_2,z_3,z_4,z_5) = (14,\,3,\,14,\,18,\,19) \;\;\longleftrightarrow\;\; \text{ODOST}.$
               </p>
 
               <p>
                 With Substitution index $j=3$, we transmit
               </p>
               <p class="latexEqnPara">
-                $(x_1,x_2,x_0,x_4,x_5) = (14,\,3,\,21,\,18,\,19) \;\;\longleftrightarrow\;\; \text{ODVST}.$
+                $(z_1,z_2,z_0,z_4,z_5) = (14,\,3,\,21,\,18,\,19) \;\;\longleftrightarrow\;\; \text{ODVST}.$
               </p>
 
-              <h4>Step 1 — Recover hidden $x_3$</h4>
+              <h4>Step 1 — Recover hidden $z_3$</h4>
               <p>
                 Collision condition:
               </p>
               <p class="latexEqnPara">
-                $x_1 - x_2 + x_3 - x_4 + x_5 \equiv 0.$
+                $z_1 - z_2 + z_3 - z_4 + z_5 \equiv 0.$
               </p>
               <p>
-                Solve for $x_3$:
+                Solve for $z_3$:
               </p>
               <p class="latexEqnPara">
-                $x_3 \equiv -x_1 + x_2 + x_4 - x_5 \equiv -14+3+18-19 \equiv 14 \pmod{26} \;\;(O).$
+                $z_3 \equiv -z_1 + z_2 + z_4 - z_5 \equiv -14+3+18-19 \equiv 14 \pmod{26} \;\;(O).$
               </p>
 
               <h4>Step 2 — Apply inverse recurrence</h4>
               <p class="latexEqnPara">
-                $A_1 \equiv -x_1 + x_0 - A_0 \equiv -14 + 21 - 0 \equiv 7 \pmod{26} \quad (H)$
+                $A_1 \equiv -z_1 + z_0 - A_0 \equiv -14 + 21 - 0 \equiv 7 \pmod{26} \quad (H)$
               </p>
               <p class="latexEqnPara">
-                $A_2 \equiv -x_2 + x_1 - A_1 \equiv -3 + 14 - 7 \equiv 4 \pmod{26} \quad (E)$
+                $A_2 \equiv -z_2 + z_1 - A_1 \equiv -3 + 14 - 7 \equiv 4 \pmod{26} \quad (E)$
               </p>
               <p class="latexEqnPara">
-                $A_3 \equiv -x_3 + x_2 - A_2 \equiv -14 + 3 - 4 \equiv 11 \pmod{26} \quad (L)$
+                $A_3 \equiv -z_3 + z_2 - A_2 \equiv -14 + 3 - 4 \equiv 11 \pmod{26} \quad (L)$
               </p>
               <p class="latexEqnPara">
-                $A_4 \equiv -x_4 + x_3 - A_3 \equiv -18 + 14 - 11 \equiv 11 \pmod{26} \quad (L)$
+                $A_4 \equiv -z_4 + z_3 - A_3 \equiv -18 + 14 - 11 \equiv 11 \pmod{26} \quad (L)$
               </p>
               <p class="latexEqnPara">
-                $A_5 \equiv -x_5 + x_4 - A_4 \equiv -19 + 18 - 11 \equiv 14 \pmod{26} \quad (O)$
+                $A_5 \equiv -z_5 + z_4 - A_4 \equiv -19 + 18 - 11 \equiv 14 \pmod{26} \quad (O)$
               </p>
 
               <p>
@@ -519,7 +518,7 @@
 
               <h4>Summary</h4>
               <ul>
-                <li><b>InverseWest</b> handles the odd-$n$ case by reading $x_0$ at a Substitution index.</li>
+                <li><b>InverseWest</b> handles the odd-$n$ case by reading $z_0$ at a Substitution index.</li>
                 <li>The missing coordinate is reconstructed via the collision condition.</li>
                 <li>The inverse recurrence then restores the original plaintext letters.</li>
                 <li>Matrix-wise, the inverse of the modified skew-symmetric matrix $\mathcal{N}'$, ensures
@@ -578,7 +577,7 @@
                 The Reconstruction sum is
               </p>
               <p class="latexEqnPara">
-                $x_0 = 7+4+11+11+14 \equiv 21 \pmod{26} \;\;(\text{V}).$
+                $z_0 = 7+4+11+11+14 \equiv 21 \pmod{26} \;\;(\text{V}).$
               </p>
               <p>
                 To make the system invertible for odd $n$, we can replace any row or column of $\mathcal{N}$ with its
@@ -616,7 +615,7 @@
                 \pmod{26}
                 \;\;\longleftrightarrow\;\; \text{ODVST},
                 \]
-                where the third coordinate is $x_0$.
+                where the third coordinate is $z_0$.
               </p>
 
               <h4>Step 3 — Inverse of $\mathcal{N}'$</h4>
@@ -659,7 +658,7 @@
               <ul>
                 <li>The original North matrix $\mathcal{N}$ is skew-symmetric and singular when $n$ is odd.</li>
                 <li>Row substitution with the Reconstruction vector $\mathbf{p}$ makes $\mathcal{N}'$ invertible.</li>
-                <li>The transmission uses $x_0$ at the Substitution index, and $\mathcal{N}'^{-1}$ guarantees exact
+                <li>The transmission uses $z_0$ at the Substitution index, and $\mathcal{N}'^{-1}$ guarantees exact
                   recovery of the plaintext.</li>
               </ul>
             </details>
@@ -681,40 +680,40 @@
 
           <h3>Step 1 — Reading the Reconstruction Sum</h3>
           <p>
-            For diffusion using <b>InverseWest</b>, the value of the Reconstruction sum $x_0$
+            For diffusion using <b>InverseWest</b>, the value of the Reconstruction sum $z_0$
             is <em>not computed</em> from all plaintext letters.
             Instead, the letter located at the chosen Substitution index $j$ is
             <b>directly interpreted as the Reconstruction sum</b>:
           </p>
           <p class="latexEqnPara">
-            $x_0 = A_j.$
+            $z_0 = A_j.$
           </p>
           <p>
             The plaintext symbol at that index is then considered <em>missing</em>
             from the original sequence.
-            This creates a “pseudo-diffused” vector where $A_j$ is replaced by $x_0$.
+            This creates a “pseudo-diffused” vector where $A_j$ is replaced by $z_0$.
           </p>
 
           <h3>Step 2 — Reconstruct the Missing Coordinate</h3>
           <p>
-            The missing value $x_j$ (the true coordinate replaced by $x_0$)
+            The missing value $z_j$ (the true coordinate replaced by $z_0$)
             is recovered using the <b>North collision condition</b>:
           </p>
           <p class="latexEqnPara">
-            $x_1 - x_2 + x_3 - x_4 + \cdots + (-1)^{n+1}x_n \equiv 0 \pmod{26}.$
+            $z_1 - z_2 + z_3 - z_4 + \cdots + (-1)^{n+1}z_n \equiv 0 \pmod{26}.$
           </p>
           <p>
-            This ensures a complete reconstructed vector $(x_1,x_2,\dots,x_n)$
+            This ensures a complete reconstructed vector $(z_1,z_2,\dots,z_n)$
             suitable for applying the diffusion recurrence.
           </p>
 
           <h3>Step 3 — Apply the Inverse Recurrence as Diffusion</h3>
           <p>
-            Once all $x_i$ are known, the <b>North inverse recurrence</b> is applied
+            Once all $z_i$ are known, the <b>North inverse recurrence</b> is applied
             as the forward diffusion mapping:
           </p>
           <p class="latexEqnPara">
-            $A_k \equiv -x_k + x_{k-1} - A_{k-1} \pmod{26}, \qquad A_0 = 0.$
+            $A_k \equiv -z_k + z_{k-1} - A_{k-1} \pmod{26}, \qquad A_0 = 0.$
           </p>
 
           <h3>Example — HELLO with Substitution Index $j=3$</h3>
@@ -724,45 +723,45 @@
             Since $j=3$, the third letter <strong>L</strong> is treated as the Reconstruction sum:
           </p>
           <p class="latexEqnPara">
-            $x_0 = A_3 = 11.$
+            $z_0 = A_3 = 11.$
           </p>
           <p>
             The assumed pseudo-diffused vector becomes:
           </p>
           <p class="latexEqnPara">
-            $(x_1,x_2,x_3,x_4,x_5) = (7,\,4,\,x_0,\,11,\,14) = (7,\,4,\,11,\,11,\,14).$
+            $(z_1,z_2,z_3,z_4,z_5) = (7,\,4,\,z_0,\,11,\,14) = (7,\,4,\,11,\,11,\,14).$
           </p>
 
-          <h4>Recover missing $x_3$</h4>
+          <h4>Recover missing $z_3$</h4>
           <p>
             Using the collision condition:
           </p>
           <p class="latexEqnPara">
-            $x_1 - x_2 + x_3 - x_4 + x_5 \equiv 0$
+            $z_1 - z_2 + z_3 - z_4 + z_5 \equiv 0$
           </p>
           <p class="latexEqnPara">
-            $\Rightarrow x_3 \equiv -x_1 + x_2 + x_4 - x_5 \equiv -7 + 4 + 11 - 14 \equiv 20 \pmod{26} \quad(\text{U}).$
+            $\Rightarrow z_3 \equiv -z_1 + z_2 + z_4 - z_5 \equiv -7 + 4 + 11 - 14 \equiv 20 \pmod{26} \quad(\text{U}).$
           </p>
 
           <p>
-            The reconstructed vector is now $(x_1,x_2,x_3,x_4,x_5) = (7,\,4,\,20,\,11,\,14)$.
+            The reconstructed vector is now $(z_1,z_2,z_3,z_4,z_5) = (7,\,4,\,20,\,11,\,14)$.
           </p>
 
           <h4>Apply recurrence to diffuse</h4>
           <p class="latexEqnPara">
-            $A_1 \equiv -x_1 + x_0 - A_0 \equiv -7 + 11 - 0 \equiv 4 \pmod{26} \quad (E)$
+            $A_1 \equiv -z_1 + z_0 - A_0 \equiv -7 + 11 - 0 \equiv 4 \pmod{26} \quad (E)$
           </p>
           <p class="latexEqnPara">
-            $A_2 \equiv -x_2 + x_1 - A_1 \equiv -4 + 7 - 4 \equiv 25 \pmod{26} \quad (Z)$
+            $A_2 \equiv -z_2 + z_1 - A_1 \equiv -4 + 7 - 4 \equiv 25 \pmod{26} \quad (Z)$
           </p>
           <p class="latexEqnPara">
-            $A_3 \equiv -x_3 + x_2 - A_2 \equiv -20 + 4 - 25 \equiv 11 \pmod{26} \quad (L)$
+            $A_3 \equiv -z_3 + z_2 - A_2 \equiv -20 + 4 - 25 \equiv 11 \pmod{26} \quad (L)$
           </p>
           <p class="latexEqnPara">
-            $A_4 \equiv -x_4 + x_3 - A_3 \equiv -11 + 20 - 11 \equiv 24 \pmod{26} \quad (Y)$
+            $A_4 \equiv -z_4 + z_3 - A_3 \equiv -11 + 20 - 11 \equiv 24 \pmod{26} \quad (Y)$
           </p>
           <p class="latexEqnPara">
-            $A_5 \equiv -x_5 + x_4 - A_4 \equiv -14 + 11 - 24 \equiv -27 \equiv 25 \pmod{26} \quad (Z)$
+            $A_5 \equiv -z_5 + z_4 - A_4 \equiv -14 + 11 - 24 \equiv -27 \equiv 25 \pmod{26} \quad (Z)$
           </p>
 
           <p>
@@ -774,8 +773,8 @@
 
           <h3>Interpretation</h3>
           <ul>
-            <li>The letter at the Substitution index is interpreted as $x_0$, not recomputed.</li>
-            <li>The missing coordinate $x_j$ is derived from the collision condition.</li>
+            <li>The letter at the Substitution index is interpreted as $z_0$, not recomputed.</li>
+            <li>The missing coordinate $z_j$ is derived from the collision condition.</li>
             <li>The same recurrence used for inversion is reused as a diffusion rule.</li>
             <li>This mode ensures that even odd-length plaintexts can be diffused consistently and reversibly.</li>
           </ul>
@@ -1090,9 +1089,7 @@
 
     const ltrsLenEl = document.getElementById("ltrsLen");
     const dgtsLenEl = document.getElementById("dgtsLen");
-    const ltrsInvEl = document.getElementById("ltrsInverse");
-    const dgtsInvEl = document.getElementById("dgtsInverse");
-    const syncEl = document.getElementById("sync");
+    const inverseDispEl = document.getElementById("inverseDisp");
 
     // Labels
     const indexLabelL = document.getElementById("indexLabelL");
@@ -1120,45 +1117,39 @@
       dgtsLenEl.textContent = "digits length: " + digitsLen;
 
       // Reset some things before applying rules
-      syncEl.textContent = "";
-      syncEl.style.color = "";
-      ltrsInvEl.textContent = "";
-      dgtsInvEl.textContent = "";
+      inverseDispEl.textContent = "";
+      inverseDispEl.style.color = "";
 
-      // --- CASE 1: Both odd ---
-      if (lettersLen % 2 === 1 && digitsLen % 2 === 1) {
-        // Both lengths are odd → fully synchronized → GREEN
+      // ---- Letters ----
+      if (lettersLen > 0) {
         ltrsLenEl.style.color = "green";
-        dgtsLenEl.style.color = "green";
-        syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/west_diffusion.html">West</a>';
+        inverseDispEl.innerHTML = 'Inverse: <a class="onlyOdd" href="../NEWS_diffusion/west_diffusion.html">West</a>';
+        inverseDispEl.style.color = "green";
+      } else {
+        // No letters
+        inverseDispEl.style.color = "";
+        ltrsLenEl.style.color = "";
+      }
 
-        // --- CASE 3: One odd, one even ---
-      } else if (lettersLen % 2 === 0 && lettersLen != 0 && digitsLen % 2 === 0 && digitsLen != 0) {
-        // Both lengths are odd → fully synchronized → GREEN
-        ltrsLenEl.style.color = "green";
+      // ---- Digits ----
+      if (digitsLen > 0) {
         dgtsLenEl.style.color = "green";
-        syncEl.style.color = "green";
-        syncEl.innerHTML = 'Inverse SYNCHRONIZED: <a class="syncInvLink" href="../NEWS_diffusion/west_diffusion.html">West</a>';
-      } else if (
-        (lettersLen % 2 === 1 && digitsLen % 2 === 0 && digitsLen !== 0) ||
-        (lettersLen % 2 === 0 && lettersLen !== 0 && digitsLen % 2 === 1)
-      ) {
-        // Mismatch → NOT synchronized → RED warning
-        ltrsLenEl.style.color = "red";
-        dgtsLenEl.style.color = "red";
-        syncEl.style.color = "red";
-        syncEl.textContent = "Inverse Not SYNCHRONIZED: Ensure Letters and Digits are both even or are both odd";
+        inverseDispEl.innerHTML = 'Inverse: <a class="onlyOdd" href="../NEWS_diffusion/west_diffusion.html">West</a>';
+        inverseDispEl.style.color = "green";
+      } else {
+        // No digits
+        inverseDispEl.style.color = "";
+        dgtsLenEl.style.color = "";
       }
 
       // --- Show/hide labels ---
       indexLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
       rangeLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
-      _PLabelL.style.display = lettersLen > 0 ? "inline-block" : "none";
+      _PLabelL.style.display = (lettersLen > 0 && lettersLen % 2 === 1) ? "inline-block" : "none";
 
       indexLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
       rangeLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
-      _PLabelD.style.display = digitsLen > 0 ? "inline-block" : "none";
+      _PLabelD.style.display = (digitsLen > 0 && digitsLen % 2 === 1) ? "inline-block" : "none";
 
       // --- Stop any existing interval (cleanup) ---
       if (typeof myInterval !== "undefined") {
@@ -1209,7 +1200,7 @@
       document.getElementById("ltrsLen").textContent = "";
       document.getElementById("dgtsLen").textContent = "";
 
-      document.getElementById("sync").textContent = "";
+      document.getElementById("inverseDisp").textContent = "";
 
       document.getElementById("ltrsInverse").textContent = "";
       document.getElementById("dgtsInverse").textContent = "";

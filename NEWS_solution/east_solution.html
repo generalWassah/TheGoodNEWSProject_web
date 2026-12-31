@@ -88,7 +88,7 @@
       <h2 class="heading1 solver-title">East Solution Solver</h2>
       <div id="solverEqn" class="latexEqnPara">
         $$
-        \sum^n_{k=1} A_k x_k = 0
+        \sum^n_{k=1} A_k z_k = 0
         $$
       </div>
       <input id="input" type="text" class="my_Input" placeholder="Enter the coefficients here..." autofocus>
@@ -135,7 +135,7 @@
         <p class="my_eqn">$8, 3, -10, 5, 0, 17$</p>
 
         <h4>Generated Equation:</h4>
-        <p class="my_eqn">$8x_1 + 3x_2 - 10x_3 + 5x_4 + 0x_5 + 17x_6 = 0$</p>
+        <p class="my_eqn">$8z_1 + 3z_2 - 10z_3 + 5z_4 + 0z_5 + 17z_6 = 0$</p>
       </details>
     </section>
 
@@ -158,10 +158,10 @@
             <h3>Function Definition</h3>
 
             <div class="eqn_n_soln">
-              <p>$x_{k} = A_{k} + x_{k-1} + A_{k-1}$</p>
+              <p>$z_{k} = A_{k} + z_{k-1} + A_{k-1}$</p>
               <p id="k"></p>
               <p>$A_0 = 0$</p>
-              <p>$x_0 = $ <span id="x0"></span></p>
+              <p>$z_0 = $ <span id="z0"></span></p>
             </div>
 
             <h3 id="soln2hdn">Step-by-Step Calculation</h3>
@@ -199,10 +199,10 @@
           An HLDE is a linear Diophantine equation with zero constant term:
         </p>
         <p class="my_eqn">
-          $A_1x_1 + A_2x_2 + \dots + A_nx_n = 0$
+          $A_1z_1 + A_2z_2 + \dots + A_nz_n = 0$
         </p>
         <p>
-          It always has a trivial solution $x_i = 0$, but non-trivial partial solutions are of interest. The NEWS
+          It always has a trivial solution $z_i = 0$, but non-trivial partial solutions are of interest. The NEWS
           algorithms—<a href="north_solution.html">North</a>, <strong>East</strong>, <a
             href="west_solution.html">West</a>,
           and <a href="south_solution.html">South</a>—provide efficient compact solutions suitable for cryptography.
@@ -221,7 +221,7 @@
       </p>
       <p class="latexEqnPara">
         \[
-        \begin{bmatrix} x_1 \\ \vdots \\ x_n \end{bmatrix}
+        \begin{bmatrix} z_1 \\ \vdots \\ z_n \end{bmatrix}
         =
         \begin{bmatrix}
         0 & -1 & \dots & -1 \\
@@ -237,13 +237,13 @@
           <h4>Compact Form</h4>
         </summary>
         <p class="latexEqnPara">
-          $x_{k} = A_{k} + x_{k-1} + A_{k-1}$,
+          $z_{k} = A_{k} + z_{k-1} + A_{k-1}$,
           <br>
           $k=1,...,n$,
           <br>
           $A_0=0$,
           <br>
-          $x_0 = -\sum A_i$
+          $z_0 = -\sum A_i$
         </p>
       </details>
 
@@ -252,13 +252,13 @@
           <h4>Compact Inverse Form (for Even $n$)</h4>
         </summary>
         <p class="latexEqnPara">
-          $A_{k} = x_{k} - x_{k-1} - A_{k-1}$,
+          $A_{k} = z_{k} - z_{k-1} - A_{k-1}$,
           <br>
           $k=1,...,n$,
           <br>
           $A_0=0$,
           <br>
-          $x_0 = - x_1 + x_2 - x_3 + x_4 - \cdots + x_{n-2} - x_{n-1} + x_n$
+          $z_0 = - z_1 + z_2 - z_3 + z_4 - \cdots + z_{n-2} - z_{n-1} + z_n$
         </p>
       </details>
 
@@ -270,11 +270,11 @@
       </summary>
 
       <h3>Two Variables</h3>
-      <p class="my_eqn">$4x_1 + 9x_2 = 0$</p>
+      <p class="my_eqn">$4z_1 + 9z_2 = 0$</p>
       <p class="latexEqnPara">
         Matrix form:
         \[
-        \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} =
+        \begin{bmatrix} z_1 \\ z_2 \end{bmatrix} =
         \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
         \begin{bmatrix} 4 \\ 9 \end{bmatrix}
         =
@@ -284,19 +284,19 @@
       <p class="latexEqnPara">
         Compact form:
         <br>
-        $x_0 = -4-9=-13$,
+        $z_0 = -4-9=-13$,
         <br>
-        $x_1 = 4+(-13)+0=-9$,
+        $z_1 = 4+(-13)+0=-9$,
         <br>
-        $x_2=9+(-9)+4=4$
+        $z_2=9+(-9)+4=4$
       </p>
 
       <h3>Three Variables</h3>
-      <p class="my_eqn">$5x_1 + 7x_2 + 3x_3 = 0$</p>
+      <p class="my_eqn">$5z_1 + 7z_2 + 3z_3 = 0$</p>
       <p class="latexEqnPara">
         Matrix form:
         \[
-        \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} =
+        \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} =
         \begin{bmatrix} 0 & -1 & -1 \\ 1 & 0 & -1 \\ 1 & 1 & 0 \end{bmatrix}
         \begin{bmatrix} 5 \\ 7 \\ 3 \end{bmatrix}
         =
@@ -306,21 +306,21 @@
       <p class="latexEqnPara">
         Compact form:
         <br>
-        $x_0=-5-7-3=-15$,
+        $z_0=-5-7-3=-15$,
         <br>
-        $x_1=5+(-15)+0=-10$,
+        $z_1=5+(-15)+0=-10$,
         <br>
-        $x_2=7+(-10)+5=2$,
+        $z_2=7+(-10)+5=2$,
         <br>
-        $x_3=3+2+7=12$
+        $z_3=3+2+7=12$
       </p>
 
       <h3>Four Variables</h3>
-      <p class="my_eqn">$8x_1 + 4x_2 + 11x_3 + 6x_4 = 0$</p>
+      <p class="my_eqn">$8z_1 + 4z_2 + 11z_3 + 6z_4 = 0$</p>
       <p class="latexEqnPara">
         Matrix form:
         \[
-        \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} =
+        \begin{bmatrix} z_1 \\ z_2 \\ z_3 \\ z_4 \end{bmatrix} =
         \begin{bmatrix} 0 & -1 & -1 & -1 \\ 1 & 0 & -1 & -1 \\ 1 & 1 & 0 & -1 \\ 1 & 1 & 1 & 0 \end{bmatrix}
         \begin{bmatrix} 8 \\ 4 \\ 11 \\ 6 \end{bmatrix}
         =
@@ -330,15 +330,15 @@
       <p class="latexEqnPara">
         Compact form:
         <br>
-        $x_0=-8-4-11-6=-29$,
+        $z_0=-8-4-11-6=-29$,
         <br>
-        $x_1=8+(-29)+0=-21$,
+        $z_1=8+(-29)+0=-21$,
         <br>
-        $x_2=4+(-21)+8=-9$,
+        $z_2=4+(-21)+8=-9$,
         <br>
-        $x_3=11+(-9)+4=6$,
+        $z_3=11+(-9)+4=6$,
         <br>
-        $x_4=6+6+11=23$
+        $z_4=6+6+11=23$
       </p>
 
     </details>
@@ -362,7 +362,7 @@
             finite fields like mod 26 (for letters) or mod 10 (for digits).</li>
           <li><strong>Iterative Application:</strong> Can be applied multiple times to amplify diffusion and enhance
             resistance against statistical attacks.</li>
-          <li><strong>Preservation of Reversibility in Odd Cases:</strong> Using the Reconsruction sum $x_0$, the
+          <li><strong>Preservation of Reversibility in Odd Cases:</strong> Using the Reconsruction sum $z_0$, the
             function
             remains invertible even when n is odd, maintaining cryptographic usability.</li>
           <li><strong>Deterministic Diffusion:</strong> Each output depends on multiple inputs, creating a strong
@@ -484,7 +484,7 @@
       const varAlgoArray = firstOrbit.getVarAlgorithm();
       const numAlgoArray = firstOrbit.numAlgoArray;
       const kis = firstOrbit.getKis();
-      const variablesArray = myCoeffArray.map((_, i) => "x_{" + (i + 1) + "}");
+      const variablesArray = myCoeffArray.map((_, i) => "z_{" + (i + 1) + "}");
 
       // Display solution and steps
       _EastSolution.forEach((val, i) => {
@@ -498,7 +498,7 @@
       });
 
       // Display Diophantine sum
-      document.getElementById("x0").innerHTML = "$" + firstOrbit.x0.join("") + "$";
+      document.getElementById("z0").innerHTML = "$" + firstOrbit.z0.join("") + "$";
 
       // Kth arrangements
       const kArr = ["$k = 1$", "$k = 1,2$", "$k = 1,2,3$", "$k = 1,2,3,4$", "$k = 1,2,3,...,"];
@@ -524,7 +524,7 @@
       return coeffArray
         .map((num, i) => {
           let sign = num < 0 ? " - " : (i === 0 ? "" : " + ");
-          return "$" + sign + Math.abs(num) + "x_{" + (i + 1) + "}" + (i === coeffArray.length - 1 ? " = 0$" : "$");
+          return "$" + sign + Math.abs(num) + "z_{" + (i + 1) + "}" + (i === coeffArray.length - 1 ? " = 0$" : "$");
         })
         .join("");
     }
